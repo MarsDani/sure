@@ -1,0 +1,78 @@
+<div class="space-y-6 pb-24">
+  <%= render "currency_views/header", active: "conversions", url: currency_conversions_path %>
+
+  <% if @rates.any? %>
+    <section class="space-y-2">
+      <h2 class="text-base font-medium text-primary"><%= t("currency_views.conversions.matrix.title") %></h2>
+      <p class="text-sm text-secondary"><%= t("currency_views.conversions.matrix.description") %></p>
+
+      <%= render DS::Table.new(rows: @rates.currencies, label: t("currency_views.conversions.matrix.title")) do |table| %>
+        <% table.with_column(t("currency_views.conversions.matrix.from_to")) { |from| tag.span(from, class: "font-medium text-primary") } %>
+        <% @rates.currencies.each do |to| %>
+          <% table.with_column(to, numeric: true) do |from| %>
+            <% route = from == to ? nil : @rates.best(from, to) %>
+            <% if route %>
+              <div class="text-primary"><%= conversion_rate(route.rate) %></div>
+              <div class="text-xs text-secondary">
+                <%= route.direct? ? t("currency_views.conversions.matrix.direct") : t("currency_views.conversions.matrix.via", currencies: route.via.join(", ")) %>
+              </div>
+            <% else %>
+              <span class="text-subdued">—</span>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-base font-medium text-primary"><%= t("currency_views.conversions.direct.title") %></h2>
+      <p class="text-sm text-secondary"><%= t("currency_views.conversions.direct.description") %></p>
+
+      <%= render DS::Table.new(rows: @rates.direct, label: t("currency_views.conversions.direct.title")) do |table| %>
+        <% table.with_column(t("currency_views.conversions.columns.pair")) { |pair| tag.span(conversion_route(pair), class: "font-medium text-primary") } %>
+        <% table.with_column(t("currency_views.conversions.columns.count"), numeric: true) { |pair| pair.count.to_s } %>
+        <% table.with_column(t("currency_views.conversions.columns.paid"), numeric: true, class: "privacy-sensitive") { |pair| format_money(Money.new(pair.paid, pair.from)) } %>
+        <% table.with_column(t("currency_views.conversions.columns.received"), numeric: true, class: "privacy-sensitive") { |pair| format_money(Money.new(pair.received, pair.to)) } %>
+        <% table.with_column(t("currency_views.conversions.columns.rate")) { |pair| conversion_rate_pair(pair.from, pair.to, pair.rate) } %>
+        <% table.with_column(t("currency_views.conversions.columns.market"), numeric: true) { |pair| conversion_rate(pair.market_rate) } %>
+        <% table.with_column(t("currency_views.conversions.columns.loss"), numeric: true) { |pair| tag.span(conversion_loss(pair.loss_percent), class: currency_sign_tone(pair.loss_percent && -pair.loss_percent)) } %>
+        <% table.with_column(t("currency_views.conversions.columns.dates")) { |pair| conversion_dates(pair) } %>
+      <% end %>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-base font-medium text-primary"><%= t("currency_views.conversions.chains.title") %></h2>
+      <p class="text-sm text-secondary"><%= t("currency_views.conversions.chains.description") %></p>
+
+      <% if @rates.chains.any? %>
+        <%= render DS::Table.new(rows: @rates.chains, label: t("currency_views.conversions.chains.title")) do |table| %>
+          <% table.with_column(t("currency_views.conversions.columns.route")) { |chain| tag.span(conversion_route(chain), class: "font-medium text-primary") } %>
+          <% table.with_column(t("currency_views.conversions.columns.rate")) { |chain| conversion_rate_pair(chain.from, chain.to, chain.rate) } %>
+          <% table.with_column(t("currency_views.conversions.columns.market"), numeric: true) { |chain| conversion_rate(chain.market_rate) } %>
+          <% table.with_column(t("currency_views.conversions.columns.loss"), numeric: true) { |chain| tag.span(conversion_loss(chain.loss_percent), class: currency_sign_tone(chain.loss_percent && -chain.loss_percent)) } %>
+          <% table.with_column(t("currency_views.conversions.columns.vs_direct"), numeric: true) do |chain| %>
+            <% advantage = @rates.advantage_over_direct(chain) %>
+            <%= advantage ? tag.span(currency_percent(advantage), class: currency_sign_tone(advantage)) : tag.span(t("currency_views.conversions.chains.no_direct"), class: "text-subdued") %>
+          <% end %>
+        <% end %>
+      <% else %>
+        <p class="text-sm text-secondary"><%= t("currency_views.conversions.chains.empty") %></p>
+      <% end %>
+    </section>
+
+    <%= render DS::Card.new do %>
+      <div class="space-y-2 text-sm text-secondary">
+        <h2 class="text-base font-medium text-primary"><%= t("currency_views.conversions.how_to_read.title") %></h2>
+        <p><%= t("currency_views.conversions.how_to_read.fees") %></p>
+        <p><%= t("currency_views.conversions.how_to_read.loss") %></p>
+        <p><%= t("currency_views.conversions.how_to_read.chains") %></p>
+      </div>
+    <% end %>
+  <% else %>
+    <%= render DS::EmptyState.new(
+          icon: "arrow-left-right",
+          title: t("currency_views.conversions.empty.title"),
+          description: t("currency_views.conversions.empty.description")
+        ) %>
+  <% end %>
+</div>

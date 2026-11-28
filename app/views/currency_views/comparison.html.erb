@@ -1,0 +1,34 @@
+<% rows = @comparison.rows %>
+
+<div class="space-y-4 pb-24">
+  <%= render "currency_views/header", active: "comparison", url: currency_views_path %>
+
+  <% if @rates_loading %>
+    <%= render DS::Alert.new(variant: :info, message: t("currency_views.comparison.rates_loading")) %>
+  <% end %>
+
+  <% incomplete = rows.reject(&:complete?) %>
+  <% if incomplete.any? %>
+    <%= render DS::Alert.new(variant: :warning, message: t("currency_views.comparison.missing_rates", details: incomplete.map { |row| "#{row.currency}: #{row.missing_currencies.join(", ")}" }.join("; "))) %>
+  <% end %>
+
+  <%= render DS::Table.new(rows: CurrencyViewsHelper::COMPARISON_METRICS, label: t("currency_views.comparison.table_label")) do |table| %>
+    <% table.with_column(t("currency_views.comparison.metric")) { |metric| t("currency_views.comparison.metrics.#{metric}") } %>
+    <% rows.each do |row| %>
+      <% table.with_column(row.currency, numeric: true, class: "privacy-sensitive") do |metric| %>
+        <%= tag.span currency_comparison_value(row, metric), class: currency_comparison_tone(row, metric) %>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <%= render DS::Card.new do %>
+    <div class="space-y-2 text-sm text-secondary">
+      <h2 class="text-base font-medium text-primary"><%= t("currency_views.comparison.how_to_read.title") %></h2>
+      <% if (best = @comparison.best_row) %>
+        <p><%= t("currency_views.comparison.how_to_read.best", currency: best.currency, percent: currency_percent(best.net_worth_change_percent)) %></p>
+      <% end %>
+      <p><%= t("currency_views.comparison.how_to_read.rates") %></p>
+      <p><%= t("currency_views.comparison.how_to_read.strong") %></p>
+    </div>
+  <% end %>
+</div>

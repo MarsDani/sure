@@ -1,0 +1,74 @@
+---
+en:
+  layouts:
+    application:
+      nav:
+        currencies: Currencies
+  currency_views:
+    title: Currencies
+    tabs:
+      label: Currency views
+      comparison: Comparison
+      conversions: Conversion rates
+    dashboard:
+      tabs_label: Show the dashboard in
+      compare: Compare currencies
+      rates_loading: Exchange rates into %{currency} are still loading, so some amounts may be missing. Refresh the page in a minute.
+    refresh_rates:
+      button: Update rates
+      started: Exchange rates are updating in the background. Refresh the page in a minute.
+    comparison:
+      subtitle: Your figures for the period in each currency, every amount converted at its own date's rate.
+      rates_loading: Some exchange rates are still loading, so a column may be incomplete. Refresh the page in a minute.
+      missing_rates: "No exchange rates yet for: %{details}. Those amounts are left out until the rates arrive."
+      table_label: Figures by currency
+      metric: Figure
+      metrics:
+        net_worth: Net worth now
+        net_worth_start: Net worth at period start
+        net_worth_change: Net worth change
+        net_worth_change_percent: Net worth change, %
+        income: Income
+        expenses: Expenses
+        savings: Saved
+        savings_rate: Savings rate
+      how_to_read:
+        title: How to read this
+        best: "Your net worth grew most when counted in %{currency}: %{percent}."
+        rates: The columns differ by more than one exchange rate. Each amount converts at the rate of its own day, so a currency that fell during the period makes your money look like it grew in it.
+        strong: The currency where growth is smallest is the one that held its value best. Real growth is what you see in the currency you spend.
+    conversions:
+      subtitle: What you actually got converting between currencies, from your recorded transfers, fees included.
+      matrix:
+        title: Best rate for every pair
+        description: Units of the column currency you got per unit of the row currency, by the best route your transfers show.
+        from_to: From → to
+        direct: direct
+        via: via %{currencies}
+      direct:
+        title: Your direct conversions
+        description: Transfers between your own accounts in different currencies, averaged by volume.
+      chains:
+        title: Through intermediate currencies
+        description: Rates for routes like RUB → TRY → EUR, multiplied from the average rate of each step.
+        no_direct: no direct
+        empty: No routes through an intermediate currency yet. They appear once you have conversions that link up, such as RUB → TRY and TRY → EUR.
+      columns:
+        pair: Pair
+        route: Route
+        count: Transfers
+        paid: Sent
+        received: Received
+        rate: Your average rate
+        market: Market rate
+        loss: Vs market
+        dates: Dates
+        vs_direct: Vs direct
+      how_to_read:
+        title: How to read this
+        fees: Fees recorded on a transfer count against its rate, so the rate is what actually reached the other account.
+        loss: '"Vs market" compares what you got with the market rate on the same days. -2 % means you received 2 % less than the market rate would have given.'
+        chains: A route through another currency is worth it when its rate is higher than the direct one. "Vs direct" shows by how much.
+      empty:
+        title: No conversions yet
+        description: Mark a transfer between accounts in different currencies, or upload statements from both banks, and the rates you got will show up here.

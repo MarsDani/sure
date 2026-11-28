@@ -130,3 +130,10 @@ backfill_account_logos:
   active_job: true
   queue: "scheduled"
   description: "Fetches icons for accounts with an institution domain and no logo"
+
+import_display_currency_rates:
+  cron: "45 2 * * *" # daily at 2:45 AM, after the market data import
+  class: "ImportDisplayCurrencyRatesJob"
+  active_job: true
+  queue: "scheduled"
+  description: "Stores the exchange rates each family needs to view its figures in its display currencies"
