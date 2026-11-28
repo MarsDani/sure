@@ -1,5 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 import * as d3 from "d3";
+import { chartColor } from "utils/chart_palette";
 import { CHART_TOOLTIP_CLASSES } from "utils/chart_tooltip";
 import SettledResize from "utils/settled_resize";
 
@@ -972,7 +973,7 @@ export default class extends Controller {
   }
 
   get _trendColor() {
-    return this.dataValue.trend.color;
+    return chartColor(this.dataValue.trend.color);
   }
 
   get _d3Line() {

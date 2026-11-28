@@ -2,6 +2,7 @@ import { Controller } from "@hotwired/stimulus";
 import * as d3 from "d3";
 import { sankey, sankeyCenter } from "d3-sankey";
 import { formatCashFlowCurrency } from "utils/cash_flow_chart_data";
+import { chartColor, resolveCssColor } from "utils/chart_palette";
 import { CHART_TOOLTIP_CLASSES } from "utils/chart_tooltip";
 import { sankeyLabelOnRight } from "utils/sankey_align";
 import { hiddenSankeyLabels } from "utils/sankey_labels";
@@ -369,7 +370,9 @@ export default class extends Controller {
     let colorStr = nodeColor || defaultColor;
 
     // Map CSS variables to hex values for d3 color manipulation
-    colorStr = this.constructor.CSS_VAR_MAP[colorStr] || colorStr;
+    colorStr = chartColor(colorStr);
+    colorStr =
+      this.constructor.CSS_VAR_MAP[colorStr] || resolveCssColor(colorStr);
 
     // Unmapped CSS vars cannot be manipulated, return as-is
     if (colorStr.startsWith("var(--")) return colorStr;
@@ -408,7 +411,10 @@ export default class extends Controller {
     nodeGroups
       .append("path")
       .attr("d", (d) => this.#nodePath(d))
-      .attr("fill", (d) => d.color || this.constructor.DEFAULT_COLOR)
+      .attr(
+        "fill",
+        (d) => chartColor(d.color) || this.constructor.DEFAULT_COLOR,
+      )
       .attr("stroke", (d) => (d.color ? "none" : "var(--color-gray-500)"));
 
     const hiddenLabels = this.#addNodeLabels(

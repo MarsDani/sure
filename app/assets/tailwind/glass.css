@@ -1,7 +1,9 @@
 /*
- * Glass theme. Surface and container tokens are translucent, so the page
- * paints soft blooms behind them. Colors come from tokens and flip with
- * [data-theme=dark].
+ * Light glass theme. Surface and container tokens are translucent, so the page
+ * paints soft blooms behind them: a warm one, a cool one and a white glow.
+ * Each container reads as a pane of glass through a diagonal sheen and a bright
+ * top edge here, and a thin rim and soft drop shadow from the shadow-border-*
+ * tokens. Colors come from tokens and flip with [data-theme=dark].
  *
  * backdrop-filter is limited to floating panels: on an in-flow container it
  * creates a stacking context and a containing block for fixed descendants,
@@ -14,24 +16,26 @@ body {
 
 body {
   background-image:
-    radial-gradient(52rem 40rem at 6% -8%, var(--color-glass-bloom-1), transparent 70%),
-    radial-gradient(46rem 36rem at 98% 106%, var(--color-glass-bloom-2), transparent 70%),
-    radial-gradient(38rem 30rem at 58% 42%, var(--color-glass-bloom-3), transparent 70%);
+    radial-gradient(48rem 38rem at 2% -8%, var(--color-glass-bloom-1), transparent 66%),
+    radial-gradient(56rem 44rem at 102% 106%, var(--color-glass-bloom-2), transparent 68%),
+    radial-gradient(30rem 24rem at 78% 8%, var(--color-glass-bloom-1), transparent 70%),
+    radial-gradient(40rem 30rem at 50% 45%, var(--color-glass-bloom-3), transparent 72%);
   background-attachment: fixed;
   background-repeat: no-repeat;
 }
 
-/* A light top edge gives containers the look of a pane of glass. */
 .bg-container {
-  background-image: linear-gradient(to bottom, var(--color-glass-edge), transparent 1.5px);
+  background-image:
+    linear-gradient(to bottom, var(--color-glass-edge), transparent 1.5px),
+    linear-gradient(135deg, var(--color-glass-sheen), transparent 42%);
 }
 
 /* Floating panels sit over detailed content, so they blur what is behind. */
 [data-ds--menu-target="content"] > .bg-container,
 [data-ds--popover-target="content"] > .bg-container,
 .absolute.z-50.bg-container {
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
-  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
 }
 
 /* Dialogs and drawers stay nearly opaque: menus inside them position as fixed. */

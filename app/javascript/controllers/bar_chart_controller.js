@@ -1,5 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 import * as d3 from "d3";
+import { CHART_ACCENT, CHART_INK } from "utils/chart_palette";
 import { CHART_TOOLTIP_CLASSES } from "utils/chart_tooltip";
 import SettledResize from "utils/settled_resize";
 
@@ -77,7 +78,7 @@ export default class extends Controller {
       .attr("transform", `translate(${margin.left},${margin.top})`);
 
     const series = ["income", "expense"];
-    const seriesColor = { expense: "var(--color-gray-400)", income: "var(--color-success)" };
+    const seriesColor = { expense: CHART_ACCENT, income: CHART_INK };
 
     const x0 = d3
       .scaleBand()
@@ -204,7 +205,7 @@ export default class extends Controller {
   _tooltipTemplate(month, key) {
     const label = key === "income" ? this.incomeLabelValue : this.expenseLabelValue;
     // Match the bar/legend palette — expenses render gray, not destructive red.
-    const color = key === "income" ? "var(--color-success)" : "var(--color-gray-400)";
+    const color = key === "income" ? CHART_INK : CHART_ACCENT;
 
     return `
       <div class="text-xs text-secondary mb-1">${month.label}</div>

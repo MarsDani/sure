@@ -11,6 +11,15 @@
             method: :patch,
             icon: locked ? "lock-open" : "lock") %>
       <% end %>
+      <% if Current.user.admin? && !Current.family.categories_locked? %>
+        <% menu.with_item(
+            variant: "button",
+            text: t("category_palettes.menu_item"),
+            href: category_palette_path,
+            method: :post,
+            icon: "palette",
+            confirm: CustomConfirm.new(title: t("category_palettes.confirm.title"), body: t("category_palettes.confirm.body"), btn_text: t("category_palettes.confirm.button"))) %>
+      <% end %>
       <% menu.with_item(
           variant: "link",
           text: t(".merge"),

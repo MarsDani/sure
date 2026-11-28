@@ -16,49 +16,56 @@
   --color-destructive: var(--color-red-500);
   --color-info: var(--color-blue-600);
   --color-shadow: --alpha(var(--color-black) / 6%);
-  --color-link: var(--color-rose-600);
+  --color-link: var(--color-ember-600);
   --color-focus-ring: var(--color-alpha-black-700);
   --color-tertiary: var(--color-alpha-black-100);
-  --color-surface: rgba(246, 241, 242, 0.30);
-  --color-surface-hover: rgba(28, 20, 24, 0.05);
-  --color-surface-inset: rgba(28, 20, 24, 0.05);
-  --color-surface-inset-hover: rgba(28, 20, 24, 0.08);
-  --color-container: rgba(255, 255, 255, 0.55);
-  --color-container-hover: rgba(255, 255, 255, 0.72);
-  --color-container-inset: rgba(255, 255, 255, 0.38);
-  --color-container-inset-hover: rgba(255, 255, 255, 0.55);
-  --color-nav-indicator: var(--color-rose-500);
+  --color-surface: rgba(244, 244, 247, 0.30);
+  --color-surface-hover: rgba(20, 20, 24, 0.04);
+  --color-surface-inset: rgba(20, 20, 24, 0.045);
+  --color-surface-inset-hover: rgba(20, 20, 24, 0.07);
+  --color-container: rgba(255, 255, 255, 0.30);
+  --color-container-hover: rgba(255, 255, 255, 0.56);
+  --color-container-inset: rgba(255, 255, 255, 0.28);
+  --color-container-inset-hover: rgba(255, 255, 255, 0.46);
+  --color-nav-indicator: var(--color-black);
   --color-toggle-track: var(--color-gray-300);
   --color-destructive-subtle: var(--color-red-200);
-  --color-page: #EFE6E8;
-  --color-glass-edge: rgba(255, 255, 255, 0.75);
-  --color-glass-bloom-1: rgba(226, 185, 190, 0.85);
-  --color-glass-bloom-2: rgba(201, 166, 194, 0.65);
-  --color-glass-bloom-3: rgba(243, 214, 200, 0.75);
-  --color-rose-25: #FCF8F8;
-  --color-rose-50: #F8F0F1;
-  --color-rose-100: #F1E1E3;
-  --color-rose-200: #E6CACD;
-  --color-rose-300: #DEB8BC;
-  --color-rose-400: #C99BA0;
-  --color-rose-500: #B07F85;
-  --color-rose-600: #99646B;
-  --color-rose-700: #7E4E55;
-  --color-rose-800: #5E3A3F;
-  --color-rose-900: #3D2629;
-  --color-rose-tint-5: --alpha(var(--color-rose-500) / 5%);
-  --color-rose-tint-10: --alpha(var(--color-rose-500) / 10%);
-  --color-gray-25: #FBF9FA;
-  --color-gray-50: #F8F6F6;
-  --color-gray-100: #F2EEEF;
-  --color-gray-200: #E9E5E5;
-  --color-gray-300: #D3CBCC;
-  --color-gray-400: #A4989A;
-  --color-gray-500: #7A6C6E;
-  --color-gray-600: #625658;
-  --color-gray-700: #3A3233;
-  --color-gray-800: #272122;
-  --color-gray-900: #191516;
+  --color-page: #E9E8EE;
+  --color-glass-edge: rgba(255, 255, 255, 0.90);
+  --color-glass-bloom-1: rgba(255, 158, 102, 0.72);
+  --color-glass-bloom-2: rgba(176, 166, 232, 0.70);
+  --color-glass-bloom-3: rgba(255, 255, 255, 0.45);
+  --color-glass-rim: rgba(255, 255, 255, 0.70);
+  --color-glass-sheen: rgba(255, 255, 255, 0.42);
+  --color-glass-shadow: rgba(40, 36, 60, 0.10);
+  --color-chart-ink: var(--color-gray-900);
+  --color-chart-accent: var(--color-ember-500);
+  --color-chart-accent-soft: var(--color-ember-300);
+  --color-chart-muted: var(--color-gray-300);
+  --color-ember-25: #FFF8F3;
+  --color-ember-50: #FFF0E5;
+  --color-ember-100: #FFDFC8;
+  --color-ember-200: #FFC39C;
+  --color-ember-300: #FFA266;
+  --color-ember-400: #FF8541;
+  --color-ember-500: #F96B1F;
+  --color-ember-600: #E2560B;
+  --color-ember-700: #B8430A;
+  --color-ember-800: #8A330C;
+  --color-ember-900: #5C230A;
+  --color-ember-tint-5: --alpha(var(--color-ember-500) / 5%);
+  --color-ember-tint-10: --alpha(var(--color-ember-500) / 10%);
+  --color-gray-25: #FAFAFA;
+  --color-gray-50: #F7F7F7;
+  --color-gray-100: #F0F0F0;
+  --color-gray-200: #E7E7E7;
+  --color-gray-300: #CFCFCF;
+  --color-gray-400: #9E9E9E;
+  --color-gray-500: #737373;
+  --color-gray-600: #5C5C5C;
+  --color-gray-700: #363636;
+  --color-gray-800: #242424;
+  --color-gray-900: #171717;
   --color-gray: var(--color-gray-500);
   --color-gray-tint-5: --alpha(var(--color-gray-500) / 5%);
   --color-gray-tint-10: --alpha(var(--color-gray-500) / 10%);
@@ -230,11 +237,11 @@
   --utility-text-inverse: var(--color-white);
   --utility-text-secondary: var(--color-gray-500);
   --utility-text-subdued: var(--color-gray-400);
-  --utility-shadow-border-xs: var(--shadow-xs), 0px 0px 0px 1px var(--color-alpha-black-50);
-  --utility-shadow-border-sm: var(--shadow-sm), 0px 0px 0px 1px var(--color-alpha-black-50);
-  --utility-shadow-border-md: var(--shadow-md), 0px 0px 0px 1px var(--color-alpha-black-50);
-  --utility-shadow-border-lg: var(--shadow-lg), 0px 0px 0px 1px var(--color-alpha-black-50);
-  --utility-shadow-border-xl: var(--shadow-xl), 0px 0px 0px 1px var(--color-alpha-black-50);
+  --utility-shadow-border-xs: inset 0px 0px 0px 1px var(--color-glass-rim), 0px 12px 32px -14px var(--color-glass-shadow), 0px 1px 3px -1px var(--color-glass-shadow);
+  --utility-shadow-border-sm: inset 0px 0px 0px 1px var(--color-glass-rim), 0px 14px 36px -14px var(--color-glass-shadow), 0px 2px 6px -2px var(--color-glass-shadow);
+  --utility-shadow-border-md: inset 0px 0px 0px 1px var(--color-glass-rim), 0px 18px 40px -16px var(--color-glass-shadow), 0px 4px 8px -2px var(--color-glass-shadow);
+  --utility-shadow-border-lg: inset 0px 0px 0px 1px var(--color-glass-rim), 0px 24px 48px -16px var(--color-glass-shadow), 0px 8px 16px -4px var(--color-glass-shadow);
+  --utility-shadow-border-xl: inset 0px 0px 0px 1px var(--color-glass-rim), 0px 32px 64px -20px var(--color-glass-shadow), 0px 12px 24px -4px var(--color-glass-shadow);
   --utility-border-primary: var(--color-alpha-black-300);
   --utility-border-secondary: var(--color-alpha-black-200);
   --utility-border-subdued: var(--color-alpha-black-50);
@@ -242,8 +249,8 @@
   --utility-border-destructive: var(--color-red-500);
   --utility-border-inverse: var(--color-alpha-white-200);
   --utility-divide-subdued: var(--color-alpha-black-50);
-  --utility-button-bg-primary: var(--color-rose-600);
-  --utility-button-bg-primary-hover: var(--color-rose-700);
+  --utility-button-bg-primary: var(--color-gray-900);
+  --utility-button-bg-primary-hover: var(--color-gray-800);
   --utility-button-bg-secondary: var(--color-container-hover);
   --utility-button-bg-secondary-hover: var(--color-surface-inset-hover);
   --utility-button-bg-secondary-strong: var(--color-gray-200);
@@ -271,25 +278,32 @@
     --color-destructive: var(--color-red-400);
     --color-info: var(--color-blue-500);
     --color-shadow: --alpha(var(--color-white) / 8%);
-    --color-link: var(--color-rose-300);
+    --color-link: var(--color-ember-400);
     --color-focus-ring: var(--color-alpha-white-700);
     --color-tertiary: var(--color-alpha-white-200);
-    --color-surface: rgba(18, 14, 16, 0.20);
+    --color-surface: rgba(14, 14, 16, 0.25);
     --color-surface-hover: rgba(255, 255, 255, 0.06);
     --color-surface-inset: rgba(255, 255, 255, 0.06);
     --color-surface-inset-hover: rgba(255, 255, 255, 0.09);
-    --color-container: rgba(255, 255, 255, 0.06);
+    --color-container: rgba(255, 255, 255, 0.055);
     --color-container-hover: rgba(255, 255, 255, 0.09);
     --color-container-inset: rgba(255, 255, 255, 0.04);
-    --color-container-inset-hover: rgba(255, 255, 255, 0.08);
-    --color-nav-indicator: var(--color-rose-300);
+    --color-container-inset-hover: rgba(255, 255, 255, 0.075);
+    --color-nav-indicator: var(--color-white);
     --color-toggle-track: var(--color-gray-700);
     --color-destructive-subtle: var(--color-red-800);
-    --color-page: #120E10;
-    --color-glass-edge: rgba(255, 255, 255, 0.12);
-    --color-glass-bloom-1: rgba(140, 82, 96, 0.85);
-    --color-glass-bloom-2: rgba(201, 155, 160, 0.42);
-    --color-glass-bloom-3: rgba(84, 52, 88, 0.90);
+    --color-page: #0E0E10;
+    --color-glass-edge: rgba(255, 255, 255, 0.14);
+    --color-glass-bloom-1: rgba(249, 107, 31, 0.26);
+    --color-glass-bloom-2: rgba(120, 110, 190, 0.24);
+    --color-glass-bloom-3: rgba(255, 255, 255, 0.04);
+    --color-glass-rim: rgba(255, 255, 255, 0.09);
+    --color-glass-sheen: rgba(255, 255, 255, 0.05);
+    --color-glass-shadow: rgba(0, 0, 0, 0.45);
+    --color-chart-ink: var(--color-gray-50);
+    --color-chart-accent: var(--color-ember-400);
+    --color-chart-accent-soft: var(--color-ember-700);
+    --color-chart-muted: var(--color-gray-600);
     --budget-unused-fill: var(--color-gray-500);
     --budget-unallocated-fill: var(--color-gray-700);
     --shadow-xs: 0px 1px 2px 0px --alpha(var(--color-white) / 8%);
@@ -305,11 +319,11 @@
     --utility-text-inverse: var(--color-gray-900);
     --utility-text-secondary: var(--color-gray-300);
     --utility-text-subdued: var(--color-gray-400);
-    --utility-shadow-border-xs: var(--shadow-xs), 0px 0px 0px 1px var(--color-alpha-white-50);
-    --utility-shadow-border-sm: var(--shadow-sm), 0px 0px 0px 1px var(--color-alpha-white-50);
-    --utility-shadow-border-md: var(--shadow-md), 0px 0px 0px 1px var(--color-alpha-white-50);
-    --utility-shadow-border-lg: var(--shadow-lg), 0px 0px 0px 1px var(--color-alpha-white-50);
-    --utility-shadow-border-xl: var(--shadow-xl), 0px 0px 0px 1px var(--color-alpha-white-50);
+    --utility-shadow-border-xs: inset 0px 0px 0px 1px var(--color-glass-rim), 0px 12px 32px -14px var(--color-glass-shadow), 0px 1px 3px -1px var(--color-glass-shadow);
+    --utility-shadow-border-sm: inset 0px 0px 0px 1px var(--color-glass-rim), 0px 14px 36px -14px var(--color-glass-shadow), 0px 2px 6px -2px var(--color-glass-shadow);
+    --utility-shadow-border-md: inset 0px 0px 0px 1px var(--color-glass-rim), 0px 18px 40px -16px var(--color-glass-shadow), 0px 4px 8px -2px var(--color-glass-shadow);
+    --utility-shadow-border-lg: inset 0px 0px 0px 1px var(--color-glass-rim), 0px 24px 48px -16px var(--color-glass-shadow), 0px 8px 16px -4px var(--color-glass-shadow);
+    --utility-shadow-border-xl: inset 0px 0px 0px 1px var(--color-glass-rim), 0px 32px 64px -20px var(--color-glass-shadow), 0px 12px 24px -4px var(--color-glass-shadow);
     --utility-border-primary: var(--color-alpha-white-500);
     --utility-border-secondary: var(--color-alpha-white-400);
     --utility-border-subdued: var(--color-alpha-white-200);
@@ -317,8 +331,8 @@
     --utility-border-destructive: var(--color-red-400);
     --utility-border-inverse: var(--color-alpha-black-300);
     --utility-divide-subdued: var(--color-alpha-white-200);
-    --utility-button-bg-primary: var(--color-rose-300);
-    --utility-button-bg-primary-hover: var(--color-rose-200);
+    --utility-button-bg-primary: var(--color-white);
+    --utility-button-bg-primary-hover: var(--color-gray-50);
     --utility-button-bg-secondary: var(--color-container-hover);
     --utility-button-bg-secondary-hover: var(--color-surface-inset-hover);
     --utility-button-bg-secondary-strong: var(--color-gray-700);
@@ -380,27 +394,27 @@
 }
 
 @utility shadow-border-xs {
-  box-shadow: var(--shadow-xs), 0px 0px 0px 1px var(--color-alpha-black-50);
+  box-shadow: inset 0px 0px 0px 1px var(--color-glass-rim), 0px 12px 32px -14px var(--color-glass-shadow), 0px 1px 3px -1px var(--color-glass-shadow);
   box-shadow: var(--utility-shadow-border-xs);
 }
 
 @utility shadow-border-sm {
-  box-shadow: var(--shadow-sm), 0px 0px 0px 1px var(--color-alpha-black-50);
+  box-shadow: inset 0px 0px 0px 1px var(--color-glass-rim), 0px 14px 36px -14px var(--color-glass-shadow), 0px 2px 6px -2px var(--color-glass-shadow);
   box-shadow: var(--utility-shadow-border-sm);
 }
 
 @utility shadow-border-md {
-  box-shadow: var(--shadow-md), 0px 0px 0px 1px var(--color-alpha-black-50);
+  box-shadow: inset 0px 0px 0px 1px var(--color-glass-rim), 0px 18px 40px -16px var(--color-glass-shadow), 0px 4px 8px -2px var(--color-glass-shadow);
   box-shadow: var(--utility-shadow-border-md);
 }
 
 @utility shadow-border-lg {
-  box-shadow: var(--shadow-lg), 0px 0px 0px 1px var(--color-alpha-black-50);
+  box-shadow: inset 0px 0px 0px 1px var(--color-glass-rim), 0px 24px 48px -16px var(--color-glass-shadow), 0px 8px 16px -4px var(--color-glass-shadow);
   box-shadow: var(--utility-shadow-border-lg);
 }
 
 @utility shadow-border-xl {
-  box-shadow: var(--shadow-xl), 0px 0px 0px 1px var(--color-alpha-black-50);
+  box-shadow: inset 0px 0px 0px 1px var(--color-glass-rim), 0px 32px 64px -20px var(--color-glass-shadow), 0px 12px 24px -4px var(--color-glass-shadow);
   box-shadow: var(--utility-shadow-border-xl);
 }
 
@@ -444,12 +458,12 @@
 }
 
 @utility button-bg-primary {
-  @apply bg-rose-600;
+  @apply bg-gray-900;
   @apply bg-(--utility-button-bg-primary);
 }
 
 @utility button-bg-primary-hover {
-  @apply bg-rose-700;
+  @apply bg-gray-800;
   @apply bg-(--utility-button-bg-primary-hover);
 }
 
