@@ -63,8 +63,10 @@ class AccountStatementsController < ApplicationController
       validation_errors << e.record.errors.full_messages.to_sentence
     end
 
+    started = PdfImport::Autopilot.start_imports_for(created)
+
     redirect_to redirect_after_create(account, created.first || duplicates.first),
-                flash_for_upload(created:, duplicates:, validation_errors:)
+                flash_for_upload(created:, duplicates:, validation_errors:, started:)
   end
 
   def update
@@ -194,13 +196,14 @@ class AccountStatementsController < ApplicationController
       statement.account ? account_path(statement.account, tab: "statements") : account_statement_path(statement)
     end
 
-    def flash_for_upload(created:, duplicates:, validation_errors: [])
+    def flash_for_upload(created:, duplicates:, validation_errors: [], started: [])
       alerts = []
       alerts << t("account_statements.create.duplicates", count: duplicates.size) if duplicates.any?
       alerts.concat(validation_errors.compact_blank)
 
       if created.any?
         flash = { notice: t("account_statements.create.success", count: created.size) }
+        flash[:notice] = t("account_statements.create.autopilot_started", count: started.size) if started.any?
         flash[:alert] = alerts.to_sentence if alerts.any?
         flash
       else

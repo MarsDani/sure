@@ -1,0 +1,13 @@
+# Strings for fork-only features, kept out of the upstream locale files.
+---
+en:
+  account_statements:
+    create:
+      autopilot_started:
+        one: "%{count} statement uploaded. It's being read now; if its account is clear and every line checks out, its transactions are added on their own. Otherwise it waits for you under Imports."
+        other: "%{count} statements uploaded. They're being read now; each one whose account is clear and whose lines all check out is added on its own. The rest wait for you under Imports."
+  settings:
+    hostings:
+      sync_settings:
+        statement_autopilot_label: Import statements automatically
+        statement_autopilot_description: "Uploaded PDF statements are read by AI, matched to an account by bank and account number, and published without review when every line checks out. Lines already on the account are skipped, and transfers between your accounts are paired. Anything uncertain waits under Imports."

@@ -85,6 +85,10 @@ x-rails-env: &rails_env
   ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
   ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
   ANTHROPIC_MAX_TOKENS: ${ANTHROPIC_MAX_TOKENS:-}
+  # Read, link and publish uploaded PDF statements without review when nothing is uncertain
+  STATEMENT_AUTOPILOT: ${STATEMENT_AUTOPILOT:-true}
+  # How far the implied rate of a cross-currency transfer may stray from the market rate (0.1 = 10%)
+  TRANSFER_MATCH_EXCHANGE_RATE_TOLERANCE: ${TRANSFER_MATCH_EXCHANGE_RATE_TOLERANCE:-}
   OPENAI_ACCESS_TOKEN: ${OPENAI_ACCESS_TOKEN:-}
   OPENAI_MODEL: ${OPENAI_MODEL:-}
   OPENAI_URI_BASE: ${OPENAI_URI_BASE:-}
