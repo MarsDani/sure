@@ -192,6 +192,17 @@ class PagesController < ApplicationController
     def dashboard_section_builders
       {
         "insights_feed" => -> { insights_feed_section },
+        "cashflow_sankey" => -> {
+          {
+            key: "cashflow_sankey",
+            title: "pages.dashboard.cashflow_sankey.title",
+            partial: "pages/dashboard/cashflow_sankey",
+            layout: section_layout("cashflow_sankey"),
+            locals: { sankey_data: cashflow_sankey_data, period: @period },
+            visible: @accounts.any?,
+            collapsible: true
+          }
+        },
         "wealth_plan" => -> {
           plan = Family::WealthPlan.new(income_statement: dashboard_income_statement, balance_sheet: @balance_sheet, period: @period)
           {
@@ -201,17 +212,6 @@ class PagesController < ApplicationController
             layout: section_layout("wealth_plan"),
             locals: { plan: plan, period: @period },
             visible: @accounts.any? && plan.available?,
-            collapsible: true
-          }
-        },
-        "cashflow_sankey" => -> {
-          {
-            key: "cashflow_sankey",
-            title: "pages.dashboard.cashflow_sankey.title",
-            partial: "pages/dashboard/cashflow_sankey",
-            layout: section_layout("cashflow_sankey"),
-            locals: { sankey_data: cashflow_sankey_data, period: @period },
-            visible: @accounts.any?,
             collapsible: true
           }
         },
@@ -398,8 +398,7 @@ class PagesController < ApplicationController
       keys = dashboard_section_builders.keys
       saved = Current.user.dashboard_section_order & keys
       unsaved = keys - saved
-      leading = %w[insights_feed wealth_plan]
-      (unsaved & leading) + saved + (unsaved - leading)
+      (unsaved & %w[insights_feed]) + saved + (unsaved - %w[insights_feed])
     end
 
     # Resolves a section's layout guardrails, applying the user's height preset
