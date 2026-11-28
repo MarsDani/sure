@@ -107,4 +107,30 @@ class AssistantConfigurableTest < ActiveSupport::TestCase
     assert_includes config[:instructions],
       "Never mention internal tool or function names in your responses"
   end
+
+  test "instructions ask for replies in the user's interface language" do
+    chat = chats(:one)
+    chat.user.update!(locale: "ru")
+
+    instructions = Assistant.config_for(chat)[:instructions]
+
+    assert_includes instructions, "always answer in Russian (ru)"
+  end
+
+  test "reply language falls back to the family locale" do
+    chat = chats(:one)
+    chat.user.update!(locale: nil)
+    chat.user.family.update!(locale: "de")
+
+    instructions = Assistant.config_for(chat)[:instructions]
+
+    assert_includes instructions, "always answer in German (de)"
+  end
+
+  test "intro instructions also set the reply language" do
+    chat = chats(:intro)
+    chat.user.update!(locale: "ru")
+
+    assert_includes Assistant.config_for(chat)[:instructions], "always answer in Russian (ru)"
+  end
 end
