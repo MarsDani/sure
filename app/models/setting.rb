@@ -251,6 +251,9 @@ class Setting < RailsSettings::Base
   end
   field :syncs_include_pending, type: :boolean, default: SYNCS_INCLUDE_PENDING_DEFAULT
   field :auto_sync_enabled, type: :boolean, default: ENV.fetch("AUTO_SYNC_ENABLED", "1") == "1"
+  # Uploaded PDF statements are read, linked and published without review
+  # when nothing about them is uncertain; see PdfImport::Autopilot.
+  field :statement_autopilot, type: :boolean, default: ENV.fetch("STATEMENT_AUTOPILOT", "false") == "true"
   field :auto_sync_time, type: :string, default: ENV.fetch("AUTO_SYNC_TIME", "02:22")
   field :auto_sync_timezone, type: :string, default: ENV.fetch("AUTO_SYNC_TIMEZONE", "UTC")
 
