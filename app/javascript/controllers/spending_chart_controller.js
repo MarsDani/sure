@@ -1,5 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 import * as d3 from "d3";
+import { CHART_ACCENT, CHART_COMPARISON_COLORS } from "utils/chart_palette";
 import { CHART_TOOLTIP_CLASSES } from "utils/chart_tooltip";
 import SettledResize from "utils/settled_resize";
 
@@ -10,15 +11,9 @@ import SettledResize from "utils/settled_resize";
 // day-of-month axis. Lifecycle mirrors bar_chart/time_series_chart
 // (install/teardown, ResizeObserver, turbo:load reinstall, page-relative
 // tooltip positioning).
-const CURRENT_COLOR = "var(--color-success)";
+const CURRENT_COLOR = CHART_ACCENT;
 // Compared months, newest first; the server offers at most this many.
-const COMPARISON_COLORS = [
-  "var(--color-gray-400)",
-  "var(--color-blue-500)",
-  "var(--color-violet-500)",
-  "var(--color-orange-500)",
-  "var(--color-pink-500)",
-];
+const COMPARISON_COLORS = CHART_COMPARISON_COLORS;
 
 // The axis column on the right is part of the margin.
 const MARGIN = { top: 8, right: 48, bottom: 20, left: 4 };

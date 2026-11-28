@@ -1,0 +1,13 @@
+---
+en:
+  category_palettes:
+    menu_item: Recolor in chart palette
+    confirm:
+      title: Recolor categories?
+      body: Every category gets a color from the black and orange chart palette, busiest categories first. Subcategories take their parent's color. Your current colors are replaced.
+      button: Recolor
+    create:
+      success:
+        one: 1 category recolored.
+        other: "%{count} categories recolored."
+      locked: Categories are locked. Unlock them to change their colors.

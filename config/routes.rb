@@ -489,6 +489,8 @@ Rails.application.routes.draw do
     resource :dropdown, only: :show
   end
 
+  resource :category_palette, only: :create
+
   resources :categories, except: :show do
     resources :deletions, only: %i[new create], module: :category
 
