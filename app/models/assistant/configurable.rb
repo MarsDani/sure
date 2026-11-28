@@ -59,7 +59,7 @@ module Assistant::Configurable
 
       if chat.user.ui_layout_intro?
         {
-          instructions: intro_instructions(preferred_currency, preferred_date_format),
+          instructions: intro_instructions(preferred_currency, preferred_date_format, user: chat.user),
           functions: []
         }
       else
@@ -71,7 +71,7 @@ module Assistant::Configurable
     end
 
     private
-      def intro_instructions(preferred_currency, preferred_date_format)
+      def intro_instructions(preferred_currency, preferred_date_format, user: nil)
         <<~PROMPT
           ## Your identity
 
@@ -99,7 +99,16 @@ module Assistant::Configurable
           - Use markdown for any lists or emphasis.
           - When money or timeframes are discussed, format currency with #{preferred_currency.symbol} (#{preferred_currency.iso_code}) and dates using #{preferred_date_format}.
           - Do not call external tools or functions.
+          - #{response_language_line(user)}
         PROMPT
+      end
+
+      # The interface language decides the reply language, so a Russian UI gets
+      # Russian answers even when the question or the data is in English.
+      def response_language_line(user)
+        locale = (user&.locale.presence || user&.family&.locale.presence || I18n.default_locale).to_sym
+        name = LanguagesHelper::LANGUAGE_MAPPING[locale] || locale.to_s
+        "Reply language: always answer in #{name} (#{locale}), the user's interface language, unless the user explicitly asks for another language."
       end
 
       def default_functions(user = nil)
@@ -119,6 +128,7 @@ module Assistant::Configurable
           - Today's date: #{Date.current}. For functions that require dates, use it as your reference point.
           - Date format: #{preferred_date_format}
           - Preferred currency: #{preferred_currency.iso_code} (symbol #{preferred_currency.symbol}, precision #{preferred_currency.default_precision}, format #{preferred_currency.default_format}, separator "#{preferred_currency.separator}", delimiter "#{preferred_currency.delimiter}")
+          - #{response_language_line(user)}
           #{accounts_context(user)}#{categories_context(user)}
         PROMPT
       end

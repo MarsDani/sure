@@ -1,0 +1,1925 @@
+# Russian strings that the upstream locale files don't have yet.
+# Kept apart from the upstream ru.yml files so syncing the fork never
+# conflicts with them; Rails deep-merges this file with the rest.
+# Keys here can be removed once upstream ships the same translation.
+---
+ru:
+  UI:
+    account:
+      activity_date:
+        projected: Прогноз
+        projected_balance_tooltip: 'Оценка: текущий баланс плюс запланированные записи до этой даты'
+      chart:
+        loan:
+          actual: Фактический баланс
+          aria_actual_history_starts: История фактического баланса начинается %{date}.
+          aria_composition: Подсказка у каждого платежа по графику делит его на %{principal} и %{interest}.
+          aria_description: График остатка по кредиту. Фактический баланс %{current_balance}. Погашение по исходному графику %{scheduled_payoff_date}. Прогноз погашения от сегодняшнего баланса %{projected_payoff_date}.
+          aria_extra_payoff: 'Прогноз погашения с досрочным платежом: %{date}.'
+          aria_interest_share: В платежах первого года около %{first}% суммы — проценты, в платежах последнего года — около %{last}%.
+          aria_interest_share_overall: Во всех платежах около %{share}% суммы — проценты.
+          extra: С досрочным погашением
+          interactive_chart: интерактивный график
+          interest_saved: Сэкономлено на процентах
+          interest_share: Доля процентов
+          legend: Ряды графика
+          months_saved:
+            few: на %{count} месяца раньше графика
+            many: на %{count} месяцев раньше графика
+            one: на %{count} месяц раньше графика
+            other: на %{count} месяца раньше графика
+          no_payoff: не погашается при текущем платеже
+          not_converged: 'При текущем платеже этот остаток не будет погашен к исходной дате окончания: останется долг %{balloon}.'
+          on_schedule: По графику
+          principal_share: Доля основного долга
+          projected: Прогноз от сегодняшнего дня
+          projected_payoff: Прогноз погашения
+          projection_basis: Сравнивает сегодняшний фактический баланс с балансом по графику на тот же день. Платёж, внесённый раньше срока, до этой даты считается опережением, а внесённый позже — отставанием.
+          scheduled: Исходный график
+          since_start: с начала кредита
+          today: Сегодня
+        title:
+          loan_remaining_balance: Остаток долга
+  account_order:
+    manual:
+      label: Вручную (перетащите, чтобы изменить порядок)
+      label_short: Вручную
+  accounts:
+    confirm_unlink:
+      warning_wallet_connection: Все счета этого подключения Apple Wallet будут отвязаны. Их операции и балансы сохранятся. Подключиться снова можно через iOS-приложение Sure, настроив Wallet заново.
+    form:
+      cost_basis_method_hint: Как продажа сопоставляется с купленными ранее бумагами. При смене метода пересчитываются прошлая реализованная прибыль и средняя цена текущих позиций. Если себестоимость проданных бумаг неизвестна, прибыль по продаже будет показана как неизвестная.
+      cost_basis_method_label: Метод расчёта себестоимости
+      cost_basis_methods:
+        average: Средняя цена
+        fifo: Первым пришёл — первым ушёл (FIFO)
+    index:
+      financekit_accounts:
+        description: Управляйте подключениями Apple Wallet и синхронизацией в iOS-приложении Sure.
+        title: Apple Wallet
+    reconcile_all:
+      invalid_status: Выберите корректный статус сверки.
+      not_manual_account: Массовая сверка доступна только для счетов, которые ведутся вручную.
+      success:
+        few: '%{count} операции отмечены как «%{status}».'
+        many: '%{count} операций отмечены как «%{status}».'
+        one: '%{count} операция отмечена как «%{status}».'
+        other: '%{count} операции отмечены как «%{status}».'
+    reconciliation_indicator:
+      matched: Все операции сверены
+      needs_attention: Операции нужно сверить
+    scheduled_balance_tooltip:
+      current: Текущий баланс
+      description: Ваш баланс после проведения всех запланированных операций
+      projected: Прогнозный баланс
+      scheduled: Запланировано
+    show:
+      menu:
+        reconcile_all:
+          cleared: Отметить все как проведённые
+          confirm_accept: Отметить все как «%{status}»
+          confirm_body: Статус сверки изменится у всех операций этого счёта. Загруженные выписки не изменятся.
+          confirm_title: Отметить все операции как «%{status}»?
+          reconciled: Отметить все как сверенные
+          unreconciled: Отметить все как несверенные
+      tabs:
+        extra_repayments: Досрочные погашения
+    sidebar:
+      reorder_account: Переместить %{account}
+      reorder_hint: 'Перетащите, чтобы изменить порядок. С клавиатуры: нажмите Enter, затем стрелки.'
+      sort_mode:
+        done: Готово
+        hint: Перетаскивайте счета за маркер, чтобы изменить порядок.
+        start: Упорядочить счета
+  activerecord:
+    attributes:
+      account/accountable:
+        purchase_date: Дата покупки
+      depository:
+        subtype: Тип счёта
+      investment:
+        subtype: Тип инвестиций
+      loan:
+        subtype: Тип кредита
+      property:
+        cost_tag: Тег расходов
+      recurring_transaction:
+        bank_reference: Банковская ссылка
+        frequency_interval: Интервал повтора
+      rule:
+        new_rule_group_name: Новая группа
+        rule_group: Группа
+      rule_group:
+        name: Название
+      user:
+        password_challenge: Текущий пароль
+      vehicle:
+        purchase_date: Дата покупки
+    errors:
+      models:
+        account:
+          attributes:
+            base:
+              cost_tag_other_family: Тег расходов должен быть одним из ваших тегов
+        family_merchant:
+          attributes:
+            logo:
+              invalid_content_type: должен быть изображением JPEG, PNG или WebP
+              invalid_file_size: размер файла должен быть меньше %{max_megabytes} МБ
+        goal:
+          attributes:
+            base:
+              missing_exchange_rate: Для одного из счетов этой цели ещё нет обменного курса, поэтому её нельзя завершить.
+        import/monarch_account_mapping:
+          target_taken: '%{account} уже назначен другому счёту Monarch. Выберите другой счёт для %{monarch} или импортируйте его как новый.'
+        invitation:
+          attributes:
+            email:
+              own_email: не может быть вашим собственным адресом
+        monarch_import:
+          blank_account: В строке нет названия счёта. Проверьте, что это экспорт из Monarch.
+          blank_transaction_id: У операции нет Id. Проверьте, что это экспорт операций из Monarch.
+          date_out_of_range: '%{value} выходит за диапазон дат, которые импортирует Sure (с %{from} по %{to})'
+          files:
+            balances: балансы
+            transactions: операции
+          invalid_date: '%{value} — не дата в формате 2024-01-31'
+          invalid_number: '%{value} — не число'
+          malformed_csv: 'Файл %{file} не читается как CSV: %{error}'
+          missing_columns: В файле %{file} нет колонок %{columns}. Это точно экспорт из Monarch?
+          no_accounts: В экспорте нет ни одного счёта. Проверьте, что вы выгрузили из Monarch нужные файлы.
+          opening_balance_changed: Начальный баланс счёта %{account} изменился во время импорта. Проверьте импорт и опубликуйте его снова.
+          target_not_supported: Sure больше не может импортировать в %{accounts}. Назначением должны быть ручные счета без позиций и сделок. Выберите другие счета и опубликуйте снова.
+        property:
+          attributes:
+            cost_tag:
+              other_family: должен быть одним из ваших тегов
+        recurring_transaction:
+          attributes:
+            bank_reference:
+              needs_account_and_expense: работает только для расходного счёта к оплате с привязанным счётом, потому что сопоставляется с платежами этого счёта
+        rule:
+          split_not_alone: У правила разделения не может быть других действий
+        rule/action:
+          attributes:
+            value:
+              fixed_requires_exact_amount_condition: для разделения на фиксированные суммы нужно условие правила с точной суммой операции (например, Сумма = 42,00), иначе части не всегда сойдутся с итогом каждой подходящей операции
+              fixed_shares_must_equal_condition_amount: части должны в сумме давать %{amount} — точную сумму из условия этого правила
+              invalid_config: должно быть корректной настройкой разделения
+              invalid_split_count: должно содержать от %{min} до %{max} частей
+              percentages_must_total_100: проценты должны в сумме давать 100 (сейчас %{total})
+              split_category_invalid: категория части №%{index} не принадлежит этой семье
+              split_merchant_invalid: продавец части №%{index} не принадлежит этой семье
+              split_name_invalid: название части №%{index} содержит недопустимые символы
+              split_name_required: у части №%{index} нет названия
+              split_name_too_long: название части №%{index} слишком длинное (максимум 255 символов)
+              split_share_invalid: доля части №%{index} должна быть положительным числом
+              split_tags_invalid: у части №%{index} есть тег, который не принадлежит этой семье
+              split_type_invalid: тип части №%{index} должен быть фиксированной суммой или процентом
+        rule/condition:
+          attributes:
+            value:
+              regex_backreference: не может содержать обратные ссылки (от \1 до \9)
+              regex_invalid: не является корректным регулярным выражением
+              regex_too_complex: слишком сложное, чтобы безопасно его выполнить
+              regex_too_long: слишком длинное (максимум %{count} символов)
+        sophtron_item:
+          attributes:
+            base_url:
+              official_hosts_only: должно быть пустым или https://api.sophtron.com/api
+        vehicle:
+          attributes:
+            purchase_date:
+              must_precede_entries: должна быть раньше самой старой записи счёта
+    models:
+      rule_group:
+        few: Группы
+        many: Групп
+        one: Группа
+        other: Группы
+  ai:
+    availability:
+      capability_missing:
+        admin: '%{feature} недоступно: ни одна из настроенных моделей ИИ этого не умеет. Проверьте модели в «Настройки → Самостоятельный хостинг».'
+        member: '%{feature} недоступно: ни одна из настроенных моделей ИИ этого не умеет.'
+      no_family_consent:
+        member: Для функции «%{feature}» администратор семьи должен включить ИИ. Это можно сделать в ИИ-ассистенте.
+      not_configured:
+        admin: '%{feature} недоступно: для этого не настроена модель ИИ. Добавьте её в «Настройки → Самостоятельный хостинг».'
+        member: '%{feature} недоступно: ИИ для этого не настроен на этом сервере.'
+      user_disabled:
+        member: Для функции «%{feature}» нужно включить ИИ. Это можно сделать в ИИ-ассистенте.
+    consent_rows:
+      bill_setup: Счета к оплате
+      categorize: Категории
+      chat: Чат
+      detect_merchants: Продавцы
+      embed: Документы
+      extract_pdf: Импорт PDF
+    sends:
+      bill_configuration: Текущие настройки счёта к оплате
+      category_names: Названия ваших категорий
+      chat_messages: Ваши сообщения в чате
+      depends_on_vector_store: Загруженные вами документы — целыми файлами в векторное хранилище или фрагментами текста в модель эмбеддингов
+      looked_up_financial_data: Финансовые данные, которые ассистент находит для ответа
+      merchant_names: Названия продавцов
+      provider_category_hints: Категории, которые предлагает ваш банк
+      search_query: Текст вашего поиска
+      stored_document_text: Текст выписок из вашего хранилища
+      transaction_amounts: Суммы операций
+      transaction_dates: Даты операций
+      transaction_names: Названия операций
+      uploaded_document: Документ, который вы загружаете
+  assistant:
+    external:
+      model_catalog:
+        default_agent_label: Агент по умолчанию (%{id})
+        named_agent_label: '%{name} (%{id})'
+  bills:
+    detail:
+      once_kind_hint: Отметьте операцию как разовую, чтобы она не влияла на средние значения.
+      rule_detected: Сопоставляются операции с названием %{name}
+      rule_reference: С этим счётом к оплате сопоставляются платежи с «%{reference}» в назначении, независимо от суммы и даты
+      rule_reference_only: С этим счётом к оплате сопоставляются только платежи с «%{reference}» в назначении, независимо от суммы и даты
+    match:
+      reference: Назначение платежа содержит «%{reference}»
+      same_transfer: Перевод на тот же счёт
+    month_pulse:
+      pulse_until: до %{date}
+  breadcrumbs:
+    classifier: Классификатор
+    portfolio: Портфель
+  budgets:
+    available_cash:
+      currency_warning: Балансы в %{currencies} не учтены, потому что курса к %{currency} пока нет.
+  categories:
+    index:
+      lock_categories: Запретить создание категорий
+      locked_message: Создание категорий заблокировано. Импорт и синхронизация с банком по-прежнему могут добавлять категории.
+      unlock_categories: Разрешить создание категорий
+    locked: Категории заблокированы. Разблокируйте их, чтобы добавить новую категорию.
+    toggle_lock:
+      locked: Категории заблокированы
+      unlocked: Категории разблокированы
+  category:
+    dropdowns:
+      show:
+        assign_error: Категория создана, но назначить её не удалось. Нажмите «Создать» ещё раз.
+        back: Назад
+        choose_parent: 'Создать «%{name}» внутри:'
+        create: Создать «%{name}»
+        create_as_subcategory: Добавить как подкатегорию…
+        create_error: Не удалось создать категорию. Попробуйте ещё раз.
+  chats:
+    ai_busy: Заканчиваю фоновую задачу и сразу займусь вашим сообщением.
+    reservation:
+      busy: Заканчиваю фоновую задачу, и я весь ваш. Продолжайте печатать!
+      ready_html: Я отложил фоновые задачи, чтобы сразу заняться вашим сообщением. Они вернутся через %{countdown} с — продолжайте печатать!
+  credit_cards:
+    due:
+      in_days:
+        few: Оплатить через %{count} дня
+        many: Оплатить через %{count} дней
+        one: Оплатить через %{count} день
+        other: Оплатить через %{count} дня
+        zero: Оплатить сегодня
+      overdue:
+        few: Просрочено на %{count} дня
+        many: Просрочено на %{count} дней
+        one: Просрочено на %{count} день
+        other: Просрочено на %{count} дня
+    form:
+      due_day: День оплаты
+      sophtron_balance_sign_auto: Автоматически
+      sophtron_balance_sign_credit: Кредит (банк должен вам)
+      sophtron_balance_sign_debt: Долг (вы должны банку)
+      sophtron_balance_sign_description: Меняйте это, только если Sophtron передаёт неоднозначный знак. В автоматическом режиме балансы и операции кредитных карт по-прежнему инвертируются. Ручная настройка также исправит знаки операций этой карты при следующей синхронизации.
+      sophtron_balance_sign_label: Значение баланса Sophtron
+      statement_close_day: День закрытия выписки
+      statement_cycle_description: День месяца, когда закрывается выписка, и день, к которому нужно внести платёж. Когда они заданы, на вкладке «Обзор» видно сумму последней выписки и то, что копится к следующей. У привязанной карты эти поля заполняются автоматически, а то, что вы указали вручную, сохраняется.
+    tabs:
+      overview:
+        above_minimum: Сумма этой выписки — %{balance}, выше минимального платежа %{minimum}. Если платить только минимум, остаток останется на карте под эту ставку.
+        annual_percentage_rate: Годовая процентная ставка
+        apr: Ставка
+        balance_carried_label: Перенесённый остаток
+        balance_updates: Изменения баланса
+        charges: Списания
+        closes_on_days:
+          few: Выписка закрывается %{date} (через %{count} дня)
+          many: Выписка закрывается %{date} (через %{count} дней)
+          one: Выписка закрывается %{date} (через %{count} день)
+          other: Выписка закрывается %{date} (через %{count} дня)
+          zero: Выписка закрывается %{date} (сегодня)
+        credit_toward_next: Переплата в счёт следующей выписки
+        due_on_days:
+          few: Срок %{date} (через %{count} дня)
+          many: Срок %{date} (через %{count} дней)
+          one: Срок %{date} (через %{count} день)
+          other: Срок %{date} (через %{count} дня)
+          zero: Срок %{date} (сегодня)
+        due_overdue_days:
+          few: Срок %{date} (просрочено на %{count} дня)
+          many: Срок %{date} (просрочено на %{count} дней)
+          one: Срок %{date} (просрочено на %{count} день)
+          other: Срок %{date} (просрочено на %{count} дня)
+        edit_card_details: Изменить данные карты
+        estimated_interest_label: Ожидаемые проценты
+        monthly_rate_label: Месячная ставка
+        multi_currency_unavailable: В этой выписке есть записи в нескольких валютах, и без курса для каждой их нельзя сложить. Балансы оставлены пустыми, а не угаданы.
+        no_cycle_description: Укажите день закрытия выписки и день оплаты, и здесь появится сумма последней выписки и то, что копится к следующей. У привязанной карты они обычно заполняются сами.
+        no_cycle_title: Цикл выписки не задан
+        payments_applied: Внесённые платежи
+        per_month: '%{amount}/мес.'
+        scheduled_payment: Запланированный платёж %{amount} на %{date}
+        since_last_statement: С последней выписки
+        statement_balance: Сумма выписки
+        status_paid: Оплачено
+        status_partial: Оплачено частично
+        unknown: Неизвестно
+    update:
+      sophtron_balance_sign_error: Не удалось применить значение баланса Sophtron. Прежняя настройка сохранена. Попробуйте ещё раз.
+  demo_family_refresh_mailer:
+    completed:
+      activity_heading: Активность за период
+      families_label: Создано новых семейных аккаунтов
+      family_heading: Прежняя демо-семья
+      family_not_found: Не найдена
+      from_label: 'С:'
+      id_label: 'ID:'
+      period_heading: Отчётный период (UTC)
+      sessions_label: Уникальные сессии входа в прежнюю демо-семью
+      subject: Обновление демо-семьи завершено
+      time_format: '%d.%m.%Y в %H:%M:%S UTC'
+      to_label: 'По:'
+  depositories:
+    subtypes:
+      cash:
+        long: Наличные
+        short: Наличные
+  family_merchants:
+    form:
+      logo_hint: Заменяет логотип с сайта. JPEG, PNG или WebP, до %{max_megabytes} МБ.
+      logo_label: Логотип
+      remove_logo_label: Удалить загруженный логотип
+  goals:
+    consume:
+      errors:
+        missing_exchange_rate: Для валюты этого счёта пока нет курса, поэтому эту трату нельзя записать.
+      goal_currency_hint: Введите сумму в %{currency}. Для счёта в другой валюте она пересчитывается по сегодняшнему курсу, прежде чем списаться с резерва этого счёта.
+    currency_warning:
+      body:
+        few: Курсов из %{from} в %{to} пока нет, поэтому эти балансы не вошли в итог.
+        many: Курсов из %{from} в %{to} пока нет, поэтому эти балансы не вошли в итог.
+        one: Курса %{from} → %{to} пока нет, поэтому балансы в %{from} не вошли в этот итог.
+        other: Курсов из %{from} в %{to} пока нет, поэтому эти балансы не вошли в итог.
+      settings_link: Настройки провайдера курсов валют
+      title: Часть балансов не учтена
+    form:
+      earmark:
+        converted: Этот резерв ≈ {amount}.
+      fields:
+        currency_conversion_hint: Счета могут быть в разных валютах. Итоги пересчитываются в %{currency}, а резервы на счетах остаются в валюте каждого счёта.
+    goal_card:
+      pace_unknown: Темп неизвестен
+      pace_unknown_with_target: Темп неизвестен · цель %{target}/мес.
+      partial_total: Часть балансов не учтена (пока нет курса)
+    index:
+      kpi:
+        on_track_sub_parts:
+          pace_unknown:
+            few: '%{count} с неизвестным темпом'
+            many: '%{count} с неизвестным темпом'
+            one: '%{count} с неизвестным темпом'
+            other: '%{count} с неизвестным темпом'
+    show:
+      funding_accounts:
+        converted: ≈ %{amount}
+        rate_unavailable: Курса пока нет, поэтому этот счёт не учитывается.
+      projection:
+        pace_unknown: По этим счетам пока мало истории, чтобы оценить темп, поэтому прогноза нет.
+      status_callout:
+        pace_unknown: 'пока нельзя оценить темп по этим счетам: нужен баланс, обновлённый за последний год, и история балансов за год'
+    status:
+      pace_unknown: Темп неизвестен
+  holding_lots:
+    provider_cost: Себестоимость этой позиции передаёт провайдер, поэтому себестоимость лотов задать нельзя.
+    unlock:
+      success: Ручная себестоимость сброшена.
+    update:
+      error: 'Введите полную стоимость пакета: ноль или больше.'
+      success: Себестоимость лота обновлена.
+  holdings:
+    lots:
+      opening: Было до первой сделки
+      per_unit: '%{amount} за единицу'
+      provider_cost_clear_hint: Себестоимость, заданную раньше, всё ещё можно сбросить.
+      provider_cost_hint: Себестоимость этой позиции передаёт провайдер, поэтому себестоимость лотов задать нельзя.
+      save: Сохранить
+      title: Лоты
+      total_cost_hint: Сколько стоил весь пакет при покупке. Если удалить его сделку, лот и заданная вами стоимость тоже удалятся.
+      total_cost_label: Всего заплачено за лот
+      unknown: Цена за единицу неизвестна
+      unlock: Сбросить ручную себестоимость
+  import:
+    configurations:
+      monarch:
+        account_column: Название счёта
+        balance_column: Баланс сегодня
+        balance_label: Баланс сегодня для %{name}
+        description: Выберите, куда пойдёт каждый счёт, какого он типа и что перенести.
+        destination_column: Импортировать в
+        destination_label: Куда импортировать %{name}
+        help_account: Импортируйте в новый счёт с любым названием или в один из ваших ручных счетов. Существующий счёт сохраняет название, тип и свои записи, а его начальный баланс переносится на начало истории Monarch, если попадает в неё. Статус счёта будет таким, какой вы выберете. В счета с позициями или сделками импортировать нельзя.
+        help_balance: «Баланс сегодня» берётся из последнего баланса в Monarch. Если он устарел, измените его — значение будет записано как сегодняшний баланс. Долги по картам и кредитам вводите положительными числами.
+        help_closed: Поставьте статус «Закрыт» для счетов, которые вы закрыли. Их баланс обнулится на следующий день после последнего баланса в Monarch, они скроются из текущих балансов, но останутся в истории капитала. Счета с отметкой «неактивен» не имели операций последние %{days} дней, но это не всегда значит, что они закрыты.
+        help_title: Как работает каждый выбор
+        help_transactions: Выключите операции, чтобы импортировать только историю баланса счёта.
+        import_column: Импорт
+        import_label: Импортировать %{name}
+        inactive: Неактивен
+        last_activity: Последняя активность %{date}
+        monarch_name: 'В Monarch: %{name}'
+        name_label: Название в Sure для %{name}
+        new_account: Новый счёт
+        no_activity: Нет активности
+        no_transactions: Нет
+        status_closed: Закрыт
+        status_column: Статус
+        status_label: Счёт %{name} открыт
+        status_open: Открыт
+        submit: Проверить импорт
+        table_label: Счета Monarch
+        title: Проверьте каждый счёт Monarch
+        toggle_all_label: '%{column} для всех счетов'
+        transactions_column: Операции
+        transactions_label: Импортировать операции %{name}
+        type_column: Тип
+        type_label: Тип счёта %{name}
+      update:
+        monarch_success: Выбор счетов сохранён.
+    qif_category_selections:
+      show:
+        selection_list_changed_description: 'С новым форматом даты в файле другие категории или теги. Проверьте выбор ниже: все записи снова отмечены.'
+        selection_list_changed_title: Категории и теги изменились
+        unknown_account_type_description:
+          few: В этом QIF-файле есть типы счетов %{types}, которые %{product_name} не распознаёт. Их операции будут импортированы как для банковского счёта.
+          many: В этом QIF-файле есть типы счетов %{types}, которые %{product_name} не распознаёт. Их операции будут импортированы как для банковского счёта.
+          one: В этом QIF-файле есть тип счёта %{types}, который %{product_name} не распознаёт. Его операции будут импортированы как для банковского счёта.
+          other: В этом QIF-файле есть типы счетов %{types}, которые %{product_name} не распознаёт. Их операции будут импортированы как для банковского счёта.
+        unknown_account_type_name: «%{type}»
+        unknown_account_type_title:
+          few: Неизвестные типы счетов
+          many: Неизвестные типы счетов
+          one: Неизвестный тип счёта
+          other: Неизвестные типы счетов
+    uploads:
+      sample_csv:
+        unavailable: Для этого типа импорта нет образца CSV.
+      show:
+        monarch_balances_label: Экспорт балансов
+        monarch_description: Перенесите из Monarch счета, операции и историю балансов.
+        monarch_export_help_html: Monarch описывает каждую выгрузку в %{link}.
+        monarch_export_help_link: справочной статье
+        monarch_export_settings_link: Settings → Data
+        monarch_export_step_download: Скачайте операции и историю балансов счетов — каждое отдельным CSV-файлом.
+        monarch_export_step_settings_html: Войдите в веб-версию Monarch и откройте %{link}.
+        monarch_export_step_upload: Выберите файлы ниже.
+        monarch_export_title: Выгрузите данные из Monarch
+        monarch_title: Загрузите экспорт из Monarch
+        monarch_transactions_hint: Не прикладывайте экспорт операций, чтобы импортировать только историю балансов.
+        monarch_transactions_label: Экспорт операций
+        monarch_upload_button: Загрузить экспорт
+      update:
+        monarch_balances_required: Выберите экспорт балансов Monarch.
+        monarch_uploaded: Экспорт Monarch загружен.
+        qif_account_required: Выберите счёт для импорта QIF
+  imports:
+    configuration_locked: Данные этого импорта уже в Sure, поэтому его файлы и настройки менять нельзя. Попробуйте завершить его ещё раз или удалите, чтобы начать заново.
+    create:
+      missing_upload: Файл не дошёл. Попробуйте загрузить его ещё раз.
+    new:
+      import_monarch: Импорт из Monarch
+    publish:
+      guest_new_categories_or_tags: Гости не могут создавать категории и теги. Сопоставьте их с существующими или оставьте пустыми.
+    ready:
+      missing_merchant_warning_description:
+        few: '%{count} ссылки в этом файле указывают на продавцов, которых в нём нет. Так бывает с экспортами, сделанными до того, как продавцы от провайдеров стали попадать в экспорт Sure. Импорт всё равно можно опубликовать — записи просто импортируются без продавца, и его можно указать позже.'
+        many: '%{count} ссылок в этом файле указывают на продавцов, которых в нём нет. Так бывает с экспортами, сделанными до того, как продавцы от провайдеров стали попадать в экспорт Sure. Импорт всё равно можно опубликовать — записи просто импортируются без продавца, и его можно указать позже.'
+        one: '%{count} ссылка в этом файле указывает на продавца, которого в нём нет. Так бывает с экспортами, сделанными до того, как продавцы от провайдеров стали попадать в экспорт Sure. Импорт всё равно можно опубликовать — запись просто импортируется без продавца, и его можно указать позже.'
+        other: '%{count} ссылки в этом файле указывают на продавцов, которых в нём нет. Так бывает с экспортами, сделанными до того, как продавцы от провайдеров стали попадать в экспорт Sure. Импорт всё равно можно опубликовать — записи просто импортируются без продавца, и его можно указать позже.'
+      missing_merchant_warning_title: В этом экспорте не хватает части продавцов
+      monarch_conflicts_description:
+        few: За %{count} дня у счетов, в которые идёт импорт, уже есть изменения баланса, отличные от Monarch. Ваши значения сохраняются.
+        many: За %{count} дней у счетов, в которые идёт импорт, уже есть изменения баланса, отличные от Monarch. Ваши значения сохраняются.
+        one: За %{count} день у счёта, в который идёт импорт, уже есть изменение баланса, отличное от Monarch. Ваше значение сохраняется.
+        other: За %{count} дня у счетов, в которые идёт импорт, уже есть изменения баланса, отличные от Monarch. Ваши значения сохраняются.
+      monarch_conflicts_title: Часть существующих балансов отличается от Monarch
+      monarch_duplicates_description:
+        few: '%{count} операции Monarch уже есть на счетах назначения — из прошлого импорта или с той же датой и суммой, — поэтому они пропускаются.'
+        many: '%{count} операций Monarch уже есть на счетах назначения — из прошлого импорта или с той же датой и суммой, — поэтому они пропускаются.'
+        one: '%{count} операция Monarch уже есть на счёте назначения — из прошлого импорта или с той же датой и суммой, — поэтому она пропускается.'
+        other: '%{count} операции Monarch уже есть на счетах назначения — из прошлого импорта или с той же датой и суммой, — поэтому они пропускаются.'
+      monarch_duplicates_title: Операции, которые уже есть в Sure, пропускаются
+      monarch_existing_names_description: У вас уже есть счета %{names}. При публикации рядом с ними появятся новые счета. Чтобы импортировать в один из существующих, выберите его на шаге «Счета».
+      monarch_existing_names_title: Счета с такими названиями уже есть
+      monarch_kept_description: Отмена импорта не вернула начальный баланс %{names}, потому что его изменили после импорта. Проверьте его перед повторным импортом.
+      monarch_kept_title: Часть начальных балансов осталась в вашей редакции
+      monarch_opening_description:
+        few: Начальные балансы %{count} существующих счетов переносятся на начало их истории Monarch. Отмена импорта вернёт их обратно.
+        many: Начальные балансы %{count} существующих счетов переносятся на начало их истории Monarch. Отмена импорта вернёт их обратно.
+        one: Начальный баланс %{count} существующего счёта переносится на начало его истории Monarch. Отмена импорта вернёт его обратно.
+        other: Начальные балансы %{count} существующего счёта переносятся на начало их истории Monarch. Отмена импорта вернёт их обратно.
+      monarch_opening_title: Начальные балансы будут перенесены
+      monarch_overlap_description:
+        few: '%{count} существующие операции попадают в период истории Monarch счетов, в которые идёт импорт, и не совпадают с операциями Monarch. Они сохраняются и учитываются в балансе.'
+        many: '%{count} существующих операций попадают в период истории Monarch счетов, в которые идёт импорт, и не совпадают с операциями Monarch. Они сохраняются и учитываются в балансе.'
+        one: '%{count} существующая операция попадает в период истории Monarch счёта, в который идёт импорт, и не совпадает ни с одной операцией Monarch. Она сохраняется и учитывается в балансе.'
+        other: '%{count} существующей операции попадают в период истории Monarch счетов, в которые идёт импорт, и не совпадают с операциями Monarch. Они сохраняются и учитываются в балансе.'
+      monarch_overlap_title: Есть операции за тот же период
+      provider_merchant_diff_description:
+        few: '%{count} продавца из этого файла уже есть, но с другими данными. Будут сохранены существующие продавцы, значения из файла не применятся.'
+        many: '%{count} продавцов из этого файла уже есть, но с другими данными. Будут сохранены существующие продавцы, значения из файла не применятся.'
+        one: '%{count} продавец из этого файла уже есть, но с другими данными. Будет сохранён существующий продавец, значения из файла не применятся.'
+        other: '%{count} продавца из этого файла уже есть, но с другими данными. Будут сохранены существующие продавцы, значения из файла не применятся.'
+      provider_merchant_diff_fields:
+        name: Название
+        provider_merchant_id: ID у провайдера
+        website_url: Сайт
+      provider_merchant_diff_none: нет
+      provider_merchant_diff_row: '%{field}: остаётся %{kept}, в файле %{imported}'
+      provider_merchant_diff_summary: Показать различия
+      provider_merchant_diff_title: Часть продавцов уже есть, но с другими данными
+      reused_taxonomy_notice_description:
+        few: '%{count} категории, тега или продавца из этого файла уже есть в вашем аккаунте (например, из стандартных категорий при настройке). Вместо дубликатов будут использованы и обновлены существующие записи.'
+        many: '%{count} категорий, тегов или продавцов из этого файла уже есть в вашем аккаунте (например, из стандартных категорий при настройке). Вместо дубликатов будут использованы и обновлены существующие записи.'
+        one: '%{count} категория, тег или продавец из этого файла уже есть в вашем аккаунте (например, из стандартных категорий при настройке). Вместо дубликата будет использована и обновлена существующая запись.'
+        other: '%{count} категории, тега или продавца из этого файла уже есть в вашем аккаунте (например, из стандартных категорий при настройке). Вместо дубликатов будут использованы и обновлены существующие записи.'
+      reused_taxonomy_notice_title: Часть категорий, тегов или продавцов уже существует
+      skipped_recurring_description:
+        few: У %{count} регулярных операций нет названия и продавца, поэтому они будут пропущены. Автоматически найденные регулярные операции пересобираются после импорта.
+        many: У %{count} регулярных операций нет названия и продавца, поэтому они будут пропущены. Автоматически найденные регулярные операции пересобираются после импорта.
+        one: У %{count} регулярной операции нет названия и продавца, поэтому она будет пропущена. Автоматически найденные регулярные операции пересобираются после импорта.
+        other: У %{count} регулярной операции нет названия и продавца, поэтому они будут пропущены. Автоматически найденные регулярные операции пересобираются после импорта.
+    steps:
+      accounts: Счета
+    type_labels:
+      monarch_import: Импорт из Monarch
+  insights:
+    actions:
+      bank_fees: Посмотреть комиссии
+      bill_not_covered: Перейти к счёту
+      fixed_commitments_ratio: Проверить регулярные операции
+      loan_payment_change: Открыть кредит
+    card:
+      dig_in: Разобрать с ИИ
+    dig_in:
+      prompt: 'Помоги разобраться в этом наблюдении.
+
+
+        Наблюдение: %{title}
+
+        Что нашёл Sure: %{body}
+
+        Период: %{period}
+
+        Цифры:
+
+        %{facts}
+
+
+        Что за этим стоит и нужно ли мне что-то сделать?'
+    figures:
+      fee_charges:
+        few: '%{count} списания'
+        many: '%{count} списаний'
+        one: '%{count} списание'
+        other: '%{count} списания'
+      of_income: от дохода
+      short_on: не хватит %{date}
+    fixed_commitments_ratio:
+      contributor:
+        new: '%{name} (новый, %{amount} в месяц)'
+        raised: '%{name} (на %{amount} в месяц больше)'
+      contributors: 'Главные изменения: %{list}.'
+      income_fell: Ваш обычный месячный доход снизился с %{previous_income} до %{current_income}.
+    templates:
+      bank_fees:
+        new: По %{account} за последние %{days} дн. списано комиссий на %{amount}, хотя за предыдущие %{days} дн. их не было.
+        recurring: По %{account} за последние %{days} дн. списано комиссий на %{amount}.
+      bill_not_covered: '%{name} на %{amount} нужно оплатить %{due_on} со счёта %{account}. С учётом других счетов к оплате и поступлений, запланированных на этот счёт до этой даты, не хватит примерно %{shortfall}.'
+      fixed_commitments_ratio: Регулярные обязательные платежи на %{commitments} в месяц забирают %{current_ratio}% вашего обычного месячного дохода %{income} — полгода назад было %{previous_ratio}%. %{explanation}
+      loan_payment_change:
+        down: Платёж по %{account} меняется с %{previous_payment} на %{new_payment} с %{effective_on} — на %{change_pct}% меньше, согласно графику и записанным ставкам кредита.
+        up: Платёж по %{account} меняется с %{previous_payment} на %{new_payment} с %{effective_on} — на %{change_pct}% больше, согласно графику и записанным ставкам кредита.
+    titles:
+      bank_fees: Комиссии по %{account}
+      bill_not_covered: На %{account} может не хватить для оплаты %{name}
+      fixed_commitments_ratio:
+        over_half: Обязательные платежи забирают половину дохода или больше
+        up: Обязательные платежи забирают всё больше дохода
+      loan_payment_change:
+        down: Платёж по %{account} снижается
+        up: Платёж по %{account} растёт
+    types:
+      bank_fees: Комиссии
+      bill_not_covered: Счета к оплате
+      fixed_commitments_ratio: Обязательные платежи
+      loan_payment_change: Платёж по кредиту
+  investments:
+    subtypes:
+      epf:
+        long: Фонд пенсионных накоплений (EPF)
+        short: EPF
+    value_tooltip:
+      projected: Прогнозный баланс
+      scheduled: Запланировано
+  invitations:
+    bulk_create:
+      download: Скачать отчёт
+      errors:
+        email_not_queued: Приглашение сохранено, но письмо не удалось поставить в очередь. Удалите его и попробуйте снова.
+        processing_failed: Приглашение не удалось обработать. Перед повтором проверьте, нет ли уже ожидающего приглашения.
+      invalid_role: Массовые приглашения можно отправлять только участникам и гостям.
+      invite_more: Пригласить ещё
+      no_emails: Введите хотя бы один адрес почты.
+      status:
+        invalid: Не удалось пригласить
+        link_only: Готово к отправке ссылкой
+        sent: Приглашение отправлено
+      summary: 'Отправлено: %{sent}, готово к отправке ссылкой: %{link_only}, не удалось: %{invalid}.'
+      title: Результаты приглашений
+      too_many: За раз можно пригласить не больше %{max} человек. Уменьшите список.
+    bulk_new:
+      emails_label: Адреса почты
+      emails_placeholder: Введите адреса через запятую или с новой строки
+      role_guest: Гость
+      role_label: Роль
+      role_member: Участник
+      submit: Отправить приглашения
+      subtitle: Пригласите нескольких человек в ваш аккаунт «%{moniker}» в %{product_name}
+      title: Пригласить несколько человек
+    create:
+      own_email: Нельзя пригласить самого себя.
+  layouts:
+    application:
+      nav:
+        portfolio: Портфель
+    shared:
+      notification_tray:
+        order_save_failed: Не удалось подтвердить, что новый порядок сохранён. Проверьте соединение и обновите страницу, чтобы увидеть сохранённый порядок.
+  loans:
+    form:
+      day_count_convention: База начисления процентов
+      day_count_convention_actual_365: Факт/365
+      day_count_convention_actual_actual: Факт/факт
+      day_count_convention_hint: Как кредитор соотносит каждый период с годом. Факт/365 начисляет по фактической длине месяца — стандарт для ипотеки в Великобритании и Австралии. 30/360 начисляет ровно двенадцатую часть — этот способ Sure использовал всегда.
+      day_count_convention_thirty_360: 30/360 (ровно 1/12)
+      down_payment: Первоначальный взнос
+      insurance_rate: Ставка страховки
+      insurance_rate_hint: Годовая ставка, которая списывается ежемесячно вместе с платежом. Фиксированная страховка начисляется на исходную сумму, убывающая — на текущий остаток долга.
+      insurance_rate_placeholder: 0,36
+      insurance_rate_type: Тип страховки
+      insurance_rate_type_decreasing_life: Убывающая
+      insurance_rate_type_level_term: Фиксированная
+      principal_only_transfers: Привязанные переводы — только основной долг
+      principal_only_transfers_hint: Включите, если переводите только основной долг, а проценты записываете отдельно. Оставьте выключенным, если привязанный перевод — это полный платёж.
+    subtypes:
+      auto:
+        long: Автокредит
+        short: Автокредит
+      business:
+        long: Бизнес-кредит
+        short: Бизнес-кредит
+      home_equity:
+        long: Кредит под залог жилья
+        short: Под залог жилья
+      line_of_credit:
+        long: Кредитная линия
+        short: Кредитная линия
+      mortgage:
+        long: Ипотека
+        short: Ипотека
+      other:
+        long: Другой кредит
+        short: Другой кредит
+      student:
+        long: Образовательный кредит
+        short: Образовательный
+    tabs:
+      extra_repayments:
+        amount_label: Досрочный платёж
+        amount_placeholder: 0,00
+        apply: Применить
+        baseline_not_cleared: При текущем платеже кредит не погашается к исходной дате окончания и останется долг %{balloon}, поэтому сравнивать более раннюю дату и экономию на процентах не с чем. С этим досрочным платежом кредит погашается в дату выше.
+        clear: Сбросить
+        comparison_basis: В сравнении с текущим платежом без досрочных, от сегодняшнего баланса.
+        dated_note: Еженедельные и двухнедельные досрочные платежи учитываются в ближайшем плановом платеже после каждого из них, поэтому экономия на процентах скорее занижена.
+        extra_not_cleared: Даже с этим досрочным платежом кредит не погашается к исходной дате окончания. Попробуйте сумму больше.
+        frequencies:
+          fortnightly: Раз в две недели
+          monthly: Ежемесячно
+          weekly: Еженедельно
+        frequency_label: Как часто
+        interest_saved: Сэкономлено на процентах
+        intro: Посмотрите, насколько раньше погасится кредит и сколько процентов вы сэкономите, если доплачивать сверх обычного платежа каждую неделю, раз в две недели или каждый месяц.
+        invalid_amount: 'Введите сумму цифрами: ноль или больше.'
+        invalid_frequency: 'Выберите: еженедельно, раз в две недели или ежемесячно.'
+        months_sooner:
+          few: на %{count} месяца раньше
+          many: на %{count} месяцев раньше
+          one: на %{count} месяц раньше
+          other: на %{count} месяца раньше
+          zero: Погашение в тот же месяц
+        no_scheduled_repayments: Плановых платежей по этому кредиту не осталось, но долг ещё есть, поэтому добавить досрочный платёж не к чему.
+        not_applicable: По этому кредиту нечего погашать, поэтому моделировать досрочный платёж не нужно.
+        payoff_with_extra: Погашение с досрочным платежом
+        total_cost: Итоговая стоимость от сегодня
+        total_cost_not_cleared: Не погашается к исходной дате окончания
+        total_cost_saved: на %{amount} меньше, чем без досрочного платежа
+        variable_rate_notice: Ставка этого кредита меняется со временем. В расчёте учтены уже записанные изменения ставки; ещё не записанное изменение их сдвинет.
+      overview:
+        insurance_rate_only: '%{rate} в год'
+        leverage: Кредитная нагрузка
+        leverage_band_conservative: Низкая
+        leverage_band_high: Высокая
+        leverage_band_moderate: Умеренная
+        leverage_multiple: '%{ratio}x'
+        total_cost: Итоговая стоимость
+        total_cost_with_insurance: Итоговая стоимость со страховкой
+        total_insurance: Страховка
+      repayment_progress:
+        instalment: Платёж %{number} · %{date}
+        insurance: Страховка
+        interest: Проценты
+        of_original: из %{amount}
+        principal: Основной долг
+        repaid: Погашено
+        total: Итого
+      schedule:
+        forecasted_payoff_date: Прогнозная дата погашения
+        forecasted_payoff_not_converged: Не погашается при текущем платеже
+        not_applicable: —
+  merchants:
+    show:
+      average_transaction: Средняя операция
+      edit: Изменить продавца
+      first_transaction: Первая операция
+      last_transaction: Последняя операция
+      summary: Сводка
+      total_spending: Всего потрачено
+      total_transactions: Всего операций
+  mfa:
+    create:
+      invalid_password: Неверный пароль. Попробуйте ещё раз.
+    demo_family_restricted: Подключение двухфакторной защиты отключено для общей демо-семьи, чтобы демо-доступ оставался открытым для всех.
+    disable:
+      invalid_password: Неверный пароль. Попробуйте ещё раз.
+    local_password_required: Для двухфакторной защиты нужен локальный пароль. Ваш пароль управляется через провайдера входа.
+    new:
+      password_label: Подтвердите паролем
+      password_placeholder: Введите пароль
+    verify:
+      verifying: Проверяем…
+  models:
+    investment_statement:
+      cash: Наличные
+  number:
+    human:
+      decimal_units:
+        units:
+          billion: млрд
+          quadrillion: квдрлн
+          thousand: тыс.
+  pages:
+    dashboard:
+      cashflow_donut:
+        apply: Применить
+        date_range: с %{start_date} по %{end_date}
+        filter_accounts: Фильтр счетов (%{count})
+        filter_accounts_all: Все счета
+        inflows: Поступления
+        left: Можно потратить
+        left_amount: осталось %{amount}
+        month_picker_aria_label: Выбрать месяц
+        no_data: За этот месяц движения денег нет
+        of_income: из дохода %{amount}
+        outflows: Списания
+        over: Сверх дохода
+        over_amount: перерасход %{amount}
+        period_scope_hint: Показывает месяц, выбранный здесь, — независимо от периода главной вверху.
+        search_accounts: Поиск счетов
+        spent: Потрачено
+        title: Кольца денежного потока
+        weight: Доля
+      cashflow_preview:
+        group_by_account: Счетам
+        group_by_category: Категориям
+        group_by_label: Группировать потоки по
+        node_labels:
+          invested: Инвестировано
+        opt_in_description: Сравните экспериментальную диаграмму Санки с графиком выше. Выключить её можно в любой момент.
+        opt_in_title: Показать новый график
+        sort_ascending: Сначала мелкие
+        sort_auto: Авто
+        sort_descending: Сначала крупные
+        sort_label: Сортировка потоков
+      customize:
+        all_hidden_description: Нажмите «Настроить», чтобы вернуть виджеты.
+        all_hidden_title: Все виджеты скрыты
+        done: Готово
+        hidden_description: Верните виджет на главную.
+        hidden_title: Скрытые виджеты
+        hide: Скрыть «%{title}»
+        none_hidden: Показаны все виджеты. Скрыть виджет можно кнопкой с глазом.
+        start: Настроить
+      money_flow:
+        chart_span: Последние %{count} мес.
+      spending_trend:
+        apply: Применить
+        compare_months:
+          few: к последним %{count} месяцам
+          many: к последним %{count} месяцам
+          one: к прошлому месяцу
+          other: к последним %{count} месяцам
+        compare_picker_aria_label: Выбрать месяцы для сравнения
+        filter_categories: Фильтр категорий (%{count})
+        filter_categories_all: Все категории
+        search_categories: Поиск категорий
+  plans:
+    goals_card:
+      currency_warning:
+        few: '%{count} цели не учитывают балансы в %{currencies} (курса пока нет).'
+        many: '%{count} целей не учитывают балансы в %{currencies} (курса пока нет).'
+        one: '%{count} цель не учитывает балансы в %{currencies} (курса пока нет).'
+        other: '%{count} цели не учитывают балансы в %{currencies} (курса пока нет).'
+  portfolios:
+    empty_state:
+      add_account: Добавить инвестиционный счёт
+      description: Здесь со своими балансами показаны брокерские, пенсионные и криптосчета, которые вы учитываете в финансах и отчётах.
+      title: Нет инвестиционных счетов
+    holdings:
+      columns:
+        account: Счёт
+        accounts: Счета
+        avg_cost: Средняя цена
+        cost_basis_per_share: Себестоимость за бумагу
+        day_change: За день
+        qty: Кол-во
+        security: Бумага
+        unrealized: Нереализованный результат
+        value: Стоимость
+        weight: Доля
+      day_change_partial: '%{covered} из %{total} позиций'
+      label: Позиции
+      missing_cost_basis: Нет себестоимости
+      missing_cost_basis_hint: Хотя бы у одной позиции неизвестна себестоимость. Средняя цена и доходность считаются только по позициям, где она есть.
+      no_cost_basis: нет себестоимости
+      open_position: Открыть
+      position_missing_cost_basis_hint: У этой позиции неизвестна себестоимость, поэтому у неё нет средней цены и она не входит в доходность строки.
+      positions_caption: Позиции %{ticker} по счетам
+      toggle_positions: Показать позиции %{ticker}
+    sections:
+      accounts: Счета
+      holdings: Позиции
+    show:
+      section_aria: Раздел «%{title}». Нажмите Enter или пробел, чтобы взять его, затем перемещайте стрелками.
+      sections_aria: Разделы портфеля
+      subtitle: Что у вас есть на инвестиционных счетах и сколько стоит каждый счёт.
+      title: Портфель
+  properties:
+    avm_providers:
+      chimnie: Chimnie
+      terrascoutx: TerraScoutX
+    balances:
+      purchase_date_label: Дата покупки
+    form_tabs:
+      aria_label: Данные объекта
+    link_valuation:
+      link_failed: '%{provider} не смог оценить объект, поэтому привязка не сделана. Проверьте адрес и попробуйте снова.'
+      linked: Объект привязан к %{provider}, стоимость обновлена.
+      not_linkable: Этот объект нельзя привязать к этому провайдеру. Проверьте, что адрес полный и находится в поддерживаемой стране, а валюта счёта подходит провайдеру.
+    new:
+      avm_attribution_chimnie: Данные оценки — Chimnie. Contains OS data © Crown copyright and database right, Royal Mail data © Royal Mail copyright and database right, and HM Land Registry data © Crown copyright and database right, licensed under the Open Government Licence v3.0.
+      avm_confidence:
+        high: Высокая
+        low: Низкая
+        medium: Средняя
+      avm_county_label: Графство (необязательно)
+      avm_descriptions:
+        terrascoutx: Введите название объекта и его адрес. %{provider} найдёт данные объекта и его кадастровую оценку по последнему налоговому реестру округа. Это не текущая рыночная оценка.
+      avm_postcode_label: Почтовый индекс
+      avm_preview_confidence: Достоверность
+      avm_preview_range: Диапазон оценки
+      avm_preview_uprn: UPRN
+      avm_roll_value_notes:
+        terrascoutx: '%{provider} сообщает кадастровую оценку из последнего налогового реестра округа. Это не текущая рыночная оценка, поэтому она может отличаться от цены продажи.'
+      avm_town_label: Город
+      avm_uk_only: '%{provider} поддерживает только жилую недвижимость в Великобритании.'
+      avm_uprn_help: Уникальный номер объекта недвижимости (до 12 цифр) есть у каждого адреса в Великобритании. Его можно найти на findmyaddress.co.uk от GeoPlace или узнать в местном совете. %{provider} использует его, чтобы бесплатно оценить объект.
+      avm_uprn_label: UPRN
+      avm_uprn_placeholder: '100023336956'
+    overview_fields:
+      cost_tag_hint: Операции с этим тегом, например услуги нотариуса и налоги, включаются в себестоимость объекта.
+      cost_tag_label: Тег расходов (необязательно)
+      cost_tag_prompt: Нет
+      notes_label: Заметки
+      notes_placeholder: Кадастровый номер, реквизиты договора, нотариус и т. п.
+    refresh_valuation:
+      not_configured: '%{provider} не настроен. Добавьте его API-ключ в «Настройки → Самостоятельный хостинг», чтобы обновить оценку.'
+      not_linked: Этот объект не привязан к провайдеру оценки.
+      queued: Обновление оценки запущено. Новое значение скоро появится.
+    tabs:
+      overview:
+        cost_basis: Себестоимость
+        cost_basis_in_currency: Себестоимость в %{currency}
+        cost_transactions:
+          few: '%{count} операции с тегом %{tag}'
+          many: '%{count} операций с тегом %{tag}'
+          one: '%{count} операция с тегом %{tag}'
+          other: '%{count} операции с тегом %{tag}'
+        gain_after_costs: Прибыль за вычетом расходов
+        gain_after_costs_in_currency: Прибыль за вычетом расходов в %{currency}
+        link_valuation: Обновлять стоимость автоматически через %{provider}
+        link_valuation_description: Стоимость этого объекта обновляется только вручную.
+        purchase_costs: Расходы на покупку
+        purchase_costs_in_currency: Расходы на покупку в %{currency}
+        rate_unavailable: Курс недоступен
+        refresh_valuation: Обновить оценку
+        trend_in_currency: Динамика в %{currency}
+        valuation_source: Оценка %{provider}, обновлено %{date}
+    update_balances:
+      invalid_currency: Выберите валюту из списка.
+      invalid_purchase_date: Введите дату покупки не в будущем и не раньше чем 30 лет назад.
+  provider_warnings:
+    enable_banking_history_truncated:
+      few: 'Enable Banking: не удалось загрузить полную историю операций %{count} счетов, поэтому старые операции могут отсутствовать'
+      many: 'Enable Banking: не удалось загрузить полную историю операций %{count} счетов, поэтому старые операции могут отсутствовать'
+      one: 'Enable Banking: не удалось загрузить полную историю операций %{count} счёта, поэтому старые операции могут отсутствовать'
+      other: 'Enable Banking: не удалось загрузить полную историю операций %{count} счёта, поэтому старые операции могут отсутствовать'
+    truelayer_accounts_failed:
+      few: 'Импорт TrueLayer: не удалось обновить %{count} счёта'
+      many: 'Импорт TrueLayer: не удалось обновить %{count} счетов'
+      one: 'Импорт TrueLayer: не удалось обновить %{count} счёт'
+      other: 'Импорт TrueLayer: не удалось обновить %{count} счёта'
+    truelayer_balances_failed:
+      few: 'Импорт TrueLayer: не удалось загрузить баланс для %{count} счетов'
+      many: 'Импорт TrueLayer: не удалось загрузить баланс для %{count} счетов'
+      one: 'Импорт TrueLayer: не удалось загрузить баланс для %{count} счёта'
+      other: 'Импорт TrueLayer: не удалось загрузить баланс для %{count} счёта'
+    truelayer_entries_failed:
+      few: 'Импорт TrueLayer: не удалось импортировать %{count} операции'
+      many: 'Импорт TrueLayer: не удалось импортировать %{count} операций'
+      one: 'Импорт TrueLayer: не удалось импортировать %{count} операцию'
+      other: 'Импорт TrueLayer: не удалось импортировать %{count} операции'
+    truelayer_processing_failed:
+      few: 'Импорт TrueLayer: не удалось обработать %{count} счёта'
+      many: 'Импорт TrueLayer: не удалось обработать %{count} счетов'
+      one: 'Импорт TrueLayer: не удалось обработать %{count} счёт'
+      other: 'Импорт TrueLayer: не удалось обработать %{count} счёта'
+    truelayer_scheduling_failed:
+      few: 'Импорт TrueLayer: не удалось запланировать обновление баланса для %{count} счетов'
+      many: 'Импорт TrueLayer: не удалось запланировать обновление баланса для %{count} счетов'
+      one: 'Импорт TrueLayer: не удалось запланировать обновление баланса для %{count} счёта'
+      other: 'Импорт TrueLayer: не удалось запланировать обновление баланса для %{count} счёта'
+    truelayer_transactions_failed:
+      few: 'Импорт TrueLayer: не удалось загрузить операции для %{count} счетов'
+      many: 'Импорт TrueLayer: не удалось загрузить операции для %{count} счетов'
+      one: 'Импорт TrueLayer: не удалось загрузить операции для %{count} счёта'
+      other: 'Импорт TrueLayer: не удалось загрузить операции для %{count} счёта'
+  providers:
+    chimnie:
+      errors:
+        insufficient_balance: На балансе вашего аккаунта Chimnie недостаточно средств для этого запроса.
+        invalid_uprn: UPRN — это число до 12 цифр. Проверьте UPRN и попробуйте снова.
+        no_estimate: У Chimnie нет оценки стоимости этого объекта.
+        not_found: Chimnie не нашёл объект с таким UPRN.
+        unauthorized: Chimnie отклонил API-ключ. Проверьте ключ в «Настройки → Самостоятельный хостинг».
+        unsupported_property: Chimnie оценивает только жилую недвижимость, а этот UPRN относится к коммерческому или смешанному объекту.
+    property_valuation:
+      entry_name: Оценка %{provider}
+      missing_fields_gb: Укажите название, адрес с почтовым индексом и UPRN объекта.
+    terrascoutx:
+      errors:
+        insecure_url: TERRASCOUTX_URL должен начинаться с https://.
+        location_mismatch: TerraScoutX нашёл объект с другим номером дома или индексом. Перепроверьте адрес.
+        no_property: TerraScoutX не нашёл объект по этому адресу.
+        no_valuation: TerraScoutX не вернул оценку для этого объекта.
+    truelayer:
+      description: Подключите британский банк через TrueLayer
+  push_notifications:
+    budget_description: Также уведомлять, когда категория бюджета подходит к лимиту. Уведомления о превышении бюджета приходят всегда. По умолчанию выключено.
+    budget_title: Предупреждения по бюджету
+    description: 'Действует на всех устройствах, где уведомления включены: в браузере и на iOS.'
+    title: Push-уведомления
+  recurring_allocations:
+    entry_exhausted: Вся сумма этой операции уже распределена на другие платежи
+    split_counterpart_allocated: Эта операция разделена, и исходное списание или одна из его частей уже привязаны к счёту к оплате
+  recurring_transactions:
+    allocator:
+      already_allocated: эта операция уже привязана к этому счёту к оплате
+      entry_exhausted: вся сумма этой операции уже распределена на другие платежи
+      split_counterpart_allocated: эта операция разделена, и исходное списание или одна из его частей уже привязаны к счёту к оплате
+    already_covered: Эта операция уже совпадает с регулярной операцией
+    confirmed_income: Доход добавлен в регулярные операции
+    create:
+      category_invalid: Выберите одну из своих категорий или оставьте поле пустым
+    form:
+      bank_reference_hint: Неизменный фрагмент из назначения платежа. Платежи по этому счёту с ним в назначении сопоставляются с этим счётом к оплате независимо от суммы и даты, если только у платежа не другой продавец, а счёт к оплате не привязан к продавцу. Используйте что-то характерное, не короче 3 символов.
+      bank_reference_label: Банковская ссылка
+      bank_reference_placeholder: Номер договора или клиента
+      frequency_interval_label: Повторять каждые
+      frequency_interval_unit_label: Единица
+      income_once_hint: Поступает один раз, в эту дату, и не повторяется. Отметьте операцию как разовую, чтобы она не влияла на средние значения.
+      income_once_new_hint: Поступает один раз, в дату выше, и не повторяется. Отметьте операцию как разовую, чтобы она не влияла на средние значения.
+      income_once_on_label: Дата
+      once_hint: Оплачивается один раз, в эту дату, и не повторяется. Отметьте операцию как разовую, чтобы она не влияла на средние значения.
+      once_new_hint: Оплачивается один раз, в дату выше, и не повторяется. Отметьте операцию как разовую, чтобы она не влияла на средние значения.
+      once_on_label: Срок оплаты
+      reference_only_hint: 'Не учитывать название счёта и получателя: совпадают только платежи, в назначении которых есть ссылка. Нужна банковская ссылка.'
+      reference_only_label: Сопоставлять только по ссылке
+    frequency:
+      every_n_months: Каждые %{interval} мес., %{day} числа
+      every_n_weeks: Каждые %{interval} нед., %{weekday}
+      every_n_years: Каждые %{interval} г., %{day} %{month}
+      once: Однократно
+      once_on: Однократно %{date}
+    frequency_interval_units:
+      monthly: мес.
+      weekly: нед.
+      yearly: г.
+    frequency_presets:
+      interval: Свой интервал
+      once: Однократно
+    new:
+      covered_body: '%{name} уже отслеживает этот платёж, поэтому новый счёт посчитает его дважды.'
+      covered_confirm: Подтвердить счёт
+      covered_create_anyway: Всё равно создать отдельный счёт
+      covered_income_body: '%{name} уже отслеживает это поступление, поэтому повторное добавление посчитает его дважды.'
+      covered_income_confirm: Добавить доход
+      covered_income_create_anyway: Всё равно добавить отдельный доход
+      covered_income_open: Открыть доход
+      covered_income_suggested_body: '%{name} ждёт в предложениях. Добавьте его, чтобы начать отслеживание, — тогда это поступление не посчитается дважды. Подходящие поступления привязываются автоматически, а это можно привязать со страницы дохода.'
+      covered_income_suggested_title: Sure уже предложил этот доход
+      covered_income_title: Это поступление уже относится к доходу
+      covered_open: Открыть счёт к оплате
+      covered_suggested_body: '%{name} ждёт в предложениях. Подтвердите его, чтобы начать отслеживание, — тогда новый счёт не посчитает этот платёж дважды. Подходящие платежи привязываются автоматически, а этот можно привязать со страницы счёта.'
+      covered_suggested_title: Sure уже предложил счёт к оплате для этого платежа
+      covered_title: Эта операция уже относится к счёту к оплате
+    suggested_income:
+      confirm: Добавить доход
+      dismiss: Это не доход
+      title: Возможно, новый доход
+    update:
+      once_date_locked: Этот платёж уже записан, поэтому его дату нельзя перенести.
+  reports:
+    biggest_expenses:
+      limit_aria: Сколько расходов показывать
+      one_time: Разовый
+      table:
+        amount: Сумма
+        category: Категория
+        name: Название
+      title: Самые крупные расходы
+    index:
+      built_at: Обновлено %{time} назад
+      period_label:
+        all_time: '%{start} – %{end}'
+        last_12_months: '%{start} – %{end}'
+      periods:
+        all_time: За всё время
+        last_12_months: Последние 12 месяцев
+      refresh: Обновить
+      section_aria: Раздел «%{title}». Нажмите Enter или пробел, чтобы взять его, затем перемещайте стрелками.
+      sections_aria: Разделы отчётов
+      shortcut_hint: '%{action} (%{key})'
+      tag_filter:
+        all: Все теги
+        apply: Применить
+        search: Поиск тегов
+        selected:
+          few: '%{count} тега'
+          many: '%{count} тегов'
+          one: '%{count} тег'
+          other: '%{count} тега'
+      updating: обновляется в фоне
+    investment_performance:
+      unconverted_note:
+        few: '%{count} дохода не учтены: нет курса к %{currency}'
+        many: '%{count} доходов не учтены: нет курса к %{currency}'
+        one: '%{count} доход не учтён: нет курса к %{currency}'
+        other: '%{count} дохода не учтены: нет курса к %{currency}'
+    print:
+      biggest_expenses:
+        account: Счёт
+        amount: Сумма
+        category: Категория
+        date: Дата
+        name: Название
+        one_time: Разовый
+        title: Самые крупные расходы
+    spending_vs_normal:
+      changes_title: Что изменилось
+      direct: '%{category} (без подкатегории)'
+      legend:
+        less: на 50–100% меньше
+        more: на 50–100% больше
+        much_more: больше чем вдвое
+        normal: Как обычно
+        slightly_less: на 15–50% меньше
+        slightly_more: на 15–50% больше
+      no_changes: Во всех категориях траты были на обычном уровне.
+      no_history_html: За этот период потрачено %{total}. Истории пока мало, чтобы понять, что для вас обычно.
+      no_history_short: Истории пока мало для сравнения.
+      no_spending: За этот период трат нет.
+      summary_html: За этот период потрачено %{total}. Обычно за такой срок — %{normal}, по данным с %{baseline_start} по %{baseline_end}.
+      summary_so_far_html: Пока потрачено %{total}. Обычно за столько дней — %{normal}, по данным с %{baseline_start} по %{baseline_end}.
+      title: Расходы относительно обычного
+      tooltip:
+        less: на %{amount} меньше обычного (%{percent})
+        less_no_percent: на %{amount} меньше обычного
+        more: на %{amount} больше обычного (%{percent})
+        more_no_percent: на %{amount} больше обычного
+        no_normal: Нет более ранней истории для сравнения
+        normal: 'Обычно: %{amount}'
+        open: Нажмите, чтобы увидеть эти операции
+        path: '%{parent} › %{category}'
+        total: '%{category}: %{amount}'
+      treemap_title: Куда ушли деньги
+    trends:
+      category_trend:
+        apply: Применить
+        clear: Сбросить
+        data_table: Показать таблицу данных
+        data_table_caption: Значения динамики по периодам
+        data_table_period: Период
+        filtered_by_tags: Отфильтровано по тегам
+        granularity_aria: Шаг динамики
+        month: Месяц
+        no_data: Выберите период подлиннее, чтобы увидеть динамику.
+        prompt: Выберите категории, чтобы увидеть их динамику.
+        search: Поиск категорий
+        select: Выбрать категории
+        selected:
+          few: '%{count} категории'
+          many: '%{count} категорий'
+          one: '%{count} категория'
+          other: '%{count} категории'
+        subtitle: Итоги по выбранным категориям за месяц или год, за вычетом возвратов.
+        title: Динамика категорий
+        year: Год
+  rule:
+    actions:
+      set_transaction_merchant:
+        not_accessible: Продавец на счёте, к которому у вас нет доступа
+        unassigned: '%{name} (больше не назначен)'
+        unavailable: Продавец больше не доступен
+  rule_groups:
+    activation:
+      activated: Все правила в «%{name}» включены
+      deactivated: Все правила в «%{name}» выключены
+      partially_switched:
+        few: '%{count} правила не удалось переключить. Откройте их, чтобы узнать причину.'
+        many: '%{count} правил не удалось переключить. Откройте их, чтобы узнать причину.'
+        one: '%{count} правило не удалось переключить. Откройте его, чтобы узнать причину.'
+        other: '%{count} правила не удалось переключить. Откройте их, чтобы узнать причину.'
+    create:
+      success: Группа создана
+    destroy:
+      success: Группа удалена. Её правила остались на месте, но без группы.
+    edit:
+      title: Переименовать группу «%{name}»
+    form:
+      hint: Группы только упорядочивают список правил. Правила по-прежнему выполняются сверху вниз.
+      name_label: Название
+      name_placeholder: например, Продукты
+    new:
+      title: Новая группа правил
+    update:
+      success: Группа переименована
+  rules:
+    actions:
+      split:
+        add_split: Добавить часть
+        category_label: Категория части
+        fixed_summary_label: фикс.
+        hint: 'Сначала вычитаются фиксированные части как точные суммы. Затем процентные части делят остаток. Если все части фиксированные, добавьте ещё условие с точной суммой операции (например, Сумма = 42,00): у всех подходящих операций должен быть одинаковый итог, иначе фиксированные суммы не сойдутся. У правила разделения не может быть других действий.'
+        merchant_label: Продавец части
+        name_placeholder: Название части
+        remove_split: Удалить часть
+        share_label: Сумма или процент части
+        summary:
+          few: '%{count} части'
+          many: '%{count} частей'
+          one: '%{count} часть'
+          other: '%{count} части'
+        tags_label: Теги части
+        type_fixed: Фиксированная сумма
+        type_label: Тип разделения
+        type_percentage: Процент
+    category_rule_cta:
+      close: Закрыть
+      create_rule: Создать правило
+      description: Всегда так категоризировать похожие операции?
+      message: Изменено на %{category_name}
+      not_today: Не сейчас
+      turn_off_suggestions: Отключить предложения правил
+    classifier_rules:
+      category_classifier: Классификатор категорий
+      merchant_matcher: Сопоставление продавцов
+    condition_filters:
+      operators:
+        ends_with: Заканчивается на
+        matches_regex: Соответствует регулярному выражению
+        starts_with: Начинается с
+      transaction_additional_detail:
+        label: Дополнительные данные (ключ=значение)
+    confirm:
+      rules_above_notice:
+        few: '%{count} включённых правила выше выполняются первыми, поэтому результат такой же, как при полном прогоне.'
+        many: '%{count} включённых правил выше выполняются первыми, поэтому результат такой же, как при полном прогоне.'
+        one: Включённое правило выше выполняется первым, поэтому результат такой же, как при полном прогоне.
+        other: '%{count} включённого правила выше выполняются первыми, поэтому результат такой же, как при полном прогоне.'
+    filters:
+      account:
+        all: Все счета
+        label: Счёт
+      action_type:
+        all: Все действия
+        label: Действие
+      active_label: Активные фильтры
+      button: Фильтр
+      condition_type:
+        all: Все условия
+        label: Условие
+      done: Готово
+      group:
+        all: Все группы
+        label: Группа
+        none: Без группы
+      remove: Убрать фильтр %{filter}
+      reset: Сбросить
+      search_label: Поиск правил
+      search_placeholder: Поиск по названию, условиям и действиям
+      status:
+        active: Включено
+        all: Все статусы
+        inactive: Выключено
+        label: Статус
+    form:
+      apply_immediately_description: Срабатывает сразу после того, как операцию создали или изменили вручную, массовым редактированием, в категоризации, через API или ассистентом, а также ночью.
+      apply_immediately_label: Применять сразу к новым и изменённым операциям
+      group_hint: Группы только упорядочивают список. Правило из группы выполняется на месте группы в списке.
+      group_label: Группа (необязательно)
+      group_select_label: Группа
+      new_group_label: Или новая группа
+      new_group_placeholder: Название новой группы
+      no_group: Без группы
+      stop_processing_description: Правила ниже по списку не меняют операции, подошедшие под это правило.
+      stop_processing_label: Не применять правила ниже
+    group:
+      activate_all: Включить все правила
+      deactivate_all: Выключить все правила
+      delete: Удалить группу
+      delete_confirm_body: Правила останутся на своих местах, но без группы. Ни одно правило не удалится.
+      delete_confirm_title: Удалить группу «%{name}»?
+      empty: В этой группе пока нет правил. Выберите группу в форме правила.
+      inactive_count:
+        few: '%{count} выключено'
+        many: '%{count} выключено'
+        one: '%{count} выключено'
+        other: '%{count} выключено'
+      rename: Переименовать
+      rules_count:
+        few: '%{count} правила'
+        many: '%{count} правил'
+        one: '%{count} правило'
+        other: '%{count} правила'
+    index:
+      filters:
+        drag_disabled: Пока включён поиск или фильтр, менять порядок нельзя. Сбросьте их, чтобы изменить порядок.
+        no_matches: Нет правил, подходящих под поиск или фильтры.
+      fold_rule: Свернуть или развернуть правило %{name}
+      new_group: Новая группа
+      order_hint: Правила выполняются сверху вниз, включая правила внутри групп. Если правило уже задало поле операции, правила ниже это поле не меняют. Теги добавляет каждое подходящее правило. Перетаскивайте правила и группы, чтобы изменить порядок.
+      reorder_group: Переместить группу %{name}. Нажмите Enter или пробел, чтобы взять её, затем перемещайте стрелками.
+      reorder_rule: Переместить правило %{name}. Нажмите Enter или пробел, чтобы взять его, затем перемещайте стрелками.
+    notification_baseline_timed_out: Это правило всё ещё выключено. Проверка того, какие операции оно уже затрагивает, заняла слишком много времени, а без неё правило отправило бы письма по всем ним. Упростите условия и включите правило снова.
+    recent_runs:
+      execution_types:
+        immediate: Сразу
+    rule:
+      apply_immediately: Сразу
+      apply_immediately_hint: Также срабатывает сразу после того, как операцию создали или изменили вручную, массовым редактированием, в категоризации, через API или ассистентом — вместе с включёнными правилами выше.
+      stop_processing: Стоп
+      stop_processing_hint: Правила ниже не меняют операции, которые подошли под это правило.
+  settings:
+    ai_prompts:
+      show:
+        insight_dig_in:
+          label: Сообщение для разбора
+          subtitle: Первое сообщение в чате, когда вы разбираете наблюдение с ИИ
+          title: Разбор наблюдения
+    classifiers:
+      account:
+        account_field: Учитывать счёт как один признак
+        account_field_hint: 'Счёт, на котором прошла операция, учитывается как довод. Сам по себе он ничего не решает: нужно ещё знакомое слово или продавец.'
+      add_rule:
+        success: Правило «%{name}» добавлено в начало списка правил.
+      amount:
+        amount_by_direction: 'Учитывать направление: приход или расход'
+        amount_by_direction_hint: Каждая категория запоминает, в какую сторону идут её деньги, и возвраты не смешиваются с покупками в том же магазине.
+        amount_field: Учитывать сумму
+        amount_field_hint: Сравнивает сумму с обычными суммами каждой категории в той же валюте, в логарифмической шкале.
+      category_training:
+        apply: Применить
+        categories: Категории
+        categories_all: Все категории
+        categories_hint: Неотмеченные категории вместе с подкатегориями не участвуют в обучении, поэтому Байес их никогда не выберет.
+        categories_some: '%{count} из %{total} категорий'
+        exclude_transfers: Исключить переводы
+        exclude_transfers_hint: Переводы и платежи между вашими счетами.
+        search_categories: Поиск категорий
+        skip_self_labels: Не учиться на собственных догадках Байеса, пока их не подтвердили или пока им не исполнится столько дней
+        skip_self_labels_hint: Подтверждено — значит, вы её изменили или заблокировали. Неверная догадка не попадает обратно в обучение и не закрепляется; если её так долго не трогали, она считается принятой.
+      classifier:
+        apply: Применить
+        lock_results: Блокировать категории, которые ставит классификатор
+        lock_results_hint: Правила не будут менять выбор Байеса, если только вы не нажмёте «Применить» в правиле. ИИ никогда не меняет выбор Байеса, заблокирован он или нет.
+        min_category_examples: Минимум примеров на категорию
+        min_category_examples_hint: Категория выбирается, только если у неё уже столько ваших операций (1–100). Иначе категория с очень малым числом примеров забирает незнакомые операции с высокой оценкой.
+        rule: Категоризировать классификатором
+        rule_hint: Правило «Классификатор категорий» включается и выключается вместе с этой настройкой в разделе «Правила». После каждой синхронизации оно категоризирует операции без категории в порядке ваших правил; то, в чём оно не уверено, остаётся для правила автокатегоризации.
+        threshold: Порог
+        threshold_hint: Минимальная оценка, при которой Байес ставит категорию (0,05–0,99). Ниже — категоризируется больше, но и ошибок больше.
+      clear_locks:
+        success: Блокировки Байеса снимаются. Это может занять немного времени.
+      evaluation:
+        apply_best: Применить эти настройки
+        best: Лучшее найденное
+        best_changes: 'Лучшее найденное, отличия от ваших:'
+        best_no_changes: Ничего не оказалось лучше ваших настроек.
+        buttons_hint: '«Проверить мои настройки» оценивает ваши настройки. «Найти лучшие настройки» перебирает варианты на %{tuning} месяцах перед показанными, поэтому найденное оценивается на месяцах, которых поиск не видел. Критерий — ROC-AUC: насколько хорошо оценки ставят операции каждой категории выше остальных при любом пороге; изменение сохраняется, только если оно лучше в целом и во всех этих %{tuning} месяцах, кроме одного. Сначала подбираются входные данные (все сочетания признаков продавца, суммы и счёта; затем отдельная оценка продавца и счёта; затем имя продавца и заметки как слова), потом по одному изменению в остальных настройках и в конце — в «Оценке». По умолчанию — настройки исходного классификатора с вашим выбором категорий; «Сбросить к умолчаниям» переключает на них и проверяет их.'
+        categories_heading: Классификатор категорий
+        change: '%{setting}: %{value}'
+        confusion: '%{actual} → %{predicted}'
+        confusions: 'Частые ошибки: %{column} при пороге %{threshold}'
+        current: Мои настройки
+        defaults: По умолчанию
+        description: 'Каждая колонка оценивается на последних %{months} месяцах как на новых операциях: для каждого месяца модель обучается на истории до него, затем результат сравнивается с вашими категориями. Проверка не меняет категории операций, а настройки классификатора меняются только при применении или сбросе.'
+        find_best: Найти лучшие настройки
+        matcher_confusions: 'Частые ошибки по продавцам: %{column} при сходстве %{similarity}'
+        matcher_description: 'Продавцы, которых проставляет сопоставление за те же %{months} мес.: %{count} операций с продавцом, каждая сопоставляется с историей до её месяца со скрытым продавцом; верный ответ — её настоящий продавец. Оцениваются все пороги и количества продавцов; «Лучшее найденное» — ячейка с лучшим результатом с учётом цены ошибки, её и задаёт «Применить». Проверка не проставляет продавцов.'
+        merchants_heading: Сопоставление продавцов
+        no_confusions: При этом пороге ошибок нет.
+        no_matcher_confusions: При этом сходстве ошибок по продавцам нет.
+        no_uncategorized: При этом пороге без категории ничего не осталось.
+        no_unfilled: При этом сходстве без продавца ничего не осталось.
+        none: Ещё не проверялось.
+        'off': выкл.
+        'on': вкл.
+        ran_at: Оценено %{time} назад на %{count} операциях (%{months}).
+        reset: Сбросить к умолчаниям
+        reset_confirm: Сбросить все настройки классификатора к умолчаниям и проверить их?
+        right_wrong: 'В каждой ячейке: верно / неверно.'
+        run: Проверить мои настройки
+        running: Проверяем… раздел обновится, когда всё будет готово.
+        short_history: 'Пока мало истории, чтобы настроить классификатор категорий: нужно около %{months} месяцев категоризированных операций. Поэтому «Применить» пока не меняет его настройки.'
+        similarity: Сходство
+        stale: Настройки изменились после этой проверки.
+        threshold: Порог
+        trying: Пробуем %{changes}…
+        uncategorized: 'Чаще всего без категории: %{column} при пороге %{threshold}'
+        unfilled: 'Чаще всего без продавца: %{column} при сходстве %{similarity}'
+        weight: Цена ошибки
+        weight_hint: 'Определяет, что задаст «Применить»: выделенные ячейки, где число верных ответов минус столько за каждую ошибку максимально. Для категорий — порог из «Лучшего найденного»; для сопоставления — отсечка, сходство и число продавцов.'
+        weight_option:
+          few: '%{count} верных ответа'
+          many: '%{count} верных ответов'
+          one: '%{count} верный ответ'
+          other: '%{count} верного ответа'
+      matcher:
+        lock_similar_merchants: Блокировать продавцов, которых ставит сопоставление
+        lock_similar_merchants_hint: Правила, ИИ и синхронизация не будут их менять, если только вы не нажмёте «Применить» в правиле. Собственные блокировки сопоставления не считаются подтверждением (настройка сопоставления продавцов).
+        rule: Заполнять пропущенных продавцов по похожим операциям
+        rule_hint: Правило «Сопоставление продавцов» включается и выключается вместе с этой настройкой в разделе «Правила». В порядке ваших правил операция без продавца получает того, который есть у всех её похожих операций, например «NETFLIX.COM 8812» и «Netflix com». Переводы не затрагиваются.
+        similar_threshold: Сходство
+        similar_threshold_hint: Минимальное сходство описаний без учёта чисел и кодов (0,5–0,99). Ниже — заполняется больше, но и ошибок больше. Также задаётся через «Применить» в автонастройке.
+      matcher_tuning:
+        similar_common_share: Отсечка
+        similar_common_share_hint: Слово или фрагмент из 3 букв, которые встречаются больше чем в этой доле операций-образцов (0,01–1) и минимум в 50 из них, слишком распространены, чтобы различать операции (например, «card» или «payment»), и игнорируются. Чем выше значение, тем больше таких слов учитывается. Также задаётся через «Применить» в автонастройке.
+        similar_min_neighbours: Согласных продавцов
+        similar_min_neighbours_hint: Сколько похожих операций должны иметь этого продавца, причём ни у одной не должно быть другого. При 1 копируется одна операция — вместе с её ошибками.
+        similar_min_neighbours_option:
+          few: '%{count} продавца'
+          many: '%{count} продавцов'
+          one: '%{count} продавец'
+          other: '%{count} продавца'
+        similar_skip_self: Не копировать продавцов, поставленных сопоставлением, пока их не подтвердили или пока им не исполнится столько дней
+        similar_skip_self_hint: Подтверждено — значит, вы его изменили или заблокировали. Неверная копия не распространяется дальше; если её так долго не трогали, она считается принятой.
+      merchant:
+        merchant_field: Учитывать продавца как один признак, если он задан
+        merchant_field_hint: Учитывается сам продавец, поэтому при переименовании его история сохраняется.
+        merchant_name_words: Учитывать имя продавца как слова
+        merchant_name_words_hint: Читается как описание, как в исходном классификаторе, поэтому похожие имена дают общий довод. Пересекается с признаком ниже.
+      run:
+        success: Байес категоризирует операции без категории. Это может занять немного времени.
+      scoring:
+        complement: Использовать комплементарный наивный Байес
+        complement_hint: Оценивает каждую категорию по тому, насколько плохо операция подходит к остальным, — так лучше работает с категориями очень разного размера. Выключено — исходная мультиномиальная модель.
+        prior: Учитывать, как часто используется каждая категория
+        prior_hint: Склоняется к категориям, которыми вы пользуетесь чаще. Если выключено, все категории равны, как в исходной модели.
+        separate_fields: Оценивать продавца и счёт отдельно от слов
+        separate_fields_hint: У каждого своё распределение, поэтому длинное описание их не перевешивает. Нужно, чтобы продавец или счёт учитывались; сумма всегда оценивается отдельно.
+        smoothing: Сглаживание
+        smoothing_hint: Добавляется к каждому счётчику, чтобы незнакомое слово не исключало категорию (0,001–10). 1 — как в исходной модели; меньше — больше доверия уже виденному.
+      show:
+        account: Настройка счёта
+        add_rule_body: Правила «%{name}» нет среди ваших правил, поэтому включать нечего. Добавить его в начало списка?
+        add_rule_cancel: Нет
+        add_rule_confirm: Добавить правило
+        add_rule_title: Добавить правило «%{name}»?
+        amount: Настройка суммы
+        auto_tune: Автонастройка
+        category_training: Настройка классификатора категорий
+        clear_locks: Снять блокировки Байеса
+        clear_locks_confirm_body: Снимает блокировку с категорий, заблокированных Байесом, и с продавцов, заблокированных сопоставлением, если они не менялись, — чтобы правила и ИИ снова могли их менять. Сами категории и продавцы остаются.
+        clear_locks_confirm_button: Снять блокировки
+        clear_locks_confirm_title: Снять блокировки Байеса?
+        description: Байесовский классификатор учится на ваших категоризированных операциях и категоризирует новые раньше любого ИИ-провайдера. Изменения настроек действуют со следующего прогона категоризации; у уже категоризированных операций категории сохраняются.
+        matcher: Сопоставление
+        matcher_description: Заполняет пропущенных продавцов по похожим операциям — правилом «Сопоставление продавцов» (после каждой синхронизации) и по кнопке «Запустить». Меняет сохранённых продавцов.
+        matcher_tuning: Настройка сопоставления продавцов
+        merchant: Настройка продавца
+        run: Запустить
+        scoring: Оценка
+        title: Классификатор
+        training: Обучение
+        words: Настройка описания операции
+      training:
+        max_training_transactions: Операции для обучения
+        max_training_transactions_hint: 'Сколько самых новых операций использовать (100–20 000): категоризированные — для обучения классификатора, с продавцом — как образцы для сопоставления.'
+      words:
+        bigrams: Учитывать пары слов
+        bigrams_hint: Соседние слова учитываются ещё и вместе, например «card payment».
+        binary: Не учитывать повторы слов
+        binary_hint: Каждое слово учитывается в операции один раз.
+        drop_codes: Исключить коды
+        drop_codes_hint: Слова, где буквы смешаны с 2 и более цифрами, например 2k4l19.
+        drop_numbers: Исключить числа
+        drop_numbers_hint: Номера магазинов, даты и суммы в описании.
+        include_notes: Учитывать заметки
+        include_notes_hint: Читает не только название, но и заметки.
+        keep_single_chars: Учитывать слова из одного символа
+        keep_single_chars_hint: Отдельные буквы и цифры, оставшиеся после разбиения, например «s» из mcdonald's.
+        spread_filter: Исключить слова, одинаково частые во всех категориях
+        spread_filter_hint: Они ничего не говорят о категории. Число показывает, насколько использование в одной категории должно превышать равную долю.
+        word_split: Слова состоят из
+        word_split_ascii: a–z и 0–9
+        word_split_hint: Все остальные символы разделяют слова. Буквы любого алфавита сохраняют слова вроде Geschäft или Кофейня целыми; с внутренними символами буквы, соединённые одним символом, тоже остаются одним словом, например mcdonald's, s/o и m&s (символ в начале или конце, как в *netflix, всё равно отбрасывается).
+        word_split_symbols: Буквы, цифры и внутренние символы
+        word_split_unicode: Буквы любого алфавита и цифры
+    hostings:
+      assistant_settings:
+        agent_discovery_configure_first: Сохраните корректный адрес эндпоинта и API-токен, чтобы загрузить список агентов.
+        agent_discovery_error: 'Не удалось загрузить агентов: %{error}'
+        external_agent_invalid: Выберите агент из тех, что вернул настроенный эндпоинт.
+        external_agent_required: Перед сохранением выберите внешний агент.
+        external_agent_reselect: Эндпоинт изменился, и выбранного ранее агента там нет. Выберите агента с нового эндпоинта.
+        external_info:
+          title: Настройка внешнего ИИ
+        mcp_only_help: Ассистент в приложении выключен для всех в этой семье. Перестанут работать и ИИ-подсказки для счетов к оплате, и «Разобрать с ИИ» в наблюдениях. MCP и фоновая категоризация остаются; внешние агенты подключаются в «Настройки > MCP».
+        type_mcp_only: Без ассистента в приложении (подключите свой агент через MCP)
+      categorization_provider_selector:
+        confidence_threshold_env_notice: Зафиксировано переменной окружения CATEGORIZATION_CONFIDENCE_THRESHOLD.
+        confidence_threshold_help: Ниже этой уверенности категория не ставится, и операция остаётся без категории, чтобы следующий прогон попробовал снова. Ничего не теряется. Поставьте 0, чтобы применять каждый ответ.
+        confidence_threshold_label: Минимальная уверенность (0–1)
+        data_retention_direct: Описания и суммы операций и названия ваших категорий отправляются в TypeSafe для категоризации. Прежде чем включать это на реальных данных, изучите их политику хранения данных.
+        data_retention_heading: Передача данных
+        data_retention_proxied: Описания и суммы операций и названия ваших категорий отправляются на %{host}, который передаёт их в TypeSafe. Прежде чем включать это на реальных данных, изучите политики хранения данных обоих провайдеров.
+        description: Выберите провайдера, который категоризирует операции. Это отдельно от ИИ-провайдера выше, который отвечает за чат и обработку PDF.
+        env_notice: Задано значение %{type} через переменные окружения.
+        jev_configured: API-ключ Jev настроен.
+        jev_not_configured: Выбран Jev, но API-ключ не задан. Пока вы не добавите его ниже, категоризацией занимается ИИ-провайдер.
+        preview_pill: Предпросмотр
+        provider_help: ИИ-провайдер читает пачку операций и возвращает названия категорий. Jev выбирает из вашего списка категорий и для каждой операции возвращает откалиброванную уверенность.
+        provider_jev: Jev (TypeSafe)
+        provider_label: Провайдер категоризации
+        provider_llm: ИИ-провайдер (OpenAI или Anthropic)
+        shadow_rate_env_notice: Зафиксировано переменной окружения CATEGORIZATION_SHADOW_RATE.
+        shadow_rate_help: Запускает НЕвыбранного провайдера вместе с выбранным и записывает расхождения, не меняя категории. На каждом прогоне, попавшем в выборку, расходы на API удваиваются. Поставьте 0, чтобы выключить.
+        shadow_rate_label: Доля теневого сравнения (0–1)
+        title: Категоризация операций
+      categorization_shadow_results:
+        shadow_disagreement_confidence: (уверенность %{confidence})
+        shadow_disagreement_row: '%{applied_provider} выбрал %{applied_category}; %{shadow_provider} выбрал %{shadow_category}.'
+        shadow_disagreements_heading: Последние расхождения
+        shadow_no_category: без категории
+        shadow_no_disagreements: Оба провайдера совпали на всех операциях из выборки.
+        shadow_results_empty: Сравнений пока нет. Поставьте долю теневого сравнения больше 0 и запустите категоризацию.
+        shadow_results_heading: Теневое сравнение
+        shadow_results_summary: Совпадение %{agreement}%% на %{count} операциях из выборки.
+      chimnie_settings:
+        description: Введите API-ключ Chimnie, чтобы оценивать жилую недвижимость в Великобритании по UPRN. Бесплатный ключ можно получить на dashboard.chimnie.com (для регистрации нужен адрес на рабочем или собственном домене; Gmail, Outlook и подобные не принимаются). Оценки по UPRN бесплатны и обновляются ежемесячно; Sure ограничивает их 1000 запросами в месяц — лимит меняется переменной окружения CHIMNIE_MAX_REQUESTS_PER_MONTH.
+        env_configured_message: Настроено через переменную окружения CHIMNIE_API_KEY.
+        label: API-ключ
+        placeholder: Введите API-ключ Chimnie
+        title: Chimnie
+      demo_refresh_settings:
+        description: Автоматически обновлять только выбранную демо-семью. Все её данные и входы будут удалены. Другие семьи не затрагиваются. Нужен запущенный фоновый обработчик с памятью не меньше 2 ГиБ. Сначала создайте одноразовую демо-семью генератором демо-данных, затем выберите её здесь. Не выбирайте семью реального пользователя.
+        enabled_label: Ежедневно обновлять демо-семью
+        family_label: Одноразовая демо-семья
+        none: Демо-семья не выбрана
+        save_family: Сохранить демо-семью
+      jev_settings:
+        api_key_label: API-ключ
+        api_key_placeholder: Введите API-ключ TypeSafe
+        endpoint_label: Эндпоинт (необязательно)
+        endpoint_placeholder: https://api.typesafe.ai/v1/systemone (по умолчанию)
+        env_configured_message: Настроено через переменные окружения.
+        model_help: По умолчанию — напрямую в TypeSafe. Чтобы обращаться к Jev через OpenRouter, укажите эндпоинт https://openrouter.ai/api/alpha/decisions и модель ~typesafe/jev-latest.
+        model_label: Модель (необязательно)
+        model_placeholder: jev-latest (по умолчанию)
+      openai_settings:
+        ai_health_probe_timeout_help: 'По умолчанию: 5. Действует только на живые проверки ИИ в «Настройки → Состояние системы», но не на настоящие запросы к ИИ. Увеличьте, если проверки PDF с облачной моделью завершаются по тайм-ауту. AI_HEALTH_PROBE_TIMEOUT переопределяет это поле.'
+        ai_health_probe_timeout_label: Тайм-аут проверки состояния, в секундах (необязательно)
+      reset_market_data:
+        market_data_reset: Сброс рыночных данных поставлен в очередь. Курсы и цены загрузятся заново, затем синхронизируются все счета.
+        market_data_reset_already_queued: Сброс рыночных данных уже в очереди или выполняется.
+        market_data_reset_failed: Не удалось поставить сброс рыночных данных в очередь. Ничего не удалено, попробуйте ещё раз.
+      show:
+        confirm_reset_market_data:
+          body: Будут удалены и загружены заново курсы валют и цены бумаг, которые провайдеры могут загрузить снова, — для всех семей на этом сервере. Пока загрузка не закончится, суммы в иностранной валюте могут показываться без пересчёта. Это действие нельзя отменить.
+          title: Сбросить рыночные данные для всех семей?
+        demo_refresh: Обновление демо-данных
+        instance_settings_restricted: Ключи провайдеров, общее подключение ИИ и настройки синхронизации действуют для всех семей на этом сервере, поэтому менять их может только суперадминистратор. Какой ассистент использует ваша семья, по-прежнему задаётся для каждой семьи. Человек с доступом к серверу может сделать пользователя суперадминистратором — команда есть в разделе об обновлениях руководства по Docker.
+        reset_market_data: Сбросить рыночные данные для всех семей
+        reset_market_data_warning: Удаляет курсы валют и цены бумаг, которые провайдеры могут загрузить снова, загружает их заново и затем синхронизирует все счета. Пока загрузка не закончится, суммы в иностранной валюте могут показываться без пересчёта.
+      sync_settings:
+        market_data_sync_description: Если включено, цены бумаг загружаются автоматически раз в день (с понедельника по пятницу) в указанное время.
+        market_data_sync_label: Ежедневно загружать рыночные данные
+        market_data_sync_time_description: Время суток для ежедневной загрузки цен бумаг — например, вскоре после закрытия вашей основной биржи.
+        market_data_sync_time_label: Время загрузки рыночных данных (ЧЧ:ММ)
+        page_cache_cooldown_minutes_description: 'Когда данные кэшированной страницы меняются, показывается прежняя версия, а новая собирается в фоне — не чаще чем раз в столько минут. Кнопка «Обновить» на странице пересобирает её сразу. 0 — пересборка после каждого изменения. По умолчанию: %{default_minutes}. PAGE_CACHE_COOLDOWN_MINUTES переопределяет это поле.'
+        page_cache_cooldown_minutes_label: Пересобирать кэш не чаще чем раз в (минут)
+        page_cache_days_description: 'Отчёты собираются заранее после каждой синхронизации и хранятся столько дней, если их никто не открывает. По умолчанию: %{default_days}. PAGE_CACHE_DAYS переопределяет это поле.'
+        page_cache_days_label: Хранить кэш страниц (дней)
+        page_cache_max_mb_description: 'Сколько всего могут занимать кэшированные страницы. Если новая страница превысит лимит, первыми удаляются страницы, которые открывали давнее всего; страница больше всего лимита показывается, но не сохраняется. Занято %{used} из %{limit}. По умолчанию: %{default_mb}. PAGE_CACHE_MAX_MB переопределяет это поле.'
+        page_cache_max_mb_label: Максимальный размер кэша (МБ)
+      terrascoutx_settings:
+        description: 'Введите API-ключ TerraScoutX, чтобы при добавлении объекта находить данные и стоимость недвижимости в США. Стоимость — это оценка налогового инспектора округа из последнего налогового реестра, а не автоматическая рыночная оценка: она отстаёт от рынка и может быть заметно ниже в штатах, где оценки ограничены, например в Калифорнии. Покрытие зависит от округа. Ключи бесплатные, лимит — 2000 запросов в месяц на поиск объектов и ежедневное обновление оценок вместе. Если ваш ключ позволяет больше, поднимите лимит переменной окружения TERRASCOUTX_MAX_REQUESTS_PER_MONTH.'
+        env_configured_message: Настроено через переменную окружения TERRASCOUTX_API_KEY.
+        label: API-ключ
+        placeholder: Введите API-ключ TerraScoutX
+        title: TerraScoutX
+        usage: Использовано %{used} из %{limit} запросов в месяц
+      update:
+        invalid_categorization_rate: '%{field} должно быть числом от 0 до 1.'
+        invalid_demo_family: Выбранная семья должна владеть настроенным демо-адресом.
+        invalid_jev_endpoint: Эндпоинт Jev должен быть https-адресом. Обычный http допустим только для localhost.
+        invalid_page_cache_cooldown_minutes: Интервал между пересборками должен быть целым числом минут от %{minimum} до %{maximum}.
+        invalid_page_cache_days: Срок хранения кэша страниц должен быть целым числом дней от %{minimum} до %{maximum}.
+        invalid_page_cache_max_mb: Максимальный размер кэша должен быть целым числом мегабайт от %{minimum} до %{maximum}.
+        select_demo_family: Сначала выберите одноразовую демо-семью.
+    llm_usages:
+      requests:
+        request: Запрос %{number}
+        status:
+          cancelled: Отменено
+          failed: Ошибка
+          succeeded: Успешно
+        summary:
+          few: '%{count} запроса'
+          many: '%{count} запросов'
+          one: '%{count} запрос'
+          other: '%{count} запроса'
+        tokens: '%{prompt}/%{completion} токенов'
+      show:
+        cancelled: Отменено
+        recent_usage_scope: У каждого вызова показаны все его запросы, даже вне выбранных дат, поэтому его итог может отличаться от итогов выше, где учтены только запросы из диапазона.
+        requests_in_calls:
+          few: '%{count} запроса с учётом повторов'
+          many: '%{count} запросов с учётом повторов'
+          one: '%{count} запрос с учётом повторов'
+          other: '%{count} запроса с учётом повторов'
+    preferences:
+      show:
+        default_account_order_hint: В режиме «Вручную» перетаскивайте счета на боковой панели, чтобы задать порядок.
+        investment_contributions_as_spending: Считать инвестиции расходами
+        investment_contributions_as_spending_hint: Деньги, переведённые на инвестиционные счета, считаются расходами в бюджетах, отчётах и графике денежного потока. Выключите, чтобы показывать их как инвестиции.
+        manual_reconciliation: Ручная сверка
+        manual_reconciliation_hint: Показывать элементы сверки у счетов, которые ведутся вручную. Для счетов с синхронизацией используется сверка по выпискам.
+        rule_suggestions: Предложения правил
+        rule_suggestions_hint: Предлагать создать правило после смены категории операции
+        show_balance_updates: Синхронизированные изменения баланса
+        show_balance_updates_hint: Всегда показывать в активности привязанных счетов ежедневные балансы, которые записывает синхронизация с банком
+        transactions_subtitle: Настройте поведение операций
+        transactions_title: Операции
+    profiles:
+      show:
+        invite_multiple: Добавить нескольких участников
+    providers:
+      financekit:
+        accounts: Привязанные счета
+        app_store: App Store
+        coming_soon: Скоро!
+        description: Управляйте подключениями Apple Wallet в iOS-приложении Sure. Данные Wallet синхронизируются, пока приложение открыто; фоновой синхронизации пока нет.
+        last_accepted_at: Последний приём в Sure
+        last_imported_at: Последний импорт в вашу семью
+        linked_accounts:
+          few: '%{count} привязанных счёта'
+          many: '%{count} привязанных счетов'
+          one: '%{count} привязанный счёт'
+          other: '%{count} привязанного счёта'
+        not_yet: Ещё не было
+        status:
+          active: Синхронизация активна
+          repair_required: Нужно восстановить — откройте iOS-приложение Sure
+        summary: Синхронизация Wallet
+      lunchflow_panel:
+        sync_start_date_help: Оставьте пустым, чтобы импортировать всё, что есть в Lunch Flow. Если сдвинуть дату раньше, недостающий период импортируется при следующей синхронизации. Если позже — уже импортированные операции не изменятся.
+        sync_start_date_label: Импортировать операции с
+      sharesight_panel:
+        accounts_tab: Счета
+        client_id_label: Client ID
+        client_id_placeholder_existing: Оставьте пустым, чтобы сохранить текущий client ID
+        client_id_placeholder_new: Вставьте client ID Sharesight
+        client_secret_label: Client secret
+        client_secret_placeholder_existing: Оставьте пустым, чтобы сохранить текущий client secret
+        client_secret_placeholder_new: Вставьте client secret Sharesight
+        save_configuration: Сохранить настройки
+        status_configured_prefix: Настроено. Откройте вкладку
+        status_configured_suffix: ', чтобы привязать портфели.'
+        steps:
+          step_1: Попросите поддержку Sharesight включить доступ к API. Он есть на платных тарифах.
+          step_2: В настройках аккаунта Sharesight откройте страницу API и скопируйте client ID и client secret.
+          step_3: Вставьте оба значения ниже и сохраните. Sure найдёт ваши портфели, и их можно будет привязать.
+        update_configuration: Обновить настройки
+      taglines:
+        financekit: Синхронизация (части) счетов FinanceKit через iOS-приложение Sure.
+        sharesight: Синхронизация портфелей, которые вы ведёте в Sharesight, через его API.
+        truelayer: Синхронизация британских банковских счетов и кредитных карт через открытый банкинг TrueLayer.
+        up: Синхронизация счетов австралийского банка Up по персональному токену.
+    securities:
+      show:
+        compromised_secret_warning:
+          generate: 'НЕ задавайте просто новый SECRET_KEY_BASE и не запускайте задачу backfill: если часть данных уже зашифрована скомпрометированным ключом, backfill не отличит такой шифротекст от открытого текста и зашифрует его повторно, после чего данные будет не восстановить. Меняйте ключи безопасно, остановив приложение: создайте новые ключи командой bin/rails db:encryption:init и задайте их в переменных ACTIVE_RECORD_ENCRYPTION_*, затем выполните bin/rails "security:backfill_encryption[100,0]", передав этот SECRET_KEY_BASE в переменной окружения ACTIVE_RECORD_ENCRYPTION_PREVIOUS_SECRET_KEY_BASE только для этой команды, — так существующие данные расшифруются и перейдут на новые ключи. Подробности — в руководстве по Docker.'
+          intro: Ключи шифрования этой установки автоматически получены из общеизвестного значения SECRET_KEY_BASE (значения по умолчанию или заглушки из примеров и руководств проекта). Любой, кто знает это значение, может вычислить те же ключи, поэтому данные на самом деле не защищены.
+          settings_secrets: API-ключи и токены из настроек зашифрованы ключом, полученным из самого SECRET_KEY_BASE, и предыдущая схема их не покрывает. После смены SECRET_KEY_BASE перешифруйте их командой bin/rails "security:rotate_setting_secrets[0]", передав старое значение в переменной окружения OLD_SECRET_KEY_BASE (см. руководство по Docker). Ключи, которые команда отметит как нерасшифровываемые, введите заново.
+          title: Ключи шифрования на самом деле не секретны
+        disable_mfa_password_label: Подтвердите паролем
+        disable_mfa_password_placeholder: Введите пароль
+        mfa_sso_only: Двухфакторная защита управляется через вашего провайдера входа.
+    settings_nav:
+      classifier_label: Классификатор
+    settings_search:
+      aria_label: Поиск настроек
+      no_results: Нет настроек по вашему запросу.
+      placeholder: Поиск настроек
+      results_label: Найденные настройки
+  shared:
+    exchange_rate_notes:
+      missing:
+        few: Курсов из %{currencies} в %{currency} пока нет, поэтому часть итогов может не учитывать суммы в этих валютах.
+        many: Курсов из %{currencies} в %{currency} пока нет, поэтому часть итогов может не учитывать суммы в этих валютах.
+        one: Курса из %{currencies} в %{currency} пока нет, поэтому часть итогов может не учитывать суммы в %{currencies}.
+        other: Курсов из %{currencies} в %{currency} пока нет, поэтому часть итогов может не учитывать суммы в этих валютах.
+      stale:
+        few: 'Последние курсы к %{currency} устарели: %{rates}. Сегодняшние итоги используют их.'
+        many: 'Последние курсы к %{currency} устарели: %{rates}. Сегодняшние итоги используют их.'
+        one: 'Последний курс к %{currency} устарел: %{rates}. Сегодняшние итоги используют его.'
+        other: 'Последние курсы к %{currency} устарели: %{rates}. Сегодняшние итоги используют их.'
+      stale_rate: '%{from} от %{date}'
+    money_field:
+      above_max: Введите сумму не больше %{max}.
+      below_min: Введите сумму не меньше %{min}.
+      invalid_amount: Введите корректную сумму или выражение.
+      operator_add: Прибавить
+      operator_divide: Разделить
+      operator_multiply: Умножить
+      operator_subtract: Вычесть
+    require_non_guest: Гости не могут выполнять это действие
+    sidekiq_health_banner:
+      reasons:
+        ai_queues_not_polled: Ни один фоновый обработчик не обрабатывает очереди ИИ (чат, поиск продавцов, категоризация). Проверьте, что worker загружает config/sidekiq.yml.
+  splits:
+    new:
+      merchant_label: Продавец
+      no_merchant: (продавец операции)
+      tags_label: Теги
+  sure_import:
+    preflight:
+      provider_merchant_diff: 'Строка %{line}: продавец провайдера %{name} уже существует, но с другим значением полей %{fields}. Будет сохранён существующий продавец.'
+      skipped_missing_merchant_reference: Строка %{line} (%{type}) ссылается на продавца (%{value}), которого нет в этом экспорте. Так бывает с экспортами, сделанными до того, как продавцы от провайдеров стали попадать в экспорт Sure. Запись импортируется без этого продавца.
+      skipped_unnamed_recurring: Строка %{line} (%{type}) не имеет названия и ссылается на продавца (%{value}), которого нет в этом экспорте. При импорте она будет пропущена.
+  sync_schedules:
+    edit:
+      description: Каждое подключение синхронизируется вместе с семьёй — у большинства провайдеров раз в день. Выберите интервал, чтобы дополнительно синхронизировать %{name} в течение дня.
+      hint: Частые синхронизации расходуют лимиты провайдера, а некоторые провайдеры берут плату за каждый запрос.
+      interval_label: Синхронизация
+      no_schedule: Только обычная синхронизация
+      save: Сохранить
+      title: Частота синхронизации
+    intervals:
+      hours:
+        few: Каждые %{count} часа
+        many: Каждые %{count} часов
+        one: Каждый час
+        other: Каждые %{count} часа
+      minutes: Каждые %{count} мин.
+    menu_item: Частота синхронизации
+    update:
+      cleared: Частота синхронизации удалена. Подключение вернулось к обычной синхронизации.
+      updated: Частота синхронизации сохранена.
+  tag:
+    dropdowns:
+      show:
+        empty: Тегов пока нет
+        manage: Управление тегами
+        no_tags: Теги не найдены
+        search_placeholder: Поиск
+  tags:
+    menu:
+      label: Изменить теги
+    summary:
+      add: Добавить теги
+      title: 'Теги: %{names}'
+  trades:
+    show:
+      lot_label: Продано из лота
+      lot_oldest_first: Сначала самые старые
+      lot_option: '%{date} · %{qty} по %{price}'
+    trade:
+      scheduled: Запланировано
+      scheduled_tooltip: Дата в будущем — до неё на баланс не влияет
+  transactions:
+    bulk_updates:
+      new:
+        no_change: (без изменений)
+        reconciled_status_hint: Действует только для счетов, которые ведутся вручную (без синхронизации с банком).
+        reconciled_status_label: Статус сверки
+        transfer_fields_hint: У переводов дата и продавец не меняются. Категория применяется только к исходящей стороне перевода, если она это допускает.
+    form:
+      no_matching_categories: Подходящих категорий нет
+      tags_save_error: Не удалось сохранить теги. Измените их ещё раз или обновите страницу.
+    reconcile:
+      badge:
+        cleared_tooltip: Подтверждено выпиской, но ещё не полностью сверено. Нажмите, чтобы отметить как сверенную.
+        reconciled_tooltip: Период выписки полностью сверен. Нажмите, чтобы сбросить на «Не сверено».
+        unreconciled_tooltip: Ещё не сверено с выпиской. Нажмите, чтобы отметить как проведённую.
+      failure: Не удалось обновить статус сверки
+      not_manual_account: Статус сверки действует только для счетов, которые ведутся вручную (без синхронизации с банком)
+      statuses:
+        cleared: Проведено
+        reconciled: Сверено
+        unreconciled: Не сверено
+      success: Отмечено как «%{status}»
+      unavailable: Сверка не включена для этой семьи
+    search:
+      filters:
+        ai: ИИ
+        attachment: Вложение
+        balance_updates: Балансы
+        reconcile_status: Сверка
+        reconcile_status_hint: Учитываются только ручные счета.
+    searches:
+      filters:
+        ai_filter:
+          current: ИИ
+          current_description: Категория по-прежнему та, что назначена автоматически (ИИ или Байес).
+          history: История ИИ
+          history_description: Была категоризирована автоматически, но категорию потом изменили.
+        attachment_filter:
+          with: С вложением
+          without: Без вложения
+        badge:
+          ai_current: ИИ
+          ai_history: История ИИ
+          attachment_with: С вложением
+          attachment_without: Без вложения
+          balance_updates: Синхронизированные балансы
+        balance_updates_filter:
+          always_shown: Всегда показываются согласно настройке в
+          hint: Только для этого представления. Чтобы показывать всегда, включите их в
+          preferences_link: Предпочтениях
+          show: Показывать синхронизированные изменения баланса
+      menu:
+        loading: Загружаем фильтры…
+        reconcile_status_filter: Сверка
+    selection_bar:
+      reconcile: Сверить
+    show:
+      category_set_on_hidden_outflow: Это входящая сторона перевода. Её категория относится к исходящей стороне на счёте, к которому у вас нет доступа, и меняется только там.
+      category_set_on_outflow: Это входящая сторона перевода. Её категория относится к исходящей стороне и меняется только там, чтобы бюджеты учитывали перевод один раз.
+      original_description: Исходное описание
+      payment_channel: Канал платежа
+      plaid_counterparty_label: Контрагент %{index}
+      plaid_payment_meta_label: Данные платежа · %{name}
+      provider_extra_fields:
+        by_order_of: По поручению
+        confidence_level: Уровень уверенности
+        entity_id: ID объекта
+        logo_url: Адрес логотипа
+        name: Название
+        payee: Получатель
+        payer: Плательщик
+        phone_number: Телефон
+        ppd_id: PPD ID
+        reason: Основание
+        reference_number: Номер ссылки
+        type: Тип
+        website: Сайт
+      transaction_code: Код операции
+    summary:
+      scheduled_count:
+        few: включая %{count} запланированные
+        many: включая %{count} запланированных
+        one: включая %{count} запланированную
+        other: включая %{count} запланированной
+    transaction:
+      scheduled: Запланировано
+      scheduled_tooltip: Дата в будущем — до неё на баланс не влияет
+      view_merchant: Открыть продавца
+    transaction_category:
+      set_on_outflow: Категория относится к исходящей стороне этого перевода и меняется только там
+    transfer_match:
+      auto_matched_tooltip_hidden: Операция на счёте, который вам не виден.
+      auto_matched_tooltip_html: '%{amount} на %{account}, %{date}. Нажмите, чтобы проверить.'
+  transfers:
+    show:
+      transaction: Операция
+  valuations:
+    names:
+      current_account_value: Текущая стоимость счёта
+      current_balance: Текущий баланс
+      current_loan_balance: Текущий остаток по кредиту
+      current_market_value: Текущая рыночная стоимость
+      manual_balance_update: Ручное изменение баланса
+      manual_principal_update: Ручное изменение основного долга
+      manual_value_update: Ручное изменение стоимости
+      opening_account_value: Начальная стоимость счёта
+      opening_balance: Начальный баланс
+      original_principal: Исходная сумма долга
+      original_purchase_price: Исходная цена покупки
+      synced_balance: Синхронизированный баланс
+      synced_principal: Синхронизированный основной долг
+      synced_value: Синхронизированная стоимость
+  vehicles:
+    form:
+      purchase_date: Дата покупки
+      purchase_price: Цена покупки
+  web_push:
+    description: Получайте новые важные наблюдения в этом браузере или установленном приложении. На экране блокировки финансовые подробности скрыты.
+    disable: Выключить на этом устройстве
+    enable: Включить на этом устройстве
+    errors:
+      enqueue: Не удалось поставить тестовое уведомление в очередь. Попробуйте позже.
+      permission: Разрешение на уведомления не получено.
+      preview: Сначала включите функции предпросмотра, чтобы пользоваться уведомлениями в браузере.
+      rate_limited: Слишком много запросов на уведомления. Подождите минуту и попробуйте снова.
+      registration: Не удалось зарегистрировать устройство. Попробуйте выключить и снова включить его.
+      request: Не удалось обновить уведомления в браузере. Проверьте соединение и попробуйте снова.
+      unconfigured: Уведомления в браузере не настроены на этом сервере.
+    ios_guidance: На iPhone или iPad откройте Sure в Safari, выберите «Поделиться → На экран „Домой“», затем включите уведомления в установленном приложении. Нужна iOS или iPadOS 16.4 и новее.
+    notification:
+      body: Есть новое финансовое оповещение. Откройте Sure, чтобы посмотреть.
+      test_body: Тестовое уведомление пришло. Откройте Sure, чтобы продолжить.
+    preview: Предпросмотр
+    session_notice: Уведомления прекращаются, когда вы выходите из аккаунта или когда сессия истекает после 30 дней бездействия. Регулярно открывайте Sure, чтобы сессия оставалась активной.
+    status:
+      accepted: 'Сервис push-уведомлений принял тест. Проверьте устройство: принятие не гарантирует, что уведомление показано.'
+      checking: Проверяем устройство…
+      denied: Уведомления заблокированы в настройках браузера. Разрешите их там и снова включите устройство.
+      disabled: Уведомления выключены для этого устройства.
+      enabled: Уведомления включены для этого устройства и сессии.
+      enqueue_failed: Не удалось поставить тест в очередь. Попробуйте позже.
+      expired: Тест всё ещё в очереди. Проверьте фоновые обработчики или попробуйте позже.
+      failed: Не удалось доставить тест. Попробуйте позже.
+      pending: Тест в очереди или повторяется. Доставка может занять немного времени.
+      queued: Тест в очереди. Ждём, пока сервис push-уведомлений его примет.
+      rejected: Сервис push-уведомлений отклонил тест. Выключите устройство и включите снова.
+      skipped: 'Тест пропущен: изменилась сессия или доступ к предпросмотру, либо тест устарел. Включите устройство и попробуйте снова.'
+      unconfigured: Уведомления в браузере не настроены на этом сервере.
+      unsupported: Этот браузер не поддерживает уведомления. Используйте совместимый браузер или установленное приложение по HTTPS.
+    test: Проверить на этом устройстве
+    title: Уведомления в браузере
+  weekly_cleanup:
+    chat_title: Еженедельная уборка — неделя с %{date}
+    clean: На этой неделе убирать нечего — учёт в порядке.
+    detectors:
+      duplicate_imported_entries:
+        heading: Возможные дубликаты импортированных записей (за 30 дней)
+      merchant_duplicates:
+        heading: 'Дедупликация продавцов — %{total} продавцов, групп дубликатов: %{clusters} (сгруппировано %{coverage}%)'
+      missing_context:
+        heading: Крупные расходы без заметок и чеков (за 7 дней)
+      missing_merchant_info:
+        heading: Операции без продавца (за 7 дней)
+      provider_data_gaps:
+        heading: Проблемы синхронизации с провайдерами (за 7 дней)
+      stale_imports:
+        heading: Зависшие или неудачные импорты
+      uncategorized_transactions:
+        heading: Операции без категории (за 7 дней)
+    intro: 'Вот еженедельный отчёт об уборке. Нашёл разделов, на которые стоит взглянуть: %{count}. Всё ниже только для чтения — ничего не изменено.'
+    outro: 'Ответьте здесь, если хотите разобрать что-то из этого: помогу категоризировать, объединить продавцов или проверить дубликаты.'
