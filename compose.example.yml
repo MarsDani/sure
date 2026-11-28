@@ -89,6 +89,8 @@ x-rails-env: &rails_env
   STATEMENT_AUTOPILOT: ${STATEMENT_AUTOPILOT:-true}
   # How far the implied rate of a cross-currency transfer may stray from the market rate (0.1 = 10%)
   TRANSFER_MATCH_EXCHANGE_RATE_TOLERANCE: ${TRANSFER_MATCH_EXCHANGE_RATE_TOLERANCE:-}
+  # Currencies the dashboard and the Currencies page can show figures in.
+  DISPLAY_CURRENCIES: ${DISPLAY_CURRENCIES:-EUR,USD,TRY,RUB}
   OPENAI_ACCESS_TOKEN: ${OPENAI_ACCESS_TOKEN:-}
   OPENAI_MODEL: ${OPENAI_MODEL:-}
   OPENAI_URI_BASE: ${OPENAI_URI_BASE:-}

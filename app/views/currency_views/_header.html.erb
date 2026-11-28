@@ -1,0 +1,24 @@
+<%# locals: (active:, url:) %>
+<header class="flex flex-wrap justify-between items-start gap-3 mb-4">
+  <div class="space-y-1">
+    <h1 class="text-xl lg:text-3xl font-medium text-primary"><%= t("currency_views.title") %></h1>
+    <p class="text-sm lg:text-base text-secondary"><%= t("currency_views.#{active}.subtitle") %></p>
+  </div>
+
+  <%= render DS::Button.new(
+        variant: "outline",
+        icon: "refresh-cw",
+        text: t("currency_views.refresh_rates.button"),
+        href: refresh_currency_rates_path,
+        method: :post
+      ) %>
+</header>
+
+<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+  <%= render DS::SegmentedControl.new(aria_label: t("currency_views.tabs.label"), class: "bg-surface-inset") do |control| %>
+    <% control.with_segment(t("currency_views.tabs.comparison"), active: active == "comparison", href: currency_views_path) %>
+    <% control.with_segment(t("currency_views.tabs.conversions"), active: active == "conversions", href: currency_conversions_path) %>
+  <% end %>
+
+  <%= render UI::PeriodPicker.new(selected: @period, url: url) %>
+</div>

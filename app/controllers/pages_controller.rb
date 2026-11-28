@@ -43,6 +43,7 @@ class PagesController < ApplicationController
 
   skip_authentication only: %i[redis_configuration_error privacy terms]
   before_action :ensure_intro_guest!, only: :intro
+  before_action :set_display_currency, only: :dashboard
 
   def dashboard
     if Current.user&.ui_layout_intro?
@@ -147,6 +148,24 @@ class PagesController < ApplicationController
 
     # Fetch callers send JSON without an Accept header, which Rails would
     # otherwise treat as HTML and redirect.
+    # The dashboard can show every figure in another currency. The choice
+    # sticks for the session; the family's own currency clears it.
+    def set_display_currency
+      return unless Current.user
+
+      display_currencies = Family::DisplayCurrencies.new(Current.user.family)
+      requested = params[:display_currency].presence || session[:display_currency]
+      code = Family.normalize_currency_code(requested) if requested
+      code = nil unless code && code != Current.user.family.currency && display_currencies.include?(code)
+
+      session[:display_currency] = code
+      Current.display_currency = code
+      @display_currencies = display_currencies.codes
+      @display_currency = code || Current.user.family.currency
+      @display_rates_loading = code.present? && display_currencies.missing_rates_for(code).any?
+      display_currencies.enqueue_rate_import if @display_rates_loading
+    end
+
     def dashboard_preference_json_request?
       request.format.json? || request.media_type == "application/json"
     end

@@ -1,0 +1,18 @@
+<%# locals: (currencies:, selected:, view_params:) %>
+<%# Shows every figure on the dashboard in another currency, each amount
+    converted at its own date's rate. The choice sticks for the session. %>
+<div class="flex flex-wrap items-center gap-2">
+  <%= render DS::SegmentedControl.new(aria_label: t("currency_views.dashboard.tabs_label"), class: "bg-surface-inset") do |control| %>
+    <% currencies.each do |code| %>
+      <% control.with_segment(code, active: code == selected, href: root_path(view_params.merge(display_currency: code)), data: { turbo_frame: "_top" }) %>
+    <% end %>
+  <% end %>
+
+  <%= render DS::Link.new(
+        variant: "ghost",
+        size: "sm",
+        icon: "arrow-left-right",
+        text: t("currency_views.dashboard.compare"),
+        href: currency_views_path
+      ) %>
+</div>

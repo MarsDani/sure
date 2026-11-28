@@ -373,6 +373,10 @@ Rails.application.routes.draw do
   get "exports/archive/:token", to: "archived_exports#show", as: :archived_export
 
   get "changelog", to: "pages#changelog"
+
+  get "currency_views", to: "currency_views#comparison", as: :currency_views
+  get "currency_views/conversions", to: "currency_views#conversions", as: :currency_conversions
+  post "currency_views/refresh_rates", to: "currency_views#refresh_rates", as: :refresh_currency_rates
   get "release_highlight", to: "release_highlights#show"
   patch "release_highlight/dismiss", to: "release_highlights#dismiss"
   get "feedback", to: "pages#feedback"

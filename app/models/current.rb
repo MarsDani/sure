@@ -4,9 +4,19 @@ class Current < ActiveSupport::CurrentAttributes
   attribute :session
   attribute :latest_sync_by_syncable, :latest_completed_sync_by_syncable, :syncing_by_syncable
 
-  delegate :family, to: :user, allow_nil: true
+  # A currency to show this request's figures in instead of the family's own
+  # (see Family::DisplayCurrencies). Set by the dashboard only.
+  attribute :display_currency
 
-  resets { @accessible_accounts = @finance_accounts = nil }
+  resets { @accessible_accounts = @finance_accounts = @display_family = nil }
+
+  def family
+    base = user&.family
+    return base if base.nil? || display_currency.blank? || display_currency == base.currency
+
+    @display_family = nil unless @display_family&.id == base.id && @display_family.currency == display_currency
+    @display_family ||= Family::DisplayCurrencies.view(base, display_currency)
+  end
 
   def user
     impersonated_user || session&.user
