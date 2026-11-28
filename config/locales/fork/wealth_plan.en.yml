@@ -1,0 +1,19 @@
+# Strings for fork-only features, kept out of the upstream locale files.
+---
+en:
+  pages:
+    dashboard:
+      wealth_plan:
+        title: Grow your wealth
+        subtitle: "Per month. Period: %{period}."
+        savings_rate: Savings rate
+        monthly_surplus: Left over each month
+        cut_label: If you spent less by
+        cut_hint: Move the slider to see what trimming your spending does to the surplus and your net worth.
+        projection_header: Net worth at this pace
+        in_years:
+          one: In %{count} year
+          other: In %{count} years
+        no_return_note: Projections only add what's left over each month. They assume no investment return, so treat them as a floor.
+        dig_in: Ask AI how to grow it
+        dig_in_prompt: "Help me grow my wealth.\n\nThis month, per month:\n- Income: %{income}\n- Spending: %{expenses}\n- Left over: %{surplus} (savings rate %{rate}%)\n- Net worth: %{net_worth}\n\nLook at where my money goes and suggest three to five concrete steps to save or invest more, with the effect of each in money per month."

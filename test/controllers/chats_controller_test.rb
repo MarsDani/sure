@@ -47,6 +47,23 @@ class ChatsControllerTest < ActionDispatch::IntegrationTest
     assert_select "textarea[name='chat[content]'][autofocus]", text: /#{Regexp.escape(insight.title)}/
   end
 
+  test "new chat prefills the wealth card's question with this month's figures" do
+    Family::WealthPlan.any_instance.stubs(
+      available?: true,
+      currency: "USD",
+      monthly_income: 3000.to_d,
+      monthly_expenses: 2000.to_d,
+      monthly_surplus: 1000.to_d,
+      savings_rate: "0.33".to_d,
+      net_worth: 50_000.to_d
+    )
+
+    get new_chat_url(topic: "wealth_plan")
+
+    assert_response :success
+    assert_select "textarea[name='chat[content]']", text: /Help me grow my wealth.*savings rate 33%/m
+  end
+
   test "Dig in with AI asks a user with AI off to turn it on before anything is sent" do
     @user.update!(ai_enabled: false)
 
