@@ -22,6 +22,7 @@ class ChatsController < ApplicationController
     # "Dig in with AI" prefills the message so the user can edit it before sending.
     # Same account check as InsightsController, so a hidden insight stays hidden.
     @insight = Current.family.insights.about_shared_accounts.find_by(id: params[:insight_id]) if params[:insight_id]
+    @message_hint = wealth_plan_prompt if params[:topic] == "wealth_plan"
   end
 
   def create
@@ -77,5 +78,24 @@ class ChatsController < ApplicationController
 
     def guard_retry_ai_enabled
       redirect_unless_ai_enabled(chat_path(@chat))
+    end
+
+    # The dashboard's wealth card asks for advice on this month's figures, so the
+    # chat opens with them filled in for the user to edit before sending.
+    def wealth_plan_prompt
+      plan = Family::WealthPlan.new(
+        income_statement: Current.family.income_statement,
+        balance_sheet: Current.family.balance_sheet,
+        period: Period.current_month
+      )
+      return unless plan.available?
+
+      money = ->(amount) { Money.new(amount, plan.currency).format }
+      t("pages.dashboard.wealth_plan.dig_in_prompt",
+        income: money.(plan.monthly_income),
+        expenses: money.(plan.monthly_expenses),
+        surplus: money.(plan.monthly_surplus),
+        rate: (plan.savings_rate * 100).round,
+        net_worth: money.(plan.net_worth))
     end
 end

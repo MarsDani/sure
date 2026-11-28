@@ -1,0 +1,76 @@
+<%# locals: (plan:, period:, **args) %>
+
+<%# Figures are per month over the selected period. The slider recomputes the
+    surplus and projections in the browser; nothing is saved. %>
+<div id="wealth-plan"
+     class="px-4 space-y-4"
+     data-controller="wealth-plan"
+     data-wealth-plan-monthly-income-value="<%= plan.monthly_income.round(2) %>"
+     data-wealth-plan-monthly-expenses-value="<%= plan.monthly_expenses.round(2) %>"
+     data-wealth-plan-net-worth-value="<%= plan.net_worth.round(2) %>"
+     data-wealth-plan-currency-value="<%= plan.currency %>"
+     data-wealth-plan-locale-value="<%= I18n.locale %>">
+  <p class="text-sm text-secondary"><%= t(".subtitle", period: period.label) %></p>
+
+  <div class="grid grid-cols-2 gap-2">
+    <div class="bg-container-inset rounded-xl px-4 py-3 space-y-1">
+      <p class="text-xs text-secondary"><%= t(".savings_rate") %></p>
+      <p class="text-2xl font-light text-primary privacy-sensitive" data-wealth-plan-target="rate">
+        <%= number_to_percentage(plan.savings_rate * 100, precision: 0) %>
+      </p>
+    </div>
+    <div class="bg-container-inset rounded-xl px-4 py-3 space-y-1">
+      <p class="text-xs text-secondary"><%= t(".monthly_surplus") %></p>
+      <p class="text-2xl font-light text-primary privacy-sensitive" data-wealth-plan-target="surplus">
+        <%= format_money Money.new(plan.monthly_surplus, plan.currency) %>
+      </p>
+    </div>
+  </div>
+
+  <div class="space-y-2">
+    <div class="flex items-center justify-between text-sm">
+      <label for="wealth-plan-cut" class="text-secondary"><%= t(".cut_label") %></label>
+      <span class="font-medium text-primary" data-wealth-plan-target="cutLabel">0%</span>
+    </div>
+    <input id="wealth-plan-cut"
+           type="range"
+           min="0"
+           max="30"
+           step="1"
+           value="0"
+           class="w-full"
+           data-wealth-plan-target="cut"
+           data-action="input->wealth-plan#update">
+    <p class="text-xs text-secondary"><%= t(".cut_hint") %></p>
+  </div>
+
+  <div class="bg-container-inset rounded-xl p-1">
+    <div class="px-3 py-2 uppercase text-xs font-medium text-secondary"><%= t(".projection_header") %></div>
+    <div class="rounded-lg shadow-border-xs bg-container divide-y divide-subdued">
+      <% plan.projections.each do |projection| %>
+        <div class="flex items-center justify-between px-3 py-2 text-sm">
+          <span class="text-secondary"><%= t(".in_years", count: projection.years) %></span>
+          <span class="font-medium text-primary privacy-sensitive"
+                data-wealth-plan-target="projection"
+                data-years="<%= projection.years %>">
+            <%= format_money Money.new(projection.net_worth, plan.currency) %>
+          </span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <p class="text-xs text-secondary"><%= t(".no_return_note") %></p>
+
+  <% if Current.family.assistant_enabled? %>
+    <%= render DS::Link.new(
+          text: t(".dig_in"),
+          icon: "sparkles",
+          variant: "outline",
+          size: "sm",
+          href: new_chat_path(topic: "wealth_plan"),
+          frame: chat_frame,
+          data: { action: "app-layout#openRightSidebar" }
+        ) %>
+  <% end %>
+</div>

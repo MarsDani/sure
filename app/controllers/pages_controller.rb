@@ -13,6 +13,7 @@ class PagesController < ApplicationController
     # masonry can't backfill (dense placement needs a later card short enough
     # to fit beside it, and none is). Users who pair it manually can go half.
     "insights_feed"      => { col_span: "full",   grow: false, min_height: 0, width_toggle: true },
+    "wealth_plan"        => { col_span: "single", grow: false, min_height: 0, width_toggle: true },
     "cashflow_sankey"    => { col_span: "full",   grow: false, min_height: 384, width_toggle: true },
     "money_flow"         => { col_span: "single", grow: false, min_height: 0,   width_toggle: true },
     "spending_trend"     => { col_span: "single", grow: true,  min_height: 208, width_toggle: true },
@@ -172,6 +173,18 @@ class PagesController < ApplicationController
     def dashboard_section_builders
       {
         "insights_feed" => -> { insights_feed_section },
+        "wealth_plan" => -> {
+          plan = Family::WealthPlan.new(income_statement: dashboard_income_statement, balance_sheet: @balance_sheet, period: @period)
+          {
+            key: "wealth_plan",
+            title: "pages.dashboard.wealth_plan.title",
+            partial: "pages/dashboard/wealth_plan",
+            layout: section_layout("wealth_plan"),
+            locals: { plan: plan, period: @period },
+            visible: @accounts.any? && plan.available?,
+            collapsible: true
+          }
+        },
         "cashflow_sankey" => -> {
           {
             key: "cashflow_sankey",
@@ -366,7 +379,8 @@ class PagesController < ApplicationController
       keys = dashboard_section_builders.keys
       saved = Current.user.dashboard_section_order & keys
       unsaved = keys - saved
-      (unsaved & %w[insights_feed]) + saved + (unsaved - %w[insights_feed])
+      leading = %w[insights_feed wealth_plan]
+      (unsaved & leading) + saved + (unsaved - leading)
     end
 
     # Resolves a section's layout guardrails, applying the user's height preset
