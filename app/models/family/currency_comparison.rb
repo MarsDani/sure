@@ -72,7 +72,7 @@ class Family::CurrencyComparison
       Row.new(
         currency: code,
         net_worth: net_worth,
-        net_worth_start: series.values.first&.value&.to_d || net_worth,
+        net_worth_start: series.values.first&.value&.amount&.to_d || net_worth,
         income: income_statement.income_totals(period: period).total.to_d,
         expenses: income_statement.expense_totals(period: period).total.to_d,
         missing_currencies: display_currencies.missing_rates_for(code)

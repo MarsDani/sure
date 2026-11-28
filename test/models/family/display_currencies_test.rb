@@ -1,6 +1,7 @@
 require "test_helper"
 
 class Family::DisplayCurrenciesTest < ActiveSupport::TestCase
+  include ActiveJob::TestHelper
   setup do
     @family = families(:dylan_family)
     @display = Family::DisplayCurrencies.new(@family)
