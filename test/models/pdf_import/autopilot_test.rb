@@ -3,7 +3,7 @@ require "test_helper"
 class PdfImport::AutopilotTest < ActiveSupport::TestCase
   setup do
     @import = imports(:pdf_with_rows)
-    @import.update_columns(rows_count: 2)
+    @import.update_columns(rows_count: 2, account_id: accounts(:depository).id)
     Setting.statement_autopilot = true
   end
 
