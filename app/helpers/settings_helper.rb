@@ -25,8 +25,8 @@ module SettingsHelper
     { name: -> { t("settings.settings_nav.exports_label") }, path: :family_exports_path, condition: :admin_user? },
     # More section
     { name: -> { t("settings.settings_nav.guides_label") }, path: :settings_guides_path },
-    { name: -> { t("settings.settings_nav.whats_new_label") }, path: :changelog_path },
-    { name: -> { t("settings.settings_nav.feedback_label") }, path: :feedback_path }
+    { name: -> { t("settings.settings_nav.whats_new_label") }, path: :changelog_path, condition: :upstream_branding? },
+    { name: -> { t("settings.settings_nav.feedback_label") }, path: :feedback_path, condition: :upstream_branding? }
   ]
 
   def adjacent_setting(current_path, offset)
@@ -343,6 +343,10 @@ module SettingsHelper
     # Helper used by SETTINGS_ORDER conditions
     def admin_user?
       Current.user&.admin?
+    end
+
+    def upstream_branding?
+      !white_label?
     end
 
     def self_hosted_and_admin?

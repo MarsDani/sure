@@ -1,0 +1,5 @@
+---
+ru:
+  doorkeeper:
+    layout:
+      authorization_title: "Авторизация в %{product}"

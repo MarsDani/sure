@@ -77,8 +77,8 @@ x-rails-env: &rails_env
   LEGAL_PRIVACY_URL: ${LEGAL_PRIVACY_URL:-}
   LEGAL_TERMS_URL: ${LEGAL_TERMS_URL:-}
   # NOTE: enabling OpenAI will incur costs when you use AI-related features in the app (chat, rules).  Make sure you have set appropriate spend limits on your account before adding this.
-  # Name shown across the app; any value other than "Sure" hides upstream branding and community links
-  PRODUCT_NAME: ${PRODUCT_NAME:-Finance}
+  # Name shown across the app ("Финансы" when unset); only "Sure" brings back upstream branding and community links
+  PRODUCT_NAME: ${PRODUCT_NAME:-Финансы}
   BRAND_NAME: ${BRAND_NAME:-}
   # Native Anthropic provider; see docs/hosting/ai.md
   LLM_PROVIDER: ${LLM_PROVIDER:-}

@@ -241,7 +241,7 @@ end %>
     <% end %>
     <%# "What's new" release highlight: one dialog per deployed release,
         shown on first interaction and tracked per account. %>
-    <% unless intro_mode %>
+    <% unless intro_mode || white_label? %>
       <% if (tag = pending_release_tag) %>
         <%= render "layouts/shared/release_highlight", tag: tag %>
       <% end %>

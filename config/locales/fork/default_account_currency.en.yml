@@ -1,0 +1,7 @@
+---
+en:
+  settings:
+    preferences:
+      default_account_currency:
+        label: Currency for new accounts
+        hint: New accounts start in this currency. You can still pick another one for each account.

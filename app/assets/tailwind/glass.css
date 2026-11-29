@@ -30,6 +30,31 @@ body {
     linear-gradient(135deg, var(--color-glass-sheen), transparent 42%);
 }
 
+/*
+ * Bars that stay put while the page scrolls under them (the page header, the
+ * settings header, the phone tab bar, bulk-action bars, sticky table heads)
+ * get an opaque page backing under their glass tint; translucent alone, the
+ * content scrolling beneath shows through and reads as overlapping text.
+ * No backdrop-filter here: menus inside these bars position as fixed.
+ */
+.sticky.bg-surface,
+.fixed.bg-surface {
+  background-color: var(--color-page);
+  background-image: linear-gradient(var(--color-surface), var(--color-surface));
+}
+
+.sticky.bg-surface-inset,
+.fixed.bg-surface-inset {
+  background-color: var(--color-page);
+  background-image: linear-gradient(var(--color-surface-inset), var(--color-surface-inset));
+}
+
+.sticky.bg-container,
+.fixed.bg-container {
+  background-color: var(--color-page);
+  background-image: linear-gradient(var(--color-container), var(--color-container));
+}
+
 /* Floating panels sit over detailed content, so they blur what is behind. */
 [data-ds--menu-target="content"] > .bg-container,
 [data-ds--popover-target="content"] > .bg-container,
@@ -68,3 +93,40 @@ body {
     backdrop-filter: none;
   }
 }
+
+/*
+ * Apple- and Notion-like details: the system font (SF Pro on a Mac) with
+ * smoothing, tabular figures so amounts line up in columns, tight tracking on
+ * titles, slightly rounder corners, thin scrollbars and an ember selection.
+ */
+:root {
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.02em;
+}
+
+h1.font-medium {
+  font-weight: 650;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-chart-accent) 24%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-chart-muted) transparent;
+}
+
