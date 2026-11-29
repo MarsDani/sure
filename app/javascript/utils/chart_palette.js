@@ -17,13 +17,16 @@ export const CHART_COMPARISON_COLORS = [
 
 // The server marks favourable and unfavourable figures with the semantic
 // success and destructive colors; charts show them in ink and accent.
+// The category palette's near-black (Family::CategoryPalette) draws as ink,
+// so it stays visible on a dark page.
 const SEMANTIC_TO_CHART = {
   "var(--color-success)": CHART_INK,
   "var(--color-destructive)": CHART_ACCENT,
+  "#1f1f23": CHART_INK,
 };
 
 export function chartColor(color) {
-  return SEMANTIC_TO_CHART[color] || color;
+  return SEMANTIC_TO_CHART[String(color || "").toLowerCase()] || color;
 }
 
 // d3 cannot parse var(); this reads the custom property's current value so a

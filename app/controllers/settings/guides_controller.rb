@@ -14,6 +14,7 @@ class Settings::GuidesController < ApplicationController
       superscript: true
     )
     guide_source = File.read(Rails.root.join("docs/onboarding/guide.md"))
+    guide_source = WhiteLabelTranslations.rebrand(guide_source, Rails.configuration.x.product_name) if Rails.configuration.x.white_label
     guide_source.gsub!(/src="assets\/([^"]+)"/) do
       %(src="#{helpers.asset_path(Regexp.last_match(1))}")
     end

@@ -82,7 +82,7 @@ self.addEventListener("push", (event) => {
   }
 
   event.waitUntil(
-    self.registration.showNotification(typeof payload.title === "string" && payload.title ? payload.title : "Sure", {
+    self.registration.showNotification(typeof payload.title === "string" && payload.title ? payload.title : "🔔", {
       body: typeof payload.body === "string" ? payload.body : "",
       icon: "/android-chrome-192x192.png",
       tag: typeof payload.tag === "string" ? payload.tag : "sure-financial-alert",

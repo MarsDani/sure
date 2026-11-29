@@ -1,5 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 import * as d3 from "d3";
+import { chartColor, resolveCssColor } from "utils/chart_palette";
 import { buildCategoryTransactionsUrl } from "utils/transactions_filter_url";
 
 // Connects to data-controller="donut-chart"
@@ -275,9 +276,10 @@ export default class extends Controller {
       return color;
     }
 
-    const reducedOpacityColor = d3.color(color);
+    const themed = resolveCssColor(chartColor(color));
+    const reducedOpacityColor = d3.color(themed);
     // CSS variables can't be parsed, so they reach the fill as written.
-    if (!reducedOpacityColor) return color;
+    if (!reducedOpacityColor) return themed;
 
     reducedOpacityColor.opacity = this.segmentOpacityValue;
     return reducedOpacityColor;

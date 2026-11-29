@@ -7,6 +7,11 @@
           language_options,
           { label: t(".language"), include_blank: t(".language_auto") },
           { data: { auto_submit_form_target: "auto" } } %>
+      <%= form.select :default_account_currency,
+          currency_picker_options_for_family(extra: @user.default_account_currency).map { |code| [ currency_label(code), code ] },
+          { label: t("settings.preferences.default_account_currency.label"), selected: @user.default_account_currency },
+          { data: { auto_submit_form_target: "auto" } } %>
+      <p class="text-xs pl-2 text-secondary"><%= t("settings.preferences.default_account_currency.hint") %></p>
       <%= form.fields_for :family do |family_form| %>
         <%= family_form.collection_select :timezone,
             timezone_options(family_form.object.timezone),

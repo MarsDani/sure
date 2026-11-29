@@ -44,6 +44,8 @@ class PagesController < ApplicationController
   skip_authentication only: %i[redis_configuration_error privacy terms]
   before_action :ensure_intro_guest!, only: :intro
   before_action :set_display_currency, only: :dashboard
+  # Upstream's release notes and community links have no place in an unbranded instance.
+  before_action :redirect_upstream_pages, only: %i[changelog feedback]
 
   def dashboard
     if Current.user&.ui_layout_intro?
@@ -164,6 +166,10 @@ class PagesController < ApplicationController
       @display_currency = code || Current.user.family.currency
       @display_rates_loading = code.present? && display_currencies.missing_rates_for(code).any?
       display_currencies.enqueue_rate_import if @display_rates_loading
+    end
+
+    def redirect_upstream_pages
+      redirect_to root_path if Rails.configuration.x.white_label
     end
 
     def dashboard_preference_json_request?

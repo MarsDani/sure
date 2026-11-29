@@ -18,7 +18,7 @@
       <div class="flex items-center gap-2">
         <%= loan_form.money_field :initial_balance,
                                  label: t("loans.form.initial_balance"),
-                                 default_currency: Current.family.currency,
+                                 default_currency: account.currency.presence || Current.family.currency,
                                  required: true %>
       </div>
 
@@ -44,7 +44,7 @@
             leverage figure on the overview readable. %>
         <%= loan_form.money_field :down_payment,
                                  label: t("loans.form.down_payment"),
-                                 default_currency: Current.family.currency %>
+                                 default_currency: account.currency.presence || Current.family.currency %>
       </div>
 
       <div class="flex items-center gap-2">

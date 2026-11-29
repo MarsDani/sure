@@ -18,7 +18,7 @@ module AccountableResource
 
   def new
     @account = Current.family.accounts.build(
-      currency: Current.family.currency,
+      currency: Current.user&.default_account_currency || Current.family.currency,
       accountable: accountable_type.new
     )
   end

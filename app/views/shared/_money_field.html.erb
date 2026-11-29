@@ -55,7 +55,7 @@
     <% end %>
 
     <div class="flex items-center gap-1">
-      <div class="flex items-center grow gap-1">
+      <div class="flex items-center grow min-w-0 gap-1">
         <span class="text-subdued text-sm" data-money-field-target="symbol">
           <%= currency.symbol %>
         </span>
@@ -65,6 +65,8 @@
           inline: true,
           placeholder: options[:placeholder] || "100",
           inputmode: "decimal",
+          # The browser's history of past amounts would cover the fields below.
+          autocomplete: "off",
           value: if options[:value]
             sprintf("%.#{options[:precision].presence || currency.default_precision}f", options[:value])
           elsif form.object && form.object.respond_to?(amount_method)
@@ -108,51 +110,29 @@
                         } %>
         </div>
       <% end %>
-    </div>
 
-    <%# The decimal keypad (inputmode="decimal") iOS/Android show for this
-        field has no +/-×÷ keys, so an expression can only be typed with a
-        physical keyboard. This row gives touch users the same four
-        operators; hidden until the field has focus so it doesn't clutter
-        every money field on the page. The group is named: an unnamed
-        `group-focus-within` matches any `.group` ancestor, and every
-        DS::Disclosure (so every DS::Dialog section) is one, so focusing
-        e.g. the transaction's name showed the row too. Focus on the
-        currency select still counts, since Tab from the amount reaches
-        these buttons through it. Bound to "mousedown"/"touchstart"
-        (not "click") so preventDefault in the controller stops the tap from
-        blurring the input, which would otherwise dismiss the on-screen
-        keyboard — touchstart matters on touch devices where the synthetic
-        mousedown following a tap can lag, and preventDefault on touchstart
-        also suppresses that synthetic mousedown, so there's no double
-        insert. Also bound to "keydown.enter"/"keydown.space" (DS::Button
-        renders type="button", so it never submits the form and needs no
-        preventDefault guard against that): mousedown/touchstart alone never
-        fire for keyboard activation (Tab to the button, then Enter/Space),
-        which would otherwise make these buttons pointer/touch-only.
-        Absolutely positioned (against .form-field, which is
-        already `position: relative`) rather than a normal flow sibling:
-        toggling a flow element's display shifts everything below it at the
-        exact moment the field blurs — i.e. exactly when a user clicks past
-        it to the next field — which was intermittently swallowing that
-        click in a system test. Styled flush against the field's own bottom
-        edge (full width, no top border, matching background/border/radius)
-        rather than as a separate floating card with its own border and
-        gap, so out-of-flow positioning doesn't read as visually detached
-        from the field it belongs to. %>
-    <div class="hidden group-focus-within/money-field:flex items-center gap-1 absolute left-0 right-0 top-full -mt-px z-10 bg-container border border-t-0 border-secondary rounded-b-md p-1">
-      <%= render DS::Button.new(text: "+", variant: :outline, size: :sm,
-            data: { action: "mousedown->money-field#insertOperator touchstart->money-field#insertOperator keydown.enter->money-field#insertOperator keydown.space->money-field#insertOperator", "money-field-operator-param": "+" },
-            aria: { label: t(".operator_add") }) %>
-      <%= render DS::Button.new(text: "−", variant: :outline, size: :sm,
-            data: { action: "mousedown->money-field#insertOperator touchstart->money-field#insertOperator keydown.enter->money-field#insertOperator keydown.space->money-field#insertOperator", "money-field-operator-param": "-" },
-            aria: { label: t(".operator_subtract") }) %>
-      <%= render DS::Button.new(text: "×", variant: :outline, size: :sm,
-            data: { action: "mousedown->money-field#insertOperator touchstart->money-field#insertOperator keydown.enter->money-field#insertOperator keydown.space->money-field#insertOperator", "money-field-operator-param": "*" },
-            aria: { label: t(".operator_multiply") }) %>
-      <%= render DS::Button.new(text: "÷", variant: :outline, size: :sm,
-            data: { action: "mousedown->money-field#insertOperator touchstart->money-field#insertOperator keydown.enter->money-field#insertOperator keydown.space->money-field#insertOperator", "money-field-operator-param": "/" },
-            aria: { label: t(".operator_divide") }) %>
+      <%# The decimal keypad (inputmode="decimal") on phones has no +/-×÷ keys,
+          so these four operators let an expression be typed by touch. They
+          show while the field has focus, in the same row after the currency
+          select: nothing below the field moves or is covered, and Tab still
+          goes amount → currency → first operator. The group is named because
+          an unnamed `group-focus-within` matches any `.group` ancestor, such
+          as every DS::Dialog section. Bound to mousedown/touchstart so the
+          tap does not blur the input, and to Enter/Space for the keyboard. %>
+      <div class="hidden group-focus-within/money-field:flex items-center gap-0.5 shrink-0" data-money-field-operators>
+        <%= render DS::Button.new(text: "+", variant: :ghost, size: :sm,
+              data: { action: "mousedown->money-field#insertOperator touchstart->money-field#insertOperator keydown.enter->money-field#insertOperator keydown.space->money-field#insertOperator", "money-field-operator-param": "+" },
+              aria: { label: t(".operator_add") }) %>
+        <%= render DS::Button.new(text: "−", variant: :ghost, size: :sm,
+              data: { action: "mousedown->money-field#insertOperator touchstart->money-field#insertOperator keydown.enter->money-field#insertOperator keydown.space->money-field#insertOperator", "money-field-operator-param": "-" },
+              aria: { label: t(".operator_subtract") }) %>
+        <%= render DS::Button.new(text: "×", variant: :ghost, size: :sm,
+              data: { action: "mousedown->money-field#insertOperator touchstart->money-field#insertOperator keydown.enter->money-field#insertOperator keydown.space->money-field#insertOperator", "money-field-operator-param": "*" },
+              aria: { label: t(".operator_multiply") }) %>
+        <%= render DS::Button.new(text: "÷", variant: :ghost, size: :sm,
+              data: { action: "mousedown->money-field#insertOperator touchstart->money-field#insertOperator keydown.enter->money-field#insertOperator keydown.space->money-field#insertOperator", "money-field-operator-param": "/" },
+              aria: { label: t(".operator_divide") }) %>
+      </div>
     </div>
   </div>
 </div>
