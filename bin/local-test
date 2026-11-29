@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Runs the Minitest suite on this machine, inside the Docker image that the
+# Compose stack already runs, for when GitHub Actions does not.
+#
+#   bin/local-test                                  # every unit test
+#   bin/local-test test/models/family               # one folder
+#   bin/local-test test/models/user_test.rb:42      # one test
+#
+# The tests run in a throwaway container with CI's environment, not the app's,
+# against a separate database: sure_test on the Compose Postgres. The app's own
+# database is never touched. System tests need a browser and are not run.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+web_container=$(docker compose ps -q web 2>/dev/null || true)
+db_container=$(docker compose ps -q db 2>/dev/null || true)
+if [ -z "$web_container" ] || [ -z "$db_container" ]; then
+  echo "Start the app first: docker compose up -d" >&2
+  exit 1
+fi
+
+image=$(docker inspect -f '{{.Config.Image}}' "$web_container")
+network=$(docker inspect -f '{{range $name, $_ := .NetworkSettings.Networks}}{{$name}} {{end}}' "$db_container" | awk '{print $1}')
+db_user=$(docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$db_container" | sed -n 's/^POSTGRES_USER=//p')
+db_password=$(docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$db_container" | sed -n 's/^POSTGRES_PASSWORD=//p')
+db_user=${db_user:-postgres}
+
+# The database name is part of the URL on purpose: it overrides POSTGRES_DB,
+# which in the app's environment names the real database.
+database_url="postgres://${db_user}:${db_password}@db:5432/sure_test"
+
+echo "Image: $image"
+echo "Database: sure_test on the Compose Postgres (the app's database is not used)"
+
+docker run --rm -t \
+  --network "$network" \
+  --entrypoint "" \
+  -e RAILS_ENV=test \
+  -e DATABASE_URL="$database_url" \
+  -e REDIS_URL=redis://redis:6379/15 \
+  -e PLAID_CLIENT_ID=foo \
+  -e PLAID_SECRET=bar \
+  -e PARALLEL_WORKERS="${PARALLEL_WORKERS:-4}" \
+  "$image" \
+  bash -c 'bin/rails db:prepare >/dev/null && bin/rails test "$@"' bash "$@"
