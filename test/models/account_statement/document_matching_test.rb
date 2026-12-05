@@ -23,6 +23,21 @@ class AccountStatement::DocumentMatchingTest < ActiveSupport::TestCase
     assert_equal "Revolut", statement.institution_name_hint
   end
 
+  test "an unlinked upload in euros is read in euros" do
+    statement = AccountStatement.create_from_upload!(
+      family: @family,
+      account: nil,
+      file: Rack::Test::UploadedFile.new(
+        file_fixture("account_statements/trade_republic_it_2026_04.pdf"),
+        "application/pdf",
+        true,
+        original_filename: "statement.pdf"
+      )
+    )
+
+    assert_equal "EUR", statement.currency
+  end
+
   test "matches each bank's statement to the only account it can be" do
     {
       Texts::REVOLUT_TEXT => @revolut_eur,

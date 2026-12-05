@@ -54,9 +54,7 @@ class AccountStatement::MetadataDetector
       metadata_sources << "pdf_text"
     end
 
-    if statement.pdf? && detect_document_profile(output)
-      metadata_sources << "document_profile"
-    end
+    detect_document_profile(output) if statement.pdf?
 
     if detect_from_filename
       metadata_sources << "filename"
@@ -90,7 +88,6 @@ class AccountStatement::MetadataDetector
     output = statement.sanitized_parser_output || {}
     return false unless statement.pdf? && detect_document_profile(output, replace_hints: true)
 
-    output["metadata_sources"] = (Array(output["metadata_sources"]) | [ "document_profile" ])
     statement.sanitized_parser_output = output
     true
   end
