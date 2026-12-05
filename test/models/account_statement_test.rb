@@ -563,7 +563,7 @@ class AccountStatementTest < ActiveSupport::TestCase
   test "skips Trade Republic balances when the statement currency differs" do
     statement = AccountStatement.create_from_upload!(
       family: @family,
-      account: nil,
+      account: @account,
       file: Rack::Test::UploadedFile.new(
         file_fixture("account_statements/trade_republic_it_2026_04.pdf"),
         "application/pdf",

@@ -40,6 +40,18 @@
         <p><%= t(".unmatched_title") %></p>
         <span class="text-subdued">&middot;</span>
         <p><%= @unmatched_pagy.count %></p>
+        <% if @unmatched_pagy.count.positive? %>
+          <div class="ml-auto normal-case">
+            <%= render DS::Button.new(
+                  text: t(".rematch"),
+                  variant: :ghost,
+                  size: :sm,
+                  icon: "refresh-cw",
+                  href: rematch_account_statements_path,
+                  data: { turbo_submits_with: t(".rematching") }
+                ) %>
+          </div>
+        <% end %>
       </div>
 
       <div class="bg-container rounded-lg shadow-border-xs overflow-x-auto">

@@ -2,7 +2,7 @@
 
 class AccountStatementsController < ApplicationController
   before_action :set_statement, only: %i[show update destroy link unlink reject]
-  before_action :ensure_statement_manager!, only: %i[index create update destroy link unlink reject]
+  before_action :ensure_statement_manager!, only: %i[index create update destroy link unlink reject rematch]
 
   def index
     accessible_account_ids = Current.user.accessible_accounts.select(:id)
@@ -67,6 +67,18 @@ class AccountStatementsController < ApplicationController
 
     redirect_to redirect_after_create(account, created.first || duplicates.first),
                 flash_for_upload(created:, duplicates:, validation_errors:, started:)
+  end
+
+  def rematch
+    result = AccountStatement.rematch_unmatched!(Current.family)
+
+    notice = if result.checked.zero?
+      t("account_statements.rematch.nothing")
+    else
+      t("account_statements.rematch.success", checked: result.checked, suggested: result.suggested, continued: result.continued)
+    end
+
+    redirect_to account_statements_path, notice: notice
   end
 
   def update
