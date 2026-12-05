@@ -1,5 +1,34 @@
 require "test_helper"
 require "socket"
+require "capybara/selenium/driver"
+
+# Capybara 3.40 resets each Chrome session with Storage.clearDataForOrigin for
+# the origin "*". Chrome 158 refuses that origin ("* is not a valid URL"), so
+# every system test errored in teardown and local storage leaked from one test
+# into the next. Cookies are cleared for the whole browser instead, and local
+# and session storage for the app's own origin.
+module ChromeStorageResetPerOrigin
+  def execute_cdp(cmd, **params)
+    return super unless cmd == "Storage.clearDataForOrigin" && params[:origin] == "*"
+
+    super("Network.clearBrowserCookies")
+    storage_types = params[:storageTypes].to_s.split(",") - [ "cookies" ]
+    return if storage_types.empty?
+
+    app_origins.each do |origin|
+      super(cmd, **params, origin: origin, storageTypes: storage_types.join(","))
+    end
+  end
+
+  private
+    def app_origins
+      [ Capybara.app_host, Capybara.current_session.server&.base_url ].compact.map do |url|
+        uri = URI.parse(url)
+        "#{uri.scheme}://#{uri.host}#{":#{uri.port}" if uri.port}"
+      end.uniq
+    end
+end
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeStorageResetPerOrigin)
 
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   DEFAULT_VIEWPORT_WIDTH = 1400
