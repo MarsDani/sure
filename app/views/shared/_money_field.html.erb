@@ -112,14 +112,17 @@
       <% end %>
 
       <%# The decimal keypad (inputmode="decimal") on phones has no +/-×÷ keys,
-          so these four operators let an expression be typed by touch. They
-          show while the field has focus, in the same row after the currency
-          select: nothing below the field moves or is covered, and Tab still
-          goes amount → currency → first operator. The group is named because
-          an unnamed `group-focus-within` matches any `.group` ancestor, such
-          as every DS::Dialog section. Bound to mousedown/touchstart so the
-          tap does not blur the input, and to Enter/Space for the keyboard. %>
-      <div class="hidden group-focus-within/money-field:flex items-center gap-0.5 shrink-0" data-money-field-operators>
+          so these four operators let an expression be typed by touch. They sit
+          in the same row after the currency select and always take their room,
+          shown only while the field has focus: nothing is covered and nothing
+          moves when focus leaves, so a click on a button beside or below the
+          field (or a popover sized to its content) lands where it was aimed.
+          Hidden they are out of the Tab order; shown, Tab goes amount →
+          currency → first operator. The group is named because an unnamed
+          `group-focus-within` matches any `.group` ancestor, such as every
+          DS::Dialog section. Bound to mousedown/touchstart so the tap does not
+          blur the input, and to Enter/Space for the keyboard. %>
+      <div class="flex invisible group-focus-within/money-field:visible items-center gap-0.5 shrink-0" data-money-field-operators>
         <%= render DS::Button.new(text: "+", variant: :ghost, size: :sm,
               data: { action: "mousedown->money-field#insertOperator touchstart->money-field#insertOperator keydown.enter->money-field#insertOperator keydown.space->money-field#insertOperator", "money-field-operator-param": "+" },
               aria: { label: t(".operator_add") }) %>
