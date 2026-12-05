@@ -9,6 +9,9 @@
 # The tests run in a throwaway container with CI's environment, not the app's,
 # against a separate database: sure_test on the Compose Postgres. The app's own
 # database is never touched. System tests need a browser and are not run.
+# The image leaves out .github/ and .env.example, which some tests read, so
+# they are mounted from this checkout; the release workflow tests need git,
+# which the image lacks, so a full run skips them (CI runs them).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -33,8 +36,14 @@ database_url="postgres://${db_user}:${db_password}@db:5432/sure_test"
 echo "Image: $image"
 echo "Database: sure_test on the Compose Postgres (the app's database is not used)"
 
+if [ "$#" -eq 0 ]; then
+  set -- $(cd test && find . -name '*_test.rb' -not -path './system/*' -not -name 'release_workflow_test.rb' | sed 's|^\./|test/|' | sort)
+fi
+
 docker run --rm -t \
   --network "$network" \
+  -v "$PWD/.github:/rails/.github:ro" \
+  -v "$PWD/.env.example:/rails/.env.example:ro" \
   --entrypoint "" \
   -e RAILS_ENV=test \
   -e DATABASE_URL="$database_url" \
