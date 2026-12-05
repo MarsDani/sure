@@ -778,6 +778,8 @@ Rails.application.routes.draw do
   end
 
   resources :account_statements, only: %i[index show create update destroy] do
+    post :rematch, on: :collection
+
     member do
       patch :link
       patch :unlink

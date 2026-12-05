@@ -17,6 +17,7 @@ class AccountStatement < ApplicationRecord
   end
   InvalidUploadError = Class.new(StandardError)
 
+  RematchResult = Data.define(:checked, :suggested, :continued)
   PreparedUpload = Data.define(:content, :filename, :content_type, :byte_size, :checksum, :content_sha256)
 
   BALANCE_FIELDS = %w[opening_balance closing_balance].freeze
@@ -145,6 +146,26 @@ class AccountStatement < ApplicationRecord
     rescue StandardError
       purge_original_file(statement)
       raise
+    end
+
+    # Reads every unlinked PDF statement's text again, suggests the account it
+    # points at and, with the autopilot on, lets the ones it is sure about
+    # carry on to their transactions.
+    def rematch_unmatched!(family)
+      statements = family.account_statements
+        .where(account_id: nil, review_status: :unmatched)
+        .with_attached_original_file
+        .to_a
+        .select(&:pdf?)
+
+      refreshed = statements.select(&:refresh_account_match!)
+      continued = PdfImport::Autopilot.resume_for(refreshed)
+
+      RematchResult.new(
+        checked: refreshed.size,
+        suggested: refreshed.count { |statement| statement.reload.suggested_account_id.present? || statement.account_id.present? },
+        continued: continued.size
+      )
     end
 
     def reconciliation_statuses_for(statements, account:)
@@ -295,6 +316,21 @@ class AccountStatement < ApplicationRecord
       match_confidence: nil,
       review_status: :rejected
     )
+  end
+
+  # Reads the bank, kind and currency from an unlinked PDF statement's text
+  # again and suggests an account from them. Returns false when there is
+  # nothing to read.
+  def refresh_account_match!
+    return false unless account.nil? && pdf? && original_file.attached?
+
+    MetadataDetector.new(self, content: original_file.download).refresh_document_profile
+    assign_account_match unless rejected?
+    save!
+    true
+  rescue ActiveStorage::FileNotFoundError, ActiveRecord::RecordInvalid => e
+    Rails.logger.info("AccountStatement#refresh_account_match! skipped #{id}: #{e.class}")
+    false
   end
 
   def assign_account_match

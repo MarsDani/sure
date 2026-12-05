@@ -4,6 +4,21 @@ class AccountStatement::AccountMatcher
   Match = Struct.new(:account, :confidence, keyword_init: true)
 
   MINIMUM_CONFIDENCE = "0.35".to_d
+  INSTITUTION_WEIGHT = "0.45".to_d
+  NAME_WEIGHT = "0.25".to_d
+  LAST4_WEIGHT = "0.25".to_d
+  CURRENCY_WEIGHT = "0.05".to_d
+  # A document whose bank, kind and currency leave exactly one of the family's
+  # accounts is as good as named.
+  ONLY_CANDIDATE_WEIGHT = "0.25".to_d
+  CONTRACT_DATE_WEIGHT = "0.25".to_d
+  BALANCE_WEIGHT = "0.2".to_d
+  LEARNED_NUMBER_WEIGHT = "0.25".to_d
+
+  ACCOUNT_KIND_TYPES = {
+    "credit_card" => %w[CreditCard],
+    "loan" => %w[Loan]
+  }.freeze
 
   attr_reader :statement
 
@@ -17,7 +32,9 @@ class AccountStatement::AccountMatcher
       institution_hint: statement.institution_name_hint,
       account_name_hint: statement.account_name_hint,
       account_last4_hint: statement.account_last4_hint,
-      currency: statement.statement_currency
+      currency: statement.statement_currency,
+      document: AccountStatement::DocumentProfile.from_output(statement.sanitized_parser_output),
+      exclude_statement_id: statement.id
     )
   end
 
@@ -28,27 +45,48 @@ class AccountStatement::AccountMatcher
     #
     # `exclude_account_ids` lets a caller resolving several accounts out of one
     # document avoid handing the same account to two different entries.
-    def best_match(family:, institution_hint: nil, account_name_hint: nil, account_last4_hint: nil, currency: nil, exclude_account_ids: [])
+    #
+    # `document` is what the statement's own text says about its bank, kind
+    # and currency (AccountStatement::DocumentProfile). Accounts of another
+    # kind or currency are then left out, and the document's contract dates,
+    # amounts and account digits are compared with each remaining account.
+    def best_match(family:, institution_hint: nil, account_name_hint: nil, account_last4_hint: nil, currency: nil, exclude_account_ids: [], document: nil, exclude_statement_id: nil)
       return nil if family.blank?
 
       institution_hint = normalize_hint(institution_hint)
       account_name_hint = normalize_hint(account_name_hint)
       account_last4_hint = normalize_hint(account_last4_hint)
 
-      return nil if institution_hint.blank? && account_name_hint.blank? && account_last4_hint.blank?
+      return nil if institution_hint.blank? && account_name_hint.blank? && account_last4_hint.blank? && document&.institution_key.blank?
 
       excluded = Array.wrap(exclude_account_ids).compact
+      learned_account_ids = learned_account_ids_for(family, account_last4_hint, exclude_statement_id)
 
-      candidates = family.accounts.visible.to_a.filter_map do |account|
+      scored = family.accounts.visible.to_a.filter_map do |account|
         next if excluded.include?(account.id)
+        next unless compatible_with_document?(account, document)
 
+        institution_matched = institution_matches?(account, institution_hint, document)
         confidence = confidence_for(
           account,
-          institution_hint: institution_hint,
+          institution_matched: institution_matched,
           account_name_hint: account_name_hint,
           account_last4_hint: account_last4_hint,
           currency: currency
         )
+        confidence += document_confidence_for(account, document) if document
+        confidence += LEARNED_NUMBER_WEIGHT if learned_account_ids.include?(account.id)
+
+        [ account, confidence, institution_matched ]
+      end
+
+      if document && (document.account_kind.present? || document.currency.present?)
+        same_bank = scored.select { |_account, _confidence, institution_matched| institution_matched }
+        same_bank.first[1] += ONLY_CANDIDATE_WEIGHT if same_bank.one?
+      end
+
+      candidates = scored.filter_map do |account, confidence, _institution_matched|
+        confidence = [ confidence, 1.to_d ].min
         next if confidence < MINIMUM_CONFIDENCE
 
         Match.new(account: account, confidence: confidence.round(4))
@@ -71,23 +109,69 @@ class AccountStatement::AccountMatcher
 
     private
 
-      def confidence_for(account, institution_hint:, account_name_hint:, account_last4_hint:, currency:)
+      def confidence_for(account, institution_matched:, account_name_hint:, account_last4_hint:, currency:)
         score = 0.to_d
-
-        if institution_hint.present?
-          score += 0.45.to_d if account_text(account).include?(institution_hint)
-        end
+        score += INSTITUTION_WEIGHT if institution_matched
 
         if account_name_hint.present?
-          score += 0.25.to_d if account.name.to_s.downcase.include?(account_name_hint)
+          score += NAME_WEIGHT if account.name.to_s.downcase.include?(account_name_hint)
         end
 
         if account_last4_hint.present?
-          score += 0.25.to_d if account_sensitive_match_text(account).include?(account_last4_hint)
+          score += LAST4_WEIGHT if account_sensitive_match_text(account).include?(account_last4_hint)
         end
 
-        score += 0.05.to_d if currency.present? && currency == account.currency
-        [ score, 1.to_d ].min
+        score += CURRENCY_WEIGHT if currency.present? && currency == account.currency
+        score
+      end
+
+      # The hint appears in the account's name or institution, or both name
+      # the same bank in different spellings ("Альфа-Банк" and "KK (Альфа)").
+      def institution_matches?(account, institution_hint, document)
+        text = account_text(account)
+        return true if institution_hint.present? && text.include?(institution_hint)
+
+        bank = document&.institution_key ||
+          AccountStatement::DocumentProfile.institution_key_for_account_text(institution_hint)
+        bank.present? && AccountStatement::DocumentProfile.institution_key_for_account_text(text) == bank
+      end
+
+      def compatible_with_document?(account, document)
+        return true if document.nil?
+        return false if document.currency.present? && account.currency != document.currency
+
+        case document.account_kind
+        when nil then true
+        when "depository" then account.classification == "asset"
+        else ACCOUNT_KIND_TYPES.fetch(document.account_kind, []).include?(account.accountable_type)
+        end
+      end
+
+      def document_confidence_for(account, document)
+        score = 0.to_d
+        name = account.name.to_s
+
+        if document.contract_dates.any? { |date| name.include?(date.strftime("%d.%m.%Y")) || name.include?(date.strftime("%d.%m.%y")) }
+          score += CONTRACT_DATE_WEIGHT
+        end
+
+        balance = account.balance&.to_d&.abs
+        score += BALANCE_WEIGHT if balance&.positive? && document.amounts.any? { |amount| amount == balance }
+        score
+      end
+
+      # Accounts that earlier statements with the same account digits were
+      # linked to, so a bank's second statement finds the account the first
+      # one was filed under.
+      def learned_account_ids_for(family, account_last4_hint, exclude_statement_id)
+        return [] unless account_last4_hint.to_s.match?(/\A\d{4}\z/)
+
+        family.account_statements
+          .where(account_last4_hint: account_last4_hint)
+          .where.not(account_id: nil)
+          .where.not(id: exclude_statement_id)
+          .distinct
+          .pluck(:account_id)
       end
 
       def normalize_hint(value)

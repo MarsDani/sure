@@ -10,8 +10,10 @@
 # sync that publishing triggers (Family::AutoTransferMatchable).
 class PdfImport::Autopilot
   # AccountMatcher scores institution 0.45, account name 0.25, last digits
-  # 0.25 and currency 0.05. 0.7 needs the institution plus the account name
-  # or its last digits, so a bank match alone never links an account.
+  # 0.25 and currency 0.05, plus what the statement's text adds (only account
+  # of its bank, kind and currency; contract date; balance). 0.7 needs the
+  # institution and one more thing that singles the account out, so a bank
+  # match alone never links an account.
   AUTO_LINK_CONFIDENCE = "0.7".to_d
 
   class << self
@@ -27,6 +29,27 @@ class PdfImport::Autopilot
       statements.select { |statement| startable?(statement) }.filter_map do |statement|
         import = PdfImport.create_from_statement!(statement: statement)
         import if import.process_with_ai_later
+      end
+    end
+
+    # Moves statements whose account was found after their upload on to
+    # their transactions: a waiting import is run again, and a statement
+    # that never had one gets it now. Returns the statements moved on.
+    def resume_for(statements)
+      return [] unless enabled?
+
+      statements.select do |statement|
+        import = statement.latest_reusable_pdf_import
+
+        if import.nil?
+          startable?(statement) && PdfImport.create_from_statement!(statement: statement).process_with_ai_later
+        elsif import.pending? && import.rows_count.zero?
+          startable?(statement) && import.process_with_ai_later
+        elsif import.pending?
+          new(import).run == :published
+        else
+          false
+        end
       end
     end
 

@@ -54,6 +54,10 @@ class AccountStatement::MetadataDetector
       metadata_sources << "pdf_text"
     end
 
+    if statement.pdf? && detect_document_profile(output)
+      metadata_sources << "document_profile"
+    end
+
     if detect_from_filename
       metadata_sources << "filename"
     end
@@ -79,7 +83,38 @@ class AccountStatement::MetadataDetector
     end
   end
 
+  # Reads the bank, account kind and currency from the text again, replacing
+  # hints an earlier upload took from the filename. Used to match statements
+  # uploaded before the text was read for them.
+  def refresh_document_profile
+    output = statement.sanitized_parser_output || {}
+    return false unless statement.pdf? && detect_document_profile(output, replace_hints: true)
+
+    output["metadata_sources"] = (Array(output["metadata_sources"]) | [ "document_profile" ])
+    statement.sanitized_parser_output = output
+    true
+  end
+
   private
+
+    def detect_document_profile(output, replace_hints: false)
+      profile = AccountStatement::DocumentProfile.detect(pdf_text)
+      return false unless profile
+
+      if replace_hints
+        statement.institution_name_hint = nil
+        statement.account_name_hint = nil
+        statement.account_last4_hint = nil if profile.account_last4.present?
+      end
+
+      statement.institution_name_hint ||= profile.institution_name
+      statement.account_last4_hint ||= profile.account_last4
+      # An unlinked upload starts in the family's currency, which says nothing
+      # about the document; the document's own currency replaces it.
+      statement.currency = profile.currency if profile.currency.present? && statement.account.nil?
+      output["document"] = profile.to_output
+      true
+    end
 
     def detect_from_filename
       basename = File.basename(statement.filename.to_s, ".*")
@@ -153,10 +188,10 @@ class AccountStatement::MetadataDetector
     # top of a statement. Any reader failure leaves filename detection as the
     # fallback instead of failing the upload.
     def pdf_text
-      Pdf::TextExtractor.pages(content, max_pages: MAX_PDF_METADATA_PAGES).join("\n")
+      @pdf_text ||= Pdf::TextExtractor.pages(content, max_pages: MAX_PDF_METADATA_PAGES).join("\n")
     rescue StandardError => e
       Rails.logger.info("AccountStatement::MetadataDetector - PDF text unavailable: #{e.class}")
-      ""
+      @pdf_text = ""
     end
 
     def detect_from_csv(output)

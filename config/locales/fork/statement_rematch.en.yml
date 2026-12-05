@@ -1,0 +1,9 @@
+---
+en:
+  account_statements:
+    index:
+      rematch: Find accounts again
+      rematching: Finding accounts…
+    rematch:
+      nothing: No PDF statements are waiting for an account.
+      success: "Statements read again: %{checked}. Accounts found: %{suggested}. Sent on to import: %{continued}."

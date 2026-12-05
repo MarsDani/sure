@@ -1,0 +1,9 @@
+---
+ru:
+  account_statements:
+    index:
+      rematch: Найти счета заново
+      rematching: Ищу счета…
+    rematch:
+      nothing: Нет PDF-выписок, которые ждут счёта.
+      success: "Перечитано выписок: %{checked}. Счёт найден: %{suggested}. Отправлено дальше в импорт: %{continued}."

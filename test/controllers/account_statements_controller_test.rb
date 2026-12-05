@@ -44,6 +44,44 @@ class AccountStatementsControllerTest < ActionDispatch::IntegrationTest
     assert_equal I18n.t("accounts.not_authorized"), flash[:alert]
   end
 
+  test "finds accounts again for unmatched statements" do
+    AccountStatement.expects(:rematch_unmatched!).with(@account.family)
+      .returns(AccountStatement::RematchResult.new(checked: 3, suggested: 2, continued: 1))
+
+    post rematch_account_statements_url
+
+    assert_redirected_to account_statements_url
+    assert_equal I18n.t("account_statements.rematch.success", checked: 3, suggested: 2, continued: 1), flash[:notice]
+  end
+
+  test "says so when no statement waits for an account" do
+    post rematch_account_statements_url
+
+    assert_redirected_to account_statements_url
+    assert_equal I18n.t("account_statements.rematch.nothing"), flash[:notice]
+  end
+
+  test "non manager cannot find accounts again" do
+    sign_in family_guest
+    AccountStatement.expects(:rematch_unmatched!).never
+
+    post rematch_account_statements_url
+
+    assert_redirected_to accounts_url
+  end
+
+  test "offers to find accounts again when statements wait for one" do
+    AccountStatement.create_from_upload!(
+      family: @account.family,
+      account: nil,
+      file: uploaded_file(filename: "waiting.csv", content_type: "text/csv")
+    )
+
+    get account_statements_url
+
+    assert_select "form[action='#{rematch_account_statements_path}'] button", text: /#{Regexp.escape(I18n.t("account_statements.index.rematch"))}/
+  end
+
   test "non manager cannot view unmatched statement" do
     statement = AccountStatement.create_from_upload!(
       family: @account.family,
