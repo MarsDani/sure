@@ -1,4 +1,5 @@
 require "test_helper"
+require_relative "document_profile_test"
 
 class AccountStatement::DocumentMatchingTest < ActiveSupport::TestCase
   Texts = AccountStatement::DocumentProfileTest
