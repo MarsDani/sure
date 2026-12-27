@@ -1,9 +1,9 @@
-# Recolors a family's categories in the ink-and-ember chart palette, so donut
+# Recolors a family's categories in the chart palette, so donut
 # and Sankey segments, legends and category badges all match. The categories
 # with the most transactions get the strongest colors; subcategories follow
 # their parent (Category#propagate_color_to_subcategories).
 class Family::CategoryPalette
-  COLORS = %w[#F96B1F #1F1F23 #FFA266 #5C5C5C #B8430A #9E9E9E #FFC39C #363636].freeze
+  COLORS = %w[#007AFF #FF9500 #34C759 #AF52DE #FF2D55 #5AC8FA #FFCC00 #8E8E93].freeze
 
   attr_reader :family
 

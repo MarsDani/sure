@@ -1,9 +1,8 @@
 /*
- * Light glass theme. Surface and container tokens are translucent, so the page
- * paints soft blooms behind them: a warm one, a cool one and a white glow.
- * Each container reads as a pane of glass through a diagonal sheen and a bright
- * top edge here, and a thin rim and soft drop shadow from the shadow-border-*
- * tokens. Colors come from tokens and flip with [data-theme=dark].
+ * Quiet, flat theme: a plain page, solid containers with a hairline rim, and
+ * color left to the charts and the figures. Surfaces, rims and shadows are
+ * tokens and flip with [data-theme=dark]; the rim and shadow come from the
+ * shadow-border-* tokens.
  *
  * backdrop-filter is limited to floating panels: on an in-flow container it
  * creates a stacking context and a containing block for fixed descendants,
@@ -12,22 +11,6 @@
 html,
 body {
   background-color: var(--color-page);
-}
-
-body {
-  background-image:
-    radial-gradient(48rem 38rem at 2% -8%, var(--color-glass-bloom-1), transparent 66%),
-    radial-gradient(56rem 44rem at 102% 106%, var(--color-glass-bloom-2), transparent 68%),
-    radial-gradient(30rem 24rem at 78% 8%, var(--color-glass-bloom-1), transparent 70%),
-    radial-gradient(40rem 30rem at 50% 45%, var(--color-glass-bloom-3), transparent 72%);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-}
-
-.bg-container {
-  background-image:
-    linear-gradient(to bottom, var(--color-glass-edge), transparent 1.5px),
-    linear-gradient(135deg, var(--color-glass-sheen), transparent 42%);
 }
 
 /*
@@ -55,7 +38,7 @@ body {
   background-image: linear-gradient(var(--color-container), var(--color-container));
 }
 
-/* Floating panels sit over detailed content, so they blur what is behind. */
+/* Floating panels are the one place with depth, so they blur what is behind. */
 [data-ds--menu-target="content"] > .bg-container,
 [data-ds--popover-target="content"] > .bg-container,
 .absolute.z-50.bg-container {
@@ -69,25 +52,6 @@ body {
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  body,
-  .bg-container {
-    background-image: none;
-  }
-
-  .bg-container,
-  .bg-container-inset {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background-color: var(--color-page);
-  }
-}
-
-@media print {
-  body,
-  .bg-container {
-    background-image: none;
-  }
-
   .bg-container {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -97,12 +61,12 @@ body {
 /*
  * Apple- and Notion-like details: the system font (SF Pro on a Mac) with
  * smoothing, tabular figures so amounts line up in columns, tight tracking on
- * titles, slightly rounder corners, thin scrollbars and an ember selection.
+ * titles, thin scrollbars and a blue selection.
  */
 :root {
-  --radius-lg: 0.625rem;
-  --radius-xl: 0.875rem;
-  --radius-2xl: 1.125rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
 }
 
 body {
@@ -122,7 +86,7 @@ h1.font-medium {
 }
 
 ::selection {
-  background-color: color-mix(in srgb, var(--color-chart-accent) 24%, transparent);
+  background-color: color-mix(in srgb, var(--color-chart-ink) 22%, transparent);
 }
 
 * {

@@ -1,6 +1,6 @@
-// Charts draw in two inks: ink (near-black, white in dark mode) for what grows
-// in your favour and ember orange for what costs you, with muted grays for
-// comparisons. Colors are design tokens, so they follow the theme.
+// Charts draw in two colors: ink (blue) for what grows in your favour and
+// accent (orange) for what costs you, with muted grays for comparisons. Colors
+// are design tokens, so they follow the theme.
 export const CHART_INK = "var(--color-chart-ink)";
 export const CHART_ACCENT = "var(--color-chart-accent)";
 export const CHART_ACCENT_SOFT = "var(--color-chart-accent-soft)";
