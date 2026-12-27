@@ -1,0 +1,19 @@
+<%# locals: (active:, window:, subtitle:) %>
+<header class="space-y-1 mb-4">
+  <h1 class="text-xl lg:text-3xl font-medium text-primary"><%= t("analytics.title") %></h1>
+  <p class="text-sm lg:text-base text-secondary"><%= subtitle %></p>
+</header>
+
+<div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+  <%= render DS::SegmentedControl.new(aria_label: t("analytics.tabs.label")) do |control| %>
+    <% control.with_segment(t("analytics.tabs.overview"), active: active == "overview", href: analytics_path(months: window.months)) %>
+    <% control.with_segment(t("analytics.tabs.categories"), active: active == "categories", href: categories_analytics_path(months: window.months)) %>
+    <% control.with_segment(t("analytics.tabs.reports"), href: reports_path) %>
+  <% end %>
+
+  <%= render DS::SegmentedControl.new(aria_label: t("analytics.months_label")) do |control| %>
+    <% Analytics::MONTH_OPTIONS.each do |months| %>
+      <% control.with_segment(t("analytics.months", count: months), active: window.months == months, href: url_for(months: months)) %>
+    <% end %>
+  <% end %>
+</div>

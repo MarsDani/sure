@@ -1,0 +1,80 @@
+---
+ru:
+  analytics:
+    title: Графики
+    tabs:
+      label: Уровень детализации
+      overview: Общая картина
+      categories: Категории
+      reports: Полный отчёт
+    months_label: Сколько месяцев показать
+    months:
+      one: '%{count} месяц'
+      few: '%{count} месяца'
+      many: '%{count} месяцев'
+      other: '%{count} месяца'
+    trend:
+      unknown: Мало месяцев, чтобы увидеть тенденцию
+      flat: Без заметных изменений
+      up: Больше на %{amount} в месяц
+      down: Меньше на %{amount} в месяц
+    empty:
+      title: Пока нечего показывать
+      description: Загрузите банковскую выписку, и графики построятся сами.
+      action: Загрузить выписку
+    show:
+      subtitle: Сколько приходит, сколько уходит и к чему всё идёт.
+      average_income: Доход в месяц
+      average_expense: Расход в месяц
+      average_surplus: Остаётся в месяц
+      savings_rate: '%{rate} дохода остаётся'
+      total_debt: Кредиты и карты
+      debt_accounts:
+        one: '%{count} счёт'
+        few: '%{count} счёта'
+        many: '%{count} счетов'
+        other: '%{count} счёта'
+      cash_flow: Доходы и расходы
+      income: Доходы
+      expenses: Расходы
+      averages_note: 'Средние и тенденции считаются без текущего месяца: он ещё не закончился.'
+      net_worth: Капитал
+      no_net_worth: Истории балансов пока нет.
+      debts: Сколько вы должны
+      debt_columns:
+        account: Счёт
+        balance: Остаток
+        rate: Ставка
+        payment: Платёж в месяц
+    categories:
+      subtitle: На что уходят деньги и что изменилось.
+      total: Всего потрачено
+      trend: Крупнейшие категории по месяцам
+      movers: Самые заметные изменения
+      per_month_was: '%{now} в месяц, было %{before}'
+      all: Все категории
+      all_hint: Откройте категорию, чтобы увидеть её месяцы, места и операции. Изменение сравнивает среднее за месяц с таким же числом предыдущих месяцев.
+      new: новая
+      columns:
+        category: Категория
+        total: Всего
+        share: Доля
+        average: В месяц
+        change: Изменение
+    category:
+      subtitle: '%{category} подробно'
+      total: Всего потрачено
+      share: '%{share} всех расходов'
+      average: В месяц
+      average_before: Раньше было %{amount}
+      peak: Самый дорогой месяц
+      by_month: По месяцам
+      merchants: Куда ушли деньги
+      subcategories: Подкатегории
+      largest: Крупнейшие операции
+      all_transactions: Все операции
+      columns:
+        date: Дата
+        name: Описание
+        account: Счёт
+        amount: Сумма

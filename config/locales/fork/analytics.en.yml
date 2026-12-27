@@ -1,0 +1,76 @@
+---
+en:
+  analytics:
+    title: Charts
+    tabs:
+      label: Level of detail
+      overview: Big picture
+      categories: Categories
+      reports: Full report
+    months_label: Months shown
+    months:
+      one: '%{count} month'
+      other: '%{count} months'
+    trend:
+      unknown: Too few months to see a trend
+      flat: Holding steady
+      up: Up by %{amount} a month
+      down: Down by %{amount} a month
+    empty:
+      title: Nothing to chart yet
+      description: Upload a bank statement and the charts fill in on their own.
+      action: Upload a statement
+    show:
+      subtitle: What comes in, what goes out and where it is heading.
+      average_income: Income per month
+      average_expense: Spending per month
+      average_surplus: Left over per month
+      savings_rate: '%{rate} of income kept'
+      total_debt: Loans and cards
+      debt_accounts:
+        one: '%{count} account'
+        other: '%{count} accounts'
+      cash_flow: Income and spending
+      income: Income
+      expenses: Spending
+      averages_note: Averages and trends leave out the current month, which isn't over yet.
+      net_worth: Net worth
+      no_net_worth: No balance history yet.
+      debts: What you owe
+      debt_columns:
+        account: Account
+        balance: Balance
+        rate: Rate
+        payment: Monthly payment
+    categories:
+      subtitle: What the money goes on, and what has changed.
+      total: Total spent
+      trend: Largest categories by month
+      movers: Biggest changes
+      per_month_was: '%{now} a month, was %{before}'
+      all: All categories
+      all_hint: Open a category to see its months, places and transactions. The change compares the monthly average with the same number of months before.
+      new: new
+      columns:
+        category: Category
+        total: Total
+        share: Share
+        average: Per month
+        change: Change
+    category:
+      subtitle: '%{category} in detail'
+      total: Total spent
+      share: '%{share} of all spending'
+      average: Per month
+      average_before: '%{amount} before'
+      peak: Costliest month
+      by_month: By month
+      merchants: Where it went
+      subcategories: Subcategories
+      largest: Largest transactions
+      all_transactions: All transactions
+      columns:
+        date: Date
+        name: Description
+        account: Account
+        amount: Amount

@@ -1,0 +1,5 @@
+<%= render DS::EmptyState.new(icon: "chart-line", title: t("analytics.empty.title"), description: t("analytics.empty.description")) do |empty| %>
+  <% empty.with_action do %>
+    <%= render DS::Link.new(text: t("analytics.empty.action"), icon: "upload", variant: "primary", href: account_statements_path) %>
+  <% end %>
+<% end %>

@@ -1,0 +1,81 @@
+<div class="@container pb-24">
+  <%= render "analytics/header", active: "categories", window: @window, subtitle: t(".subtitle") %>
+
+  <% if @categories.rows.any? %>
+    <div class="space-y-6">
+      <div class="grid grid-cols-1 @4xl:grid-cols-3 gap-4">
+        <%= render DS::Card.new(class: "items-center justify-center") do %>
+          <div class="h-64 w-64 relative"
+               data-controller="donut-chart"
+               data-donut-chart-segments-value="<%= @categories.donut_segments.to_json %>"
+               data-donut-chart-extended-hover-value="true">
+            <div data-donut-chart-target="chartContainer" class="absolute inset-0 pointer-events-none"></div>
+            <div data-donut-chart-target="contentContainer" class="flex justify-center items-center h-full">
+              <div data-donut-chart-target="defaultContent" class="flex flex-col items-center">
+                <p class="text-sm text-secondary"><%= t(".total") %></p>
+                <p class="text-xl font-medium text-primary tabular-nums privacy-sensitive"><%= format_money(Money.new(@categories.total, @categories.currency)) %></p>
+              </div>
+              <% @categories.donut_segments.each do |segment| %>
+                <div id="segment_<%= segment[:id] %>" class="hidden">
+                  <div class="flex flex-col items-center">
+                    <p class="text-sm text-secondary"><%= segment[:name] %></p>
+                    <p class="text-xl font-medium text-primary tabular-nums privacy-sensitive"><%= format_money(Money.new(segment[:amount], @categories.currency)) %></p>
+                    <p class="text-xs text-secondary"><%= currency_percent(segment[:percentage]) %></p>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+
+        <%= render DS::Card.new(class: "@4xl:col-span-2 gap-3") do %>
+          <h2 class="text-base font-medium text-primary"><%= t(".trend") %></h2>
+          <div class="w-full h-64 privacy-sensitive"
+               data-controller="multi-series-chart"
+               data-multi-series-chart-data-value="<%= @categories.trend_chart.to_json %>"
+               data-multi-series-chart-currency-value="<%= @categories.currency %>"></div>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-secondary">
+            <% @categories.trend_chart[:series].each do |series| %>
+              <span class="flex items-center gap-1.5">
+                <%= tag.span class: "w-2.5 h-2.5 rounded-full", style: "background-color: #{series[:color]}" %><%= series[:name] %>
+              </span>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+
+      <% if @categories.movers.any? %>
+        <section class="space-y-2">
+          <h2 class="text-base font-medium text-primary"><%= t(".movers") %></h2>
+          <div class="grid grid-cols-1 @2xl:grid-cols-3 gap-4">
+            <% @categories.movers.each do |row| %>
+              <%= render "analytics/figure",
+                    label: row.category.display_name,
+                    value: "#{"+" if row.change.positive?}#{format_money(Money.new(row.change, @categories.currency))}",
+                    note: t(".per_month_was", now: format_money(Money.new(row.monthly_average, @categories.currency)), before: format_money(Money.new(row.previous_average, @categories.currency))) %>
+            <% end %>
+          </div>
+        </section>
+      <% end %>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-medium text-primary"><%= t(".all") %></h2>
+        <p class="text-sm text-secondary"><%= t(".all_hint") %></p>
+        <%= render DS::Table.new(rows: @categories.rows, label: t(".all")) do |table| %>
+          <% table.with_column(t(".columns.category")) do |row| %>
+            <%= link_to analytics_category_path_for(row.category, months: @window.months), class: "flex items-center gap-2 font-medium text-primary hover:underline" do %>
+              <%= tag.span class: "w-2.5 h-2.5 rounded-full shrink-0", style: "background-color: #{@categories.color_for(row.category)}" %>
+              <%= row.category.display_name %>
+            <% end %>
+          <% end %>
+          <% table.with_column(t(".columns.total"), numeric: true, class: "privacy-sensitive") { |row| format_money(Money.new(row.total, @categories.currency)) } %>
+          <% table.with_column(t(".columns.share"), numeric: true) { |row| currency_percent(row.share) } %>
+          <% table.with_column(t(".columns.average"), numeric: true, class: "privacy-sensitive") { |row| format_money(Money.new(row.monthly_average, @categories.currency)) } %>
+          <% table.with_column(t(".columns.change"), numeric: true) { |row| analytics_change(row) } %>
+        <% end %>
+      </section>
+    </div>
+  <% else %>
+    <%= render "analytics/empty" %>
+  <% end %>
+</div>

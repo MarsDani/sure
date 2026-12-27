@@ -1,0 +1,34 @@
+<%# locals: (profile:, watched:) %>
+<%= render DS::Card.new(class: "gap-4") do %>
+  <div class="space-y-1">
+    <h3 class="text-base font-medium text-primary"><%= t("watched_securities.profiles.#{profile.key}.name") %></h3>
+    <p class="text-sm text-secondary"><%= t("watched_securities.profiles.#{profile.key}.description") %></p>
+  </div>
+
+  <ul class="space-y-3 grow">
+    <% watched.each do |item| %>
+      <li class="space-y-1">
+        <div class="flex items-baseline justify-between gap-3 text-sm">
+          <span class="font-medium text-primary"><%= item.security.ticker %></span>
+          <%= profile_fit(profile, item.performance) %>
+        </div>
+        <% unless profile.fit(item.performance) == :unknown %>
+          <p class="text-xs text-secondary">
+            <%= profile.checks(item.performance).map { |check| "#{check.passed ? "✓" : "✗"} #{t("watched_securities.checks.#{check.key}")}" }.join(" · ") %>
+          </p>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+
+  <% if Current.family.assistant_enabled? %>
+    <%= render DS::Link.new(
+          text: t("watched_securities.ask_claude"),
+          icon: "sparkles",
+          variant: "outline",
+          href: new_chat_path(topic: "watchlist", profile: profile.key),
+          frame: chat_frame,
+          data: { action: "app-layout#openRightSidebar" }
+        ) %>
+  <% end %>
+<% end %>

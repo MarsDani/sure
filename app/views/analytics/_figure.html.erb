@@ -1,0 +1,8 @@
+<%# locals: (label:, value:, note: nil, note_class: "text-secondary") %>
+<%= render DS::Card.new(class: "gap-1") do %>
+  <p class="text-sm text-secondary"><%= label %></p>
+  <p class="text-2xl font-medium text-primary tabular-nums privacy-sensitive"><%= value %></p>
+  <% if note %>
+    <p class="text-xs <%= note_class %>"><%= note %></p>
+  <% end %>
+<% end %>

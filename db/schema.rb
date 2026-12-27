@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_23_220100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_28_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -3091,6 +3091,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_23_220100) do
     t.integer "year"
   end
 
+  create_table "watched_securities", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.uuid "family_id", null: false
+    t.uuid "security_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["family_id", "security_id"], name: "index_watched_securities_on_family_id_and_security_id", unique: true
+    t.index ["security_id"], name: "index_watched_securities_on_security_id"
+  end
+
   create_table "web_push_subscriptions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.text "auth", null: false
     t.datetime "created_at", null: false
@@ -3371,6 +3380,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_23_220100) do
   add_foreign_key "users", "accounts", column: "default_account_id", on_delete: :nullify
   add_foreign_key "users", "chats", column: "last_viewed_chat_id"
   add_foreign_key "users", "families"
+  add_foreign_key "watched_securities", "families", on_delete: :cascade
+  add_foreign_key "watched_securities", "securities", on_delete: :cascade
   add_foreign_key "web_push_subscriptions", "sessions", on_delete: :cascade
   add_foreign_key "web_push_subscriptions", "users"
   add_foreign_key "webauthn_credentials", "users"

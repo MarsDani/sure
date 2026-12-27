@@ -1,0 +1,76 @@
+<div class="@container pb-24">
+  <%= render "analytics/header", active: "overview", window: @window, subtitle: t(".subtitle") %>
+
+  <% if @overview.any? %>
+    <div class="space-y-6">
+      <div class="grid grid-cols-1 @lg:grid-cols-2 @4xl:grid-cols-4 gap-4">
+        <%= render "analytics/figure",
+              label: t(".average_income"),
+              value: format_money(Money.new(@overview.average_income, @overview.currency)),
+              note: analytics_trend_text(@overview.income_trend, @overview.currency),
+              note_class: analytics_trend_tone(@overview.income_trend, good: :up) %>
+        <%= render "analytics/figure",
+              label: t(".average_expense"),
+              value: format_money(Money.new(@overview.average_expense, @overview.currency)),
+              note: analytics_trend_text(@overview.expense_trend, @overview.currency),
+              note_class: analytics_trend_tone(@overview.expense_trend, good: :down) %>
+        <%= render "analytics/figure",
+              label: t(".average_surplus"),
+              value: format_money(Money.new(@overview.average_surplus, @overview.currency)),
+              note: @overview.savings_rate ? t(".savings_rate", rate: currency_percent(@overview.savings_rate)) : nil %>
+        <%= render "analytics/figure",
+              label: t(".total_debt"),
+              value: format_money(Money.new(@overview.total_debt, @overview.currency)),
+              note: t(".debt_accounts", count: @overview.debts.size) %>
+      </div>
+
+      <%= render DS::Card.new(class: "gap-4") do %>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-medium text-primary"><%= t(".cash_flow") %></h2>
+          <div class="flex items-center gap-4 text-xs text-secondary">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-chart-ink"></span><%= t(".income") %></span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-chart-accent"></span><%= t(".expenses") %></span>
+          </div>
+        </div>
+        <div class="w-full h-64 privacy-sensitive"
+             data-controller="bar-chart"
+             data-bar-chart-data-value="<%= @overview.bars.to_json %>"
+             data-bar-chart-currency-value="<%= @overview.currency %>"
+             data-bar-chart-income-label-value="<%= t(".income") %>"
+             data-bar-chart-expense-label-value="<%= t(".expenses") %>"></div>
+        <p class="text-xs text-secondary"><%= t(".averages_note") %></p>
+      <% end %>
+
+      <%= render DS::Card.new(class: "gap-4") do %>
+        <h2 class="text-base font-medium text-primary"><%= t(".net_worth") %></h2>
+        <% if @overview.net_worth_series.any? %>
+          <% if @overview.net_worth_series.trend.present? %>
+            <div class="space-y-1">
+              <p class="text-2xl font-medium text-primary tabular-nums privacy-sensitive"><%= @overview.net_worth_series.trend.current.format %></p>
+              <%= render "shared/trend_change", trend: @overview.net_worth_series.trend, comparison_label: t("analytics.months", count: @window.months) %>
+            </div>
+          <% end %>
+          <div class="w-full h-56 privacy-sensitive"
+               data-controller="time-series-chart"
+               data-time-series-chart-data-value="<%= @overview.net_worth_series.to_json %>"></div>
+        <% else %>
+          <p class="text-sm text-secondary"><%= t(".no_net_worth") %></p>
+        <% end %>
+      <% end %>
+
+      <% if @overview.debts.any? %>
+        <section class="space-y-2">
+          <h2 class="text-base font-medium text-primary"><%= t(".debts") %></h2>
+          <%= render DS::Table.new(rows: @overview.debts, label: t(".debts")) do |table| %>
+            <% table.with_column(t(".debt_columns.account")) { |debt| link_to(debt.account.name, account_path(debt.account), class: "font-medium text-primary hover:underline") } %>
+            <% table.with_column(t(".debt_columns.balance"), numeric: true, class: "privacy-sensitive") { |debt| format_money(debt.balance) } %>
+            <% table.with_column(t(".debt_columns.rate"), numeric: true) { |debt| debt.interest_rate ? currency_percent(debt.interest_rate) : "—" } %>
+            <% table.with_column(t(".debt_columns.payment"), numeric: true, class: "privacy-sensitive") { |debt| debt.monthly_payment ? format_money(debt.monthly_payment) : "—" } %>
+          <% end %>
+        </section>
+      <% end %>
+    </div>
+  <% else %>
+    <%= render "analytics/empty" %>
+  <% end %>
+</div>

@@ -505,6 +505,22 @@ Rails.application.routes.draw do
     delete :destroy_all, on: :collection
   end
 
+  resource :analytics, only: :show, controller: :analytics do
+    get :categories
+    get "categories/:id", action: :category, as: :category
+  end
+
+  # Where each transfer's money went, hop by hop, and what it cost.
+  resources :transfer_chains, only: :index do
+    post :discover, on: :collection
+  end
+
+  # Shares and funds the family follows without necessarily owning them.
+  get "watchlist", to: "watched_securities#index", as: :watchlist
+  post "watchlist", to: "watched_securities#create"
+  post "watchlist/refresh", to: "watched_securities#refresh", as: :refresh_watchlist
+  delete "watchlist/:id", to: "watched_securities#destroy", as: :watched_security
+
   resources :reports, only: %i[index] do
     patch :update_preferences, on: :collection
     get :export_transactions, on: :collection

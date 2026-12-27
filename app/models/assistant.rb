@@ -76,6 +76,7 @@ module Assistant
         Function::GetUncategorizedTransactions,
         Function::GetAccounts,
         Function::GetHoldings,
+        Function::GetWatchlist,
         Function::GetBalanceSheet,
         Function::GetIncomeStatement,
         Function::GetBudget,

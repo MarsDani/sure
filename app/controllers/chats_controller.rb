@@ -22,7 +22,10 @@ class ChatsController < ApplicationController
     # "Dig in with AI" prefills the message so the user can edit it before sending.
     # Same account check as InsightsController, so a hidden insight stays hidden.
     @insight = Current.family.insights.about_shared_accounts.find_by(id: params[:insight_id]) if params[:insight_id]
-    @message_hint = wealth_plan_prompt if params[:topic] == "wealth_plan"
+    @message_hint = case params[:topic]
+    when "wealth_plan" then wealth_plan_prompt
+    when "watchlist" then watchlist_prompt
+    end
   end
 
   def create
@@ -78,6 +81,16 @@ class ChatsController < ApplicationController
 
     def guard_retry_ai_enabled
       redirect_unless_ai_enabled(chat_path(@chat))
+    end
+
+    # The watchlist's profile cards ask how its securities suit one way of investing.
+    def watchlist_prompt
+      profile = InvestmentProfile.find(params[:profile])
+      return unless profile
+
+      t("watched_securities.prompt",
+        profile: t("watched_securities.profiles.#{profile.key}.name"),
+        description: t("watched_securities.profiles.#{profile.key}.description"))
     end
 
     # The dashboard's wealth card asks for advice on this month's figures, so the

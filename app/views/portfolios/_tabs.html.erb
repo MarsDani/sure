@@ -1,0 +1,5 @@
+<%# locals: (active:) %>
+<%= render DS::SegmentedControl.new(aria_label: t("watched_securities.tabs.label")) do |control| %>
+  <% control.with_segment(t("watched_securities.tabs.portfolio"), active: active == "portfolio", href: portfolio_path) %>
+  <% control.with_segment(t("watched_securities.tabs.watchlist"), active: active == "watchlist", href: watchlist_path) %>
+<% end %>

@@ -79,6 +79,11 @@ class MarketDataImporter
         end
       end
 
+      watched = WatchedSecurity.price_window(today: end_date)
+      WatchedSecurity.distinct.pluck(:security_id).each do |security_id|
+        windows[security_id] = watched.merge(windows[security_id])
+      end
+
       windows
     end
 

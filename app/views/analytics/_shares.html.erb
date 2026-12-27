@@ -1,0 +1,17 @@
+<%# locals: (title:, shares:, currency:) %>
+<%= render DS::Card.new(class: "gap-3") do %>
+  <h2 class="text-base font-medium text-primary"><%= title %></h2>
+  <ul class="space-y-3">
+    <% shares.each do |share| %>
+      <li class="space-y-1">
+        <div class="flex items-baseline justify-between gap-4 text-sm">
+          <span class="text-primary truncate"><%= share.name %> <span class="text-subdued">× <%= share.count %></span></span>
+          <span class="text-primary tabular-nums privacy-sensitive shrink-0"><%= format_money(Money.new(share.total, currency)) %></span>
+        </div>
+        <div class="h-1 bg-surface-inset rounded-full overflow-hidden">
+          <div class="h-full bg-chart-ink rounded-full" style="inline-size: <%= share.share.to_f.round(1) %>%"></div>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

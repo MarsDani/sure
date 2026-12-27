@@ -1,0 +1,47 @@
+<div class="@container pb-24">
+  <%= render "analytics/header", active: "categories", window: @window, subtitle: t(".subtitle", category: @detail.category.display_name) %>
+
+  <% if @detail.row %>
+    <div class="space-y-6">
+      <div class="grid grid-cols-1 @2xl:grid-cols-3 gap-4">
+        <%= render "analytics/figure", label: t(".total"), value: format_money(Money.new(@detail.total, @detail.currency)), note: t(".share", share: currency_percent(@detail.row.share)) %>
+        <%= render "analytics/figure", label: t(".average"), value: format_money(Money.new(@detail.monthly_average, @detail.currency)), note: t(".average_before", amount: format_money(Money.new(@detail.row.previous_average, @detail.currency))) %>
+        <%= render "analytics/figure", label: t(".peak"), value: format_money(Money.new(@detail.peak[:value], @detail.currency)), note: @detail.peak[:label] %>
+      </div>
+
+      <%= render DS::Card.new(class: "gap-3") do %>
+        <h2 class="text-base font-medium text-primary"><%= t(".by_month") %></h2>
+        <div class="w-full h-56 privacy-sensitive"
+             data-controller="multi-series-chart"
+             data-multi-series-chart-data-value="<%= @detail.trend_chart.to_json %>"
+             data-multi-series-chart-currency-value="<%= @detail.currency %>"></div>
+      <% end %>
+
+      <div class="grid grid-cols-1 @3xl:grid-cols-2 gap-4 items-start">
+        <% if @detail.merchants.any? %>
+          <%= render "analytics/shares", title: t(".merchants"), shares: @detail.merchants, currency: @detail.currency %>
+        <% end %>
+        <% if @detail.subcategories.size > 1 %>
+          <%= render "analytics/shares", title: t(".subcategories"), shares: @detail.subcategories, currency: @detail.currency %>
+        <% end %>
+      </div>
+
+      <% if @detail.largest.any? %>
+        <section class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-medium text-primary"><%= t(".largest") %></h2>
+            <%= render DS::Link.new(text: t(".all_transactions"), icon: "list", variant: "outline", size: "sm", href: transactions_path(q: @detail.transactions_filter)) %>
+          </div>
+          <%= render DS::Table.new(rows: @detail.largest, label: t(".largest")) do |table| %>
+            <% table.with_column(t(".columns.date")) { |entry| format_date(entry.date) } %>
+            <% table.with_column(t(".columns.name")) { |entry| tag.span(entry.name, class: "font-medium text-primary") } %>
+            <% table.with_column(t(".columns.account")) { |entry| entry.account.name } %>
+            <% table.with_column(t(".columns.amount"), numeric: true, class: "privacy-sensitive") { |entry| format_money(entry.amount_money) } %>
+          <% end %>
+        </section>
+      <% end %>
+    </div>
+  <% else %>
+    <%= render "analytics/empty" %>
+  <% end %>
+</div>

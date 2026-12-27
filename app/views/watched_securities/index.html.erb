@@ -1,0 +1,70 @@
+<div class="@container space-y-6 pb-24">
+  <header class="space-y-1">
+    <h1 class="text-xl lg:text-3xl font-medium text-primary"><%= t("watched_securities.title") %></h1>
+    <p class="text-sm lg:text-base text-secondary"><%= t(".subtitle") %></p>
+  </header>
+
+  <%= render "portfolios/tabs", active: "watchlist" %>
+
+  <%= render DS::Card.new(class: "gap-3") do %>
+    <h2 class="text-base font-medium text-primary"><%= t(".add") %></h2>
+    <%= styled_form_with scope: :watched_security, url: watchlist_path, class: "flex flex-col @lg:flex-row gap-3 @lg:items-end" do |form| %>
+      <div class="form-field combobox grow">
+        <%= form.combobox :ticker, securities_path(country_code: Current.family.country), label: t(".ticker"), placeholder: t(".ticker_placeholder"), required: true %>
+      </div>
+      <%= render DS::Button.new(text: t(".add_button"), icon: "plus", type: :submit) %>
+    <% end %>
+  <% end %>
+
+  <% if @watched.any? %>
+    <section class="space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-medium text-primary"><%= t(".behaviour") %></h2>
+        <%= render DS::Button.new(text: t(".refresh"), icon: "refresh-cw", variant: "outline", size: "sm", href: refresh_watchlist_path, method: :post) %>
+      </div>
+      <%= render DS::Table.new(rows: @watched, label: t(".behaviour")) do |table| %>
+        <% table.with_column(t(".columns.security")) do |item| %>
+          <p class="font-medium text-primary"><%= item.security.ticker %></p>
+          <p class="text-xs text-secondary"><%= item.security.name %></p>
+        <% end %>
+        <% table.with_column(t(".columns.price"), numeric: true) do |item| %>
+          <% if item.performance.last_price %>
+            <p><%= format_money(Money.new(item.performance.last_price, item.performance.currency)) %></p>
+            <p class="text-xs text-secondary"><%= format_date(item.performance.last_date) %></p>
+          <% else %>
+            <span class="text-secondary"><%= t(".loading") %></span>
+          <% end %>
+        <% end %>
+        <% table.with_column(t(".columns.return_1m"), numeric: true) { |item| watched_return(item.performance.return_1m) } %>
+        <% table.with_column(t(".columns.return_3m"), numeric: true) { |item| watched_return(item.performance.return_3m) } %>
+        <% table.with_column(t(".columns.return_1y"), numeric: true) { |item| watched_return(item.performance.return_1y) } %>
+        <% table.with_column(t(".columns.volatility"), numeric: true) { |item| watched_figure(item.performance.volatility) } %>
+        <% table.with_column(t(".columns.max_drawdown"), numeric: true) { |item| watched_figure(item.performance.max_drawdown) } %>
+        <% table.with_column("", align: :right) do |item| %>
+          <%= render DS::Button.new(
+                variant: "icon",
+                size: "sm",
+                icon: "trash-2",
+                href: watched_security_path(item),
+                method: :delete,
+                aria_label: t(".remove", ticker: item.security.ticker),
+                title: t(".remove", ticker: item.security.ticker)
+              ) %>
+        <% end %>
+      <% end %>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-base font-medium text-primary"><%= t(".profiles") %></h2>
+      <p class="text-sm text-secondary"><%= t(".profiles_hint") %></p>
+      <div class="grid grid-cols-1 @4xl:grid-cols-3 gap-4 items-stretch">
+        <% @profiles.each do |profile| %>
+          <%= render "watched_securities/profile", profile: profile, watched: @watched %>
+        <% end %>
+      </div>
+      <p class="text-xs text-secondary"><%= t(".disclaimer") %></p>
+    </section>
+  <% else %>
+    <%= render DS::EmptyState.new(icon: "star", title: t(".empty.title"), description: t(".empty.description")) %>
+  <% end %>
+</div>

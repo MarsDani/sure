@@ -1,0 +1,77 @@
+---
+en:
+  watched_securities:
+    title: Watchlist
+    tabs:
+      label: Investing
+      portfolio: Portfolio
+      watchlist: Watchlist
+    ask_claude: Ask Claude
+    index:
+      subtitle: Shares and funds you follow, and how they suit different ways of investing.
+      add: Add a security
+      ticker: Name or ticker
+      ticker_placeholder: AAPL
+      add_button: Add
+      behaviour: How they have behaved
+      refresh: Update prices
+      loading: Prices are loading
+      remove: Remove %{ticker}
+      profiles: Fit by way of investing
+      profiles_hint: Each profile checks past price swings and trend. ✓ passed, ✗ did not.
+      disclaimer: The checks describe the past and don't predict returns. They are information, not advice to buy or sell.
+      columns:
+        security: Security
+        price: Price
+        return_1m: 1 month
+        return_3m: 3 months
+        return_1y: 1 year
+        volatility: Volatility
+        max_drawdown: Deepest fall
+      empty:
+        title: Your watchlist is empty
+        description: Add a share or fund to see how it has behaved and which way of investing it suits.
+    create:
+      added: '%{ticker} added. Prices load in a minute.'
+      not_found: No price source knows this security. Pick one from the list.
+    destroy:
+      removed: Removed from your watchlist.
+    refresh:
+      started: Prices are updating. Refresh the page in a minute.
+    fit:
+      good: Fits
+      partial: Fits partly
+      poor: Doesn't fit
+      unknown: Too little history
+    profiles:
+      moderate:
+        name: Moderate
+        description: Keeping the money matters more than growing it. Small swings and shallow falls.
+      long_term:
+        name: Long-term
+        description: Five years or more. Swings are fine as long as the direction is up.
+      aggressive:
+        name: Aggressive
+        description: Looking for fast growth and ready for deep falls on the way.
+    checks:
+      calm: small swings
+      shallow_falls: no deep falls
+      not_falling: no loss over the year
+      grew_over_year: grew over the year
+      above_long_average: above its 200-day average
+      bearable_swings: bearable swings
+      strong_momentum: strong last 3 months
+      lively: moves a lot
+    prompt: 'Go through my watchlist for this way of investing: %{profile}. %{description}
+
+
+      Use my watchlist, my holdings, my loans with their rates, and what I have left each month. For each security tell me:
+
+      - how its past behaviour fits this profile, with the figures
+
+      - the main risks, and what would show that I was wrong
+
+      - how it would change my portfolio: overlap, currency and concentration
+
+
+      Then compare investing with paying my loans off early, and say what cash cushion I should keep first. Say clearly what the data doesn''t show.'
