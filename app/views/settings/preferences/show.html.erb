@@ -62,7 +62,7 @@
             <div class="space-y-1">
               <p class="text-sm flex items-center gap-1.5" id="manual_reconciliation_label">
                 <%= t(".manual_reconciliation") %>
-                <%= render DS::Pill.new(label: t("shared.preview"), size: :sm) %>
+                <%= preview_pill(size: :sm) %>
               </p>
               <p class="text-secondary text-sm"><%= t(".manual_reconciliation_hint") %></p>
             </div>
@@ -103,7 +103,7 @@
             <div class="space-y-1">
               <div class="flex items-center gap-1.5">
                 <p class="text-sm"><%= t(".personal_budgets") %></p>
-                <%= render DS::Pill.new(label: t("shared.preview"), size: :sm) %>
+                <%= preview_pill(size: :sm) %>
               </div>
               <p class="text-secondary text-sm"><%= t(".personal_budgets_hint") %></p>
             </div>
@@ -327,6 +327,7 @@
     toggle row is the entire surface. Posts directly to
     settings#preferences#update via the Settings::PreferencesController,
     matching the auto-submit pattern used on the Appearance page. %>
+<% unless personal_edition? %>
 <%= settings_section do %>
   <%= form_with url: settings_preferences_path, method: :patch,
         data: { controller: "auto-submit-form" } do |f| %>
@@ -346,6 +347,7 @@
       ) %>
     </label>
   <% end %>
+<% end %>
 <% end %>
 
 <% if preview_features_enabled? %>

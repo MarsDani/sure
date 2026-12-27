@@ -8,4 +8,9 @@ Rails.application.configure do
   config.x.brand_name = ENV.fetch("BRAND_NAME", "").strip
 
   config.x.white_label = config.x.product_name != "Sure"
+
+  # Claude only, statements only: see PersonalEdition. The test suite covers
+  # upstream's integrations, so there it starts off.
+  personal_default = Rails.env.test? ? "false" : "true"
+  config.x.personal_edition = !%w[0 false no off].include?((ENV["PERSONAL_EDITION"].presence || personal_default).strip.downcase)
 end

@@ -42,7 +42,7 @@ class Provider::Jev < Provider
 
   class << self
     def configured?
-      api_key.present?
+      !PersonalEdition.enabled? && api_key.present?
     end
 
     # Deliberately does not fall back to OPENROUTER_API_KEY. A self-hoster with

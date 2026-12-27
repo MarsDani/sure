@@ -3,10 +3,18 @@
 <% unless manages_instance_settings %>
   <%= render DS::Alert.new(message: t(".instance_settings_restricted"), variant: :info) %>
 <% end %>
+<% if personal_edition? %>
+  <% if manages_instance_settings %>
+    <%= settings_section title: t("personal_edition.claude.title"), subtitle: t("personal_edition.claude.subtitle") do %>
+      <%= render "settings/hostings/anthropic_settings" %>
+    <% end %>
+  <% end %>
+<% else %>
 <%= settings_section title: t(".ai_assistant") do %>
   <%= render "settings/hostings/assistant_settings", manages_instance_settings: manages_instance_settings %>
 <% end %>
-<% if manages_instance_settings || preview_features_enabled? %>
+<% end %>
+<% if !personal_edition? && (manages_instance_settings || preview_features_enabled?) %>
   <%= settings_section title: t(".general") do %>
     <div class="space-y-6"
          data-controller="provider-settings"
@@ -68,13 +76,15 @@
       <% end %>
     </div>
   <% end %>
-  <%= settings_section title: t(".property_valuation_providers") do %>
-    <div class="space-y-6">
-      <%= render "settings/hostings/rentcast_settings" %>
-      <%= render "settings/hostings/realie_settings" %>
-      <%= render "settings/hostings/chimnie_settings" %>
-      <%= render "settings/hostings/terrascoutx_settings" %>
-    </div>
+  <% unless personal_edition? %>
+    <%= settings_section title: t(".property_valuation_providers") do %>
+      <div class="space-y-6">
+        <%= render "settings/hostings/rentcast_settings" %>
+        <%= render "settings/hostings/realie_settings" %>
+        <%= render "settings/hostings/chimnie_settings" %>
+        <%= render "settings/hostings/terrascoutx_settings" %>
+      </div>
+    <% end %>
   <% end %>
   <%= settings_section title: t(".sync_settings") do %>
     <%= render "settings/hostings/sync_settings" %>
@@ -85,7 +95,7 @@
     <%= render "settings/hostings/invite_code_settings" %>
   <% end %>
 <% end %>
-<% if Current.user.super_admin? %>
+<% if Current.user.super_admin? && !personal_edition? %>
   <%= settings_section title: t(".demo_refresh") do %>
     <%= render "settings/hostings/demo_refresh_settings" %>
   <% end %>

@@ -8,6 +8,8 @@ class Assistant::External < Assistant::Base
     end
 
     def configured?
+      return false if PersonalEdition.enabled?
+
       config.url.present? && config.token.present? && config.model.present?
     end
 

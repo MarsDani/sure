@@ -14,7 +14,7 @@ class Ai::LegacyEnvConfig
   # OpenAI's vector store embeds files on its own side, so the `embed` route names this stand-in
   # model on the OpenAI endpoint.
   VECTOR_STORE_MODEL = "vector_store".freeze
-  LLM_FEATURES = %i[bill_setup extract_pdf detect_merchants enhance_merchants].freeze
+  LLM_FEATURES = %i[bill_setup extract_pdf detect_merchants enhance_merchants match_transfers].freeze
   EMBEDDING_TIMEOUT = 120         # VectorStore::Embeddable's client
   EXTERNAL_ASSISTANT_TIMEOUT = 120 # Assistant::External::Client::TIMEOUT_READ
 
@@ -29,7 +29,7 @@ class Ai::LegacyEnvConfig
   def self.build = new.build
 
   def self.fingerprint
-    [ ENV.to_h.select { |name, _| name.start_with?(*ENV_PREFIXES) }.sort, SETTING_FIELDS.map { Setting.public_send(_1) } ].hash
+    [ PersonalEdition.enabled?, ENV.to_h.select { |name, _| name.start_with?(*ENV_PREFIXES) }.sort, SETTING_FIELDS.map { Setting.public_send(_1) } ].hash
   end
 
   def build
@@ -57,6 +57,8 @@ class Ai::LegacyEnvConfig
     # [endpoint, model or nil]. A custom URL without a model gets an endpoint and no model, as
     # Provider::Registry builds no client for it (Setting.validate_openai_config!, #4408).
     def openai(vector_store:)
+      return if PersonalEdition.enabled?
+
       token = env("OPENAI_ACCESS_TOKEN") || Setting.openai_access_token.presence
       return unless token
 
@@ -126,6 +128,9 @@ class Ai::LegacyEnvConfig
     # The vector store rule VectorStore::Registry used: VECTOR_STORE_PROVIDER, else pgvector on
     # Anthropic installs, else OpenAI's store when there's an OpenAI key.
     def vector_store_backend
+      # Every backend needs an embedding model, and Claude has none.
+      return if PersonalEdition.enabled?
+
       explicit = env("VECTOR_STORE_PROVIDER")&.to_sym
       return explicit if explicit && VectorStore::Registry::ADAPTERS.key?(explicit)
       return :pgvector if Setting.llm_provider == "anthropic"

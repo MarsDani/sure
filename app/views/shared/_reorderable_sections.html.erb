@@ -60,7 +60,7 @@
                 <%= t(section[:title]) %>
               </h2>
               <% if section[:preview] %>
-                <%= render DS::Pill.new(label: t("shared.preview")) %>
+                <%= preview_pill %>
               <% end %>
             </div>
             <%# Optional controls on the title row. A click on a button in here

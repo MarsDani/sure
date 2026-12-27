@@ -361,6 +361,8 @@ class Setting < RailsSettings::Base
 
     # The env var wins over a stored choice, like the other AI settings.
     def llm_provider
+      return "anthropic" if PersonalEdition.enabled?
+
       ENV["LLM_PROVIDER"].presence || raw_llm_provider
     end
 

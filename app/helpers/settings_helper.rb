@@ -2,7 +2,7 @@ module SettingsHelper
   SETTINGS_ORDER = [
     # General section
     { name: -> { t("settings.settings_nav.accounts_label") }, path: :accounts_path },
-    { name: -> { t("settings.settings_nav.bank_sync_label") }, path: :settings_providers_path, condition: :admin_user? },
+    { name: -> { t("settings.settings_nav.bank_sync_label") }, path: :settings_providers_path, condition: :integrations_admin? },
     { name: -> { t("settings.settings_nav.preferences_label") }, path: :settings_preferences_path },
     { name: -> { t("settings.settings_nav.appearance_label") }, path: :settings_appearance_path },
     { name: -> { t("settings.settings_nav.profile_label") }, path: :settings_profile_path },
@@ -17,9 +17,9 @@ module SettingsHelper
     { name: -> { t("settings.settings_nav.statement_vault_label") }, path: :account_statements_path, condition: :admin_user? },
     # Advanced section
     { name: -> { t("settings.settings_nav.ai_prompts_label") }, path: :settings_ai_prompts_path, condition: :admin_user? },
-    { name: -> { t("settings.settings_nav.classifier_label") }, path: :settings_classifier_path, condition: :admin_user? },
+    { name: -> { t("settings.settings_nav.classifier_label") }, path: :settings_classifier_path, condition: :integrations_admin? },
     { name: -> { t("settings.settings_nav.llm_usage_label") }, path: :settings_llm_usage_path, condition: :admin_user? },
-    { name: -> { t("settings.settings_nav.api_key_label") }, path: :settings_api_keys_path, condition: :admin_user? },
+    { name: -> { t("settings.settings_nav.api_key_label") }, path: :settings_api_keys_path, condition: :integrations_admin? },
     { name: -> { t("settings.settings_nav.self_hosting_label") }, path: :settings_hosting_path, condition: :self_hosted_and_admin? },
     { name: -> { t("settings.settings_nav.imports_label") }, path: :imports_path, condition: :admin_user? },
     { name: -> { t("settings.settings_nav.exports_label") }, path: :family_exports_path, condition: :admin_user? },
@@ -343,6 +343,11 @@ module SettingsHelper
     # Helper used by SETTINGS_ORDER conditions
     def admin_user?
       Current.user&.admin?
+    end
+
+    # Pages a personal edition has no use for.
+    def integrations_admin?
+      admin_user? && !PersonalEdition.enabled?
     end
 
     def upstream_branding?

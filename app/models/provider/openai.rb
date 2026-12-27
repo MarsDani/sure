@@ -56,6 +56,8 @@ class Provider::Openai < Provider
   end
 
   def self.configured?
+    return false if PersonalEdition.enabled?
+
     ENV["OPENAI_ACCESS_TOKEN"].present? || Setting.openai_access_token.present?
   end
 

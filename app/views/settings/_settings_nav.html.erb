@@ -4,7 +4,7 @@ nav_sections = [
     header: t(".general_section_title"),
     items: [
       { label: t(".accounts_label"), path: accounts_path, icon: "layers" },
-      { label: t(".bank_sync_label"), path: settings_providers_path, icon: "banknote", if: Current.user&.admin? },
+      { label: t(".bank_sync_label"), path: settings_providers_path, icon: "banknote", if: Current.user&.admin? && !personal_edition? },
       { label: t(".preferences_label"), path: settings_preferences_path, icon: "bolt", searchable: true },
       { label: t(".appearance_label"), path: settings_appearance_path, icon: "palette", searchable: true },
       { label: t(".profile_label"), path: settings_profile_path, icon: "circle-user", searchable: true },
@@ -29,16 +29,16 @@ nav_sections = [
       header: t(".advanced_section_title"),
       items: [
         { label: t(".ai_prompts_label"), path: settings_ai_prompts_path, icon: "bot", searchable: true },
-        { label: t(".classifier_label"), path: settings_classifier_path, icon: "sliders-horizontal", searchable: true },
+        { label: t(".classifier_label"), path: settings_classifier_path, icon: "sliders-horizontal", searchable: true, if: !personal_edition? },
         { label: t(".llm_usage_label"), path: settings_llm_usage_path, icon: "activity" },
-        { label: t(".api_keys_label"), path: settings_api_keys_path, icon: "key", searchable: true },
-        { label: t(".mcp_label"), path: settings_mcp_path, icon: "plug", searchable: true },
+        { label: t(".api_keys_label"), path: settings_api_keys_path, icon: "key", searchable: true, if: !personal_edition? },
+        { label: t(".mcp_label"), path: settings_mcp_path, icon: "plug", searchable: true, if: !personal_edition? },
         { label: t(".debug_label", default: "Debug"), path: settings_debug_path, icon: "bug", if: Current.user&.super_admin? },
         { label: t(".background_jobs_label"), path: settings_background_jobs_path, icon: "list-checks", if: Current.user&.super_admin? },
         { label: t(".self_hosting_label"), path: settings_hosting_path, icon: "database", searchable: true, if: self_hosted? },
         { label: t(".imports_label"), path: imports_path, icon: "download" },
         { label: t(".exports_label"), path: family_exports_path, icon: "upload" },
-        { label: t(".sso_providers_label"), path: admin_sso_providers_path, icon: "key-round", if: Current.user&.super_admin? },
+        { label: t(".sso_providers_label"), path: admin_sso_providers_path, icon: "key-round", if: Current.user&.super_admin? && !personal_edition? },
         { label: t(".users_label"), path: admin_users_path, icon: "users", if: Current.user&.super_admin? },
         { label: t(".system_health_label"), path: admin_system_health_path, icon: "heart-pulse", if: Current.user&.super_admin? }
       ]

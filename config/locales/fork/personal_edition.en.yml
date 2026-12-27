@@ -1,0 +1,17 @@
+---
+en:
+  personal_edition:
+    retired_integration: This connection isn't part of your setup. Upload a bank statement instead.
+    nav:
+      overview: Overview
+      accounts: Accounts
+      analytics: Charts
+      transactions: History
+      plan: Plan
+      currencies: Currencies
+      investments: Investing
+    claude:
+      title: Claude
+      subtitle: The only AI this app uses. It reads statements, sorts spending, finds transfers and answers questions.
+    plan:
+      bills: Regular payments

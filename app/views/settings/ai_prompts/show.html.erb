@@ -40,9 +40,9 @@
       <%= render "settings/ai_prompts/prompt_field",
                  form: form, family: @family,
                  prompts: [
-                   { key: :categorizer_openai },
+                   ({ key: :categorizer_openai } unless personal_edition?),
                    { key: :categorizer_anthropic }
-                 ],
+                 ].compact,
                  textarea_id: "family_ai_prompt_categorizer" %>
     <% end %>
 
@@ -54,9 +54,9 @@
       <%= render "settings/ai_prompts/prompt_field",
                  form: form, family: @family,
                  prompts: [
-                   { key: :merchant_openai },
+                   ({ key: :merchant_openai } unless personal_edition?),
                    { key: :merchant_anthropic }
-                 ],
+                 ].compact,
                  textarea_id: "family_ai_prompt_merchant" %>
     <% end %>
 

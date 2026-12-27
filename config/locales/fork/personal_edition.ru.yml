@@ -1,0 +1,17 @@
+---
+ru:
+  personal_edition:
+    retired_integration: Это подключение отключено. Загрузите банковскую выписку.
+    nav:
+      overview: Обзор
+      accounts: Счета
+      analytics: Графики
+      transactions: История
+      plan: Планы
+      currencies: Валюты
+      investments: Инвестиции
+    claude:
+      title: Claude
+      subtitle: 'Единственный ИИ в приложении: читает выписки, разносит траты по категориям, находит переводы и отвечает на вопросы.'
+    plan:
+      bills: Регулярные платежи

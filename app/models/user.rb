@@ -74,7 +74,7 @@ class User < ApplicationRecord
   # matches only a JSON boolean true, so it agrees with that predicate's
   # strict `== true` — a stray "yes" enables neither.
   scope :with_preview_features, -> {
-    where("preferences @> ?", { preview_features_enabled: true }.to_json)
+    PersonalEdition.enabled? ? all : where("preferences @> ?", { preview_features_enabled: true }.to_json)
   }
 
   attribute :ui_layout, :string
@@ -987,7 +987,7 @@ class User < ApplicationRecord
   end
 
   def preview_features_enabled?
-    preferences&.dig("preview_features_enabled") == true
+    PersonalEdition.enabled? || preferences&.dig("preview_features_enabled") == true
   end
 
   # The experimental Sankey comparison chart (and its feedback prompt) is

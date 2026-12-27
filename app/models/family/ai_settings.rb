@@ -28,12 +28,16 @@ module Family::AiSettings
   # Single definition of the ENV-over-column precedence, so the resolver and the
   # settings UI can never disagree about which provider is actually in force.
   def effective_categorization_provider
+    return "llm" if PersonalEdition.enabled?
+
     ENV["CATEGORIZATION_PROVIDER"].presence || categorization_provider
   end
 
   # ENV-over-column precedence for the assistant, same shape as the provider
   # above. Unknown ENV values pass through; callers treat them as builtin.
   def effective_assistant_type
+    return "builtin" if PersonalEdition.enabled?
+
     ENV["ASSISTANT_TYPE"].presence || assistant_type.presence || "builtin"
   end
 

@@ -74,7 +74,8 @@ class AccountsController < ApplicationController
 
   def new
     # Get all registered providers with any credentials configured
-    @provider_configs = Provider::Factory.registered_adapters.flat_map do |adapter_class|
+    adapters = personal_edition? ? [] : Provider::Factory.registered_adapters
+    @provider_configs = adapters.flat_map do |adapter_class|
       adapter_class.connection_configs(family: family)
     end
   end

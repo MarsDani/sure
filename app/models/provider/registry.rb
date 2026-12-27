@@ -32,6 +32,8 @@ class Provider::Registry
     end
 
     def llm_provider_order
+      return %i[anthropic] if PersonalEdition.enabled?
+
       Setting.llm_provider == "anthropic" ? %i[anthropic openai] : %i[openai anthropic]
     end
 
@@ -80,6 +82,8 @@ class Provider::Registry
       end
 
       def openai
+        return nil if PersonalEdition.enabled?
+
         access_token = ENV["OPENAI_ACCESS_TOKEN"].presence || Setting.openai_access_token
 
         return nil unless access_token.present?
@@ -109,6 +113,8 @@ class Provider::Registry
       end
 
       def jev
+        return nil if PersonalEdition.enabled?
+
         api_key = Provider::Jev.api_key # pipelock:ignore
 
         return nil unless api_key.present?
