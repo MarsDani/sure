@@ -36,6 +36,13 @@ module Provider::LlmConcept
     raise NotImplementedError, "Subclasses must implement #suggest_bill_setup"
   end
 
+  # `id` is the id the caller gave the pair.
+  TransferMatch = Data.define(:id, :confidence)
+
+  def match_transfers(pairs:, model: "", family: nil)
+    raise NotImplementedError, "Subclasses must implement #match_transfers"
+  end
+
   PdfProcessingResult = Data.define(:summary, :document_type, :extracted_data)
 
   def supports_pdf_processing?

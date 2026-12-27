@@ -2,6 +2,10 @@ class Transfer < ApplicationRecord
   belongs_to :inflow_transaction, class_name: "Transaction", inverse_of: :transfer_as_inflow
   belongs_to :outflow_transaction, class_name: "Transaction", inverse_of: :transfer_as_outflow
 
+  # A same-currency transfer may arrive this much smaller than it left, when a
+  # bank on the way keeps its fee instead of booking it separately.
+  MAX_WITHHELD_FEE_SHARE = "0.05".to_d
+
   has_many :fee_transactions, class_name: "Transaction", dependent: :destroy
 
   attr_accessor :source_fee_amount, :destination_fee_amount, :tag_ids
@@ -296,7 +300,8 @@ class Transfer < ApplicationRecord
       errors.add(:base, :opposite_amounts) unless inflow_amount_raw.negative? && outflow_amount_raw.positive?
 
       if inflow_entry.currency == outflow_entry.currency
-        errors.add(:base, :opposite_amounts) if inflow_amount_raw + outflow_amount_raw != 0
+        withheld = inflow_amount_raw + outflow_amount_raw
+        errors.add(:base, :opposite_amounts) unless withheld.between?(0, outflow_amount_raw.abs * MAX_WITHHELD_FEE_SHARE)
       end
     end
 

@@ -1,0 +1,32 @@
+<div class="@container space-y-6 pb-24">
+  <%= render "currency_views/header", active: "chains", url: transfer_chains_path %>
+
+  <% if @chains.pending_count.positive? %>
+    <%= render DS::Alert.new(variant: :info, title: t(".pending.title", count: @chains.pending_count)) do %>
+      <p><%= t(".pending.description") %></p>
+      <%= link_to t(".pending.review"), auto_matches_path, class: "font-medium underline" %>
+    <% end %>
+  <% end %>
+
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <p class="text-sm text-secondary max-w-2xl"><%= t(".explanation") %></p>
+    <%= render DS::Button.new(variant: "outline", icon: "sparkles", text: t(".discover"), href: discover_transfer_chains_path, method: :post) %>
+  </div>
+
+  <% if @chains.notable.any? %>
+    <div class="grid grid-cols-1 @2xl:grid-cols-3 gap-4">
+      <%= render "analytics/figure", label: t(".total_cost"), value: format_money(@chains.total_cost),
+            note: @chains.uncounted.positive? ? t(".uncounted", count: @chains.uncounted) : t(".total_cost_note") %>
+      <%= render "analytics/figure", label: t(".journeys"), value: @chains.notable.size.to_s %>
+      <%= render "analytics/figure", label: t(".multi_step"), value: @chains.notable.count(&:multi_step?).to_s %>
+    </div>
+
+    <div class="space-y-4">
+      <% @chains.notable.each do |chain| %>
+        <%= render "transfer_chains/chain", chain: chain %>
+      <% end %>
+    </div>
+  <% else %>
+    <%= render DS::EmptyState.new(icon: "route", title: t(".empty.title"), description: t(".empty.description")) %>
+  <% end %>
+</div>

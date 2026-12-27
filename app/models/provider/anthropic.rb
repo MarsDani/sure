@@ -161,6 +161,27 @@ class Provider::Anthropic < Provider
     end
   end
 
+  def match_transfers(pairs:, model: "", family: nil)
+    with_provider_response do
+      trace = create_langfuse_trace(name: "anthropic.match_transfers", input: { pairs: pairs })
+
+      result = TransferMatcher.new(
+        client,
+        model: model.presence || @default_model,
+        pairs: pairs,
+        langfuse_trace: trace,
+        family: family
+      ).match
+
+      finish_langfuse_trace(trace: trace, output: result.map(&:to_h))
+
+      result
+    rescue => error
+      finish_langfuse_trace(trace: trace, output: { error: error.message }, level: "ERROR")
+      raise
+    end
+  end
+
   def auto_detect_merchants(transactions: [], user_merchants: [], model: "", family: nil, json_mode: nil)
     with_provider_response do
       effective_model = model.presence || @default_model

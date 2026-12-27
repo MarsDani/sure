@@ -18,6 +18,7 @@
   <%= render DS::SegmentedControl.new(aria_label: t("currency_views.tabs.label"), class: "bg-surface-inset") do |control| %>
     <% control.with_segment(t("currency_views.tabs.comparison"), active: active == "comparison", href: currency_views_path) %>
     <% control.with_segment(t("currency_views.tabs.conversions"), active: active == "conversions", href: currency_conversions_path) %>
+    <% control.with_segment(t("currency_views.tabs.chains"), active: active == "chains", href: transfer_chains_path) %>
   <% end %>
 
   <%= render UI::PeriodPicker.new(selected: @period, url: url) %>

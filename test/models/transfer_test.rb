@@ -123,6 +123,20 @@ class TransferTest < ActiveSupport::TestCase
     assert_equal "Must have opposite amounts", transfer.errors.full_messages.first
   end
 
+  test "a transfer may arrive smaller when a bank withheld a small fee" do
+    outflow_entry = create_transaction(date: Date.current, account: accounts(:depository), amount: 500)
+    inflow_entry = create_transaction(date: Date.current, account: accounts(:credit_card), amount: -490)
+
+    assert Transfer.new(inflow_transaction: inflow_entry.transaction, outflow_transaction: outflow_entry.transaction).valid?
+  end
+
+  test "a transfer never arrives larger than it left" do
+    outflow_entry = create_transaction(date: Date.current, account: accounts(:depository), amount: 490)
+    inflow_entry = create_transaction(date: Date.current, account: accounts(:credit_card), amount: -500)
+
+    assert_not Transfer.new(inflow_transaction: inflow_entry.transaction, outflow_transaction: outflow_entry.transaction).valid?
+  end
+
   test "transfer dates must be within 4 days of each other" do
     outflow_entry = create_transaction(date: Date.current, account: accounts(:depository), amount: 500)
     inflow_entry = create_transaction(date: 5.days.ago.to_date, account: accounts(:credit_card), amount: -500)

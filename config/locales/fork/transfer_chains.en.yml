@@ -1,0 +1,34 @@
+---
+en:
+  currency_views:
+    tabs:
+      chains: Transfers and fees
+    chains:
+      subtitle: How money travelled between your accounts and what each hop cost.
+  transfer_chains:
+    index:
+      pending:
+        title:
+          one: '%{count} transfer is waiting for you'
+          other: '%{count} transfers are waiting for you'
+        description: They were matched automatically and count as ordinary income and spending until you confirm them.
+        review: Review matches
+      explanation: Cost is what was lost against the market rate of the day, separate and withheld fees included. A fee the bank kept shows here and isn't added to your spending.
+      discover: Find transfers with Claude
+      total_cost: Total cost
+      total_cost_note: Rate margins and fees together
+      uncounted:
+        one: '%{count} left out: no market rate yet'
+        other: '%{count} left out: no market rate yet'
+      journeys: Transfers shown
+      multi_step: Through several accounts
+      empty:
+        title: No conversions or transfer fees yet
+        description: They appear here once transfers between your accounts are matched.
+    chain:
+      pending: not confirmed
+      cost: Cost
+      no_rate: No market rate for this day yet
+      step_cost: cost %{percent}
+    discover:
+      started: Looking for transfers. New matches will show up here in a minute.

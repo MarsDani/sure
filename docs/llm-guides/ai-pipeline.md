@@ -120,6 +120,7 @@ flowchart LR
 | `shadow_categorize` | background | generation: structured_output; judgement: judge | Categories (shadow runs) (family) | Transaction names; Transaction amounts; Categories your bank suggests; Your category names |
 | `detect_merchants` | background | structured_output | Merchants (family) | Transaction names; Merchant names |
 | `enhance_merchants` | background | structured_output | Merchants (family) | Merchant names |
+| `match_transfers` | background | structured_output | Categories (family) | Your account names; Transaction dates; Transaction amounts; Transaction names |
 <!-- /ai:routes_doc -->
 
 **Tests**
