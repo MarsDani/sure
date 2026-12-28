@@ -52,6 +52,8 @@ class PersonalEditionPagesTest < ActionDispatch::IntegrationTest
   end
 
   test "self-hosting settings offer Claude and no other AI" do
+    sign_in users(:sure_support_staff)
+
     with_self_hosting do
       with_personal_edition do
         get settings_hosting_path

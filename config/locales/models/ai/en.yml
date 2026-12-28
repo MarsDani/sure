@@ -19,6 +19,7 @@ en:
       detect_merchants: Merchants
       embed: Documents
       extract_pdf: PDF import
+      match_transfers: Transfers
     sends:
       account_names: Your account names
       bill_configuration: The bill's current settings

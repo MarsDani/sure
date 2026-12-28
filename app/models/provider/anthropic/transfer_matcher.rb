@@ -6,6 +6,7 @@ class Provider::Anthropic::TransferMatcher
   include Provider::Anthropic::Concerns::StructuredOutput
 
   TOOL_NAME = "report_transfer_matches".freeze
+  MAX_TOKENS = 4096 # an id and a number for each of at most 60 pairs
 
   attr_reader :client, :model, :pairs, :langfuse_trace, :family
 
@@ -26,7 +27,7 @@ class Provider::Anthropic::TransferMatcher
       tool_name: TOOL_NAME,
       operation: "match_transfers",
       model: model,
-      max_tokens: max_tokens,
+      max_tokens: MAX_TOKENS,
       system_: Provider::Anthropic.structured_output_system(instructions, model, TOOL_NAME),
       messages: [ { role: "user", content: "CANDIDATE PAIRS:\n#{pairs.to_json}" } ],
       tools: [ output_tool ],
@@ -44,10 +45,6 @@ class Provider::Anthropic::TransferMatcher
   end
 
   private
-    def max_tokens
-      ENV.fetch("ANTHROPIC_MAX_TOKENS", 4096).to_i
-    end
-
     def output_tool
       {
         name: TOOL_NAME,

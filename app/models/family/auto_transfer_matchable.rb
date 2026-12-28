@@ -84,38 +84,7 @@ module Family::AutoTransferMatchable
   # descriptions read first.
   def transfer_candidates_with_withheld_fee(date_window: 4)
     Entry.find_by_sql([
-      <<~SQL.squish,
-        SELECT inflow_entries.entryable_id AS inflow_transaction_id, outflow_entries.entryable_id AS outflow_transaction_id
-        FROM entries outflow_entries
-        JOIN accounts outflow_accounts ON outflow_accounts.id = outflow_entries.account_id
-        JOIN entries inflow_entries ON (
-          inflow_entries.entryable_type = 'Transaction' AND
-          inflow_entries.excluded = FALSE AND
-          inflow_entries.currency = outflow_entries.currency AND
-          inflow_entries.account_id <> outflow_entries.account_id AND
-          -inflow_entries.amount < outflow_entries.amount AND
-          -inflow_entries.amount >= outflow_entries.amount * (1 - :max_fee_share) AND
-          inflow_entries.date BETWEEN outflow_entries.date AND outflow_entries.date + :date_window
-        )
-        JOIN accounts inflow_accounts ON inflow_accounts.id = inflow_entries.account_id
-        WHERE
-          outflow_entries.entryable_type = 'Transaction' AND
-          outflow_entries.excluded = FALSE AND
-          outflow_entries.amount > 0 AND
-          outflow_accounts.family_id = :family_id AND
-          inflow_accounts.family_id = :family_id AND
-          outflow_accounts.status IN ('draft', 'active') AND
-          inflow_accounts.status IN ('draft', 'active') AND
-          NOT EXISTS (
-            SELECT 1 FROM transfers
-            WHERE transfers.inflow_transaction_id = inflow_entries.entryable_id OR transfers.outflow_transaction_id = outflow_entries.entryable_id
-          ) AND
-          NOT EXISTS (
-            SELECT 1 FROM rejected_transfers
-            WHERE rejected_transfers.inflow_transaction_id = inflow_entries.entryable_id AND rejected_transfers.outflow_transaction_id = outflow_entries.entryable_id
-          ) AND
-          #{common_writer_condition_sql}
-      SQL
+      withheld_fee_candidates_sql,
       { family_id: id, date_window: coerce_transfer_match_date_window!(date_window), max_fee_share: Transfer::MAX_WITHHELD_FEE_SHARE, require_common_writer: true }
     ])
   end
@@ -330,6 +299,41 @@ module Family::AutoTransferMatchable
       raise ArgumentError, "exchange_rate_tolerance must be non-negative" if tolerance.negative?
 
       tolerance
+    end
+
+    def withheld_fee_candidates_sql
+      <<~SQL.squish
+        SELECT inflow_entries.entryable_id AS inflow_transaction_id, outflow_entries.entryable_id AS outflow_transaction_id
+        FROM entries outflow_entries
+        JOIN accounts outflow_accounts ON outflow_accounts.id = outflow_entries.account_id
+        JOIN entries inflow_entries ON (
+          inflow_entries.entryable_type = 'Transaction' AND
+          inflow_entries.excluded = FALSE AND
+          inflow_entries.currency = outflow_entries.currency AND
+          inflow_entries.account_id <> outflow_entries.account_id AND
+          -inflow_entries.amount < outflow_entries.amount AND
+          -inflow_entries.amount >= outflow_entries.amount * (1 - :max_fee_share) AND
+          inflow_entries.date BETWEEN outflow_entries.date AND outflow_entries.date + :date_window
+        )
+        JOIN accounts inflow_accounts ON inflow_accounts.id = inflow_entries.account_id
+        WHERE
+          outflow_entries.entryable_type = 'Transaction' AND
+          outflow_entries.excluded = FALSE AND
+          outflow_entries.amount > 0 AND
+          outflow_accounts.family_id = :family_id AND
+          inflow_accounts.family_id = :family_id AND
+          outflow_accounts.status IN ('draft', 'active') AND
+          inflow_accounts.status IN ('draft', 'active') AND
+          NOT EXISTS (
+            SELECT 1 FROM transfers
+            WHERE transfers.inflow_transaction_id = inflow_entries.entryable_id OR transfers.outflow_transaction_id = outflow_entries.entryable_id
+          ) AND
+          NOT EXISTS (
+            SELECT 1 FROM rejected_transfers
+            WHERE rejected_transfers.inflow_transaction_id = inflow_entries.entryable_id AND rejected_transfers.outflow_transaction_id = outflow_entries.entryable_id
+          ) AND
+          #{common_writer_condition_sql}
+      SQL
     end
 
     # A family member who can write to (Account.writable_by) at least one side

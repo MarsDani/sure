@@ -24,7 +24,7 @@ module Ai::Routes
                          sends: %i[transaction_names merchant_names] },
     enhance_merchants: { lane: :background,  needs: %i[structured_output], consent_as: :detect_merchants, consent: :family,
                          sends: %i[merchant_names] },
-    match_transfers:   { lane: :background,  needs: %i[structured_output], consent_as: :categorize, consent: :family,
+    match_transfers:   { lane: :background,  needs: %i[structured_output],      consent: :family,
                          sends: %i[account_names transaction_dates transaction_amounts transaction_names] }
   }.freeze
 

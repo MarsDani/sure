@@ -8,9 +8,10 @@
       <%= preview_pill(size: :md) %>
     </div>
     <p class="text-sm text-secondary mt-1"><%= t(".subtitle") %></p>
+    <div class="mt-4">
+      <%= render "portfolios/tabs", active: "portfolio" %>
+    </div>
   </header>
-
-  <%= render "portfolios/tabs", active: "portfolio" %>
 
   <% if @empty %>
     <%= render "portfolios/empty_state" %>
