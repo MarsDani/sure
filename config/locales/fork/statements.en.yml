@@ -1,0 +1,107 @@
+---
+en:
+  statements:
+    confirmation:
+      failed: Loading didn't work
+      remove: "Remove the file %{file}"
+      remove_confirm:
+        body: The file leaves the storage. Transactions already loaded from it stay.
+        button: Remove
+        title: Remove this file?
+      routine:
+        one: "%{count} more account that only serves a loan is created by itself"
+        other: "%{count} more accounts that only serve loans are created by themselves"
+      verified: Matches the bank
+    create:
+      duplicates:
+        one: "This file is already loaded: %{files}."
+        other: "These files are already loaded: %{files}."
+      loading:
+        one: "Accounts recognized, loading %{count} statement."
+        other: "Accounts recognized, loading %{count} statements."
+      no_files: Choose at least one file.
+      rejected:
+        one: "This is not a statement: %{files}. Use a PDF, XLSX or CSV."
+        other: "These are not statements: %{files}. Use PDF, XLSX or CSV."
+    destroy:
+      failure: The file couldn't be removed.
+      success: File removed.
+    dropzone:
+      hint: "PDF, XLSX or CSV, up to %{max_size} MB. Several at once are fine."
+      label: Drop statements here or click to choose
+      working: Reading statements…
+    history:
+      as_table: Load as a table
+      complete: Loaded
+      failed: "Didn't load: %{files}"
+      importing: Loading transactions…
+      loaded: Loaded
+      not_understood: Couldn't be read
+      open: Open
+      retry: See why
+      review: Review transfers
+      reverting: Undoing…
+      transfers:
+        one: "%{count} transfer is waiting for review"
+        other: "%{count} transfers are waiting for review"
+      undo: Undo loading
+      undo_confirm:
+        body: Every transaction and account created from this file is deleted. The file stays and can be loaded again.
+        title: Undo loading?
+      unknown: The app doesn't know this format yet, so Claude reads it.
+      unreadable: The transactions don't add up to the bank's totals, so nothing was loaded from this file.
+    import:
+      account_missing: "Choose an account for “%{account}”."
+      balance_missing: "Enter the balance of “%{account}”: the file doesn't have it."
+    index:
+      confirm:
+        description: Check where the transactions go. The app remembers the account numbers and loads statements like these by itself next time.
+        submit:
+          one: "Load %{count} transaction"
+          other: "Load %{count} transactions"
+        title: Check the accounts
+        working: Loading…
+      empty:
+        description: Download a statement from your bank's app and drop the file in the field above.
+        title: No statements yet
+      subtitle: Add files from your banks. The app recognizes the bank and the accounts, leaves out repeats and links transfers between accounts.
+      title: Statements
+      unread:
+        action: Read
+        title:
+          one: "%{count} stored file hasn't been read yet"
+          other: "%{count} stored files haven't been read yet"
+        working: Reading…
+    outcome:
+      added:
+        one: "%{count} new transaction"
+        other: "%{count} new transactions"
+      linked:
+        one: "%{count} transfer linked"
+        other: "%{count} transfers linked"
+      recorded:
+        one: "%{count} already there"
+        other: "%{count} already there"
+    section:
+      balance_on: "Balance on %{date}, %{currency}"
+      choices:
+        accounts: My accounts
+        new: Create a new account
+        other: Other
+        skip: Don't load
+      debt_on: "Debt on %{date}, %{currency}"
+      operations:
+        one: "%{count} transaction"
+        other: "%{count} transactions"
+      pending:
+        one: "%{count} still pending, comes with the next statement"
+        other: "%{count} still pending, come with the next statement"
+      reasons:
+        contract_date: The contract date matches
+        digits: The last digits of the number match
+        number: Known by its number from an earlier statement
+        only_one: Your only account at this bank in this currency
+        operations:
+          one: "This account already has %{count} of these transactions"
+          other: "This account already has %{count} of these transactions"
+      target_label: "Where to load “%{account}”"

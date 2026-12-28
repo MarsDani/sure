@@ -793,6 +793,17 @@ Rails.application.routes.draw do
     resource :sharing, only: [ :show, :update ], controller: "account_sharings"
   end
 
+  resources :statements, only: %i[index create destroy] do
+    collection do
+      post :import
+      post :read
+    end
+
+    member do
+      patch :undo
+    end
+  end
+
   resources :account_statements, only: %i[index show create update destroy] do
     post :rematch, on: :collection
 

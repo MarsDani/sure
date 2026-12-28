@@ -1,0 +1,45 @@
+<%# locals: (section:, inbox:) %>
+<% target = statement_section_target(section) %>
+<li class="grid grid-cols-1 @2xl:grid-cols-2 gap-3 py-3 first:pt-0 last:pb-0" data-controller="statement-section">
+  <div class="flex items-start gap-3 min-w-0">
+    <%= render DS::FilledIcon.new(variant: :surface, icon: statement_section_icon(section), size: "md") %>
+    <div class="min-w-0">
+      <p class="text-sm font-medium text-primary"><%= section.name %></p>
+      <p class="text-xs text-secondary">
+        <%= t("statements.section.operations", count: section.rows.size) %>
+        <% if section.closing_balance %>
+          · <span class="privacy-sensitive tabular-nums"><%= format_money(Money.new(section.closing_balance, section.currency)) %></span>
+        <% end %>
+        <% if section.skipped_count.positive? %>
+          · <%= t("statements.section.pending", count: section.skipped_count) %>
+        <% end %>
+      </p>
+    </div>
+  </div>
+
+  <div class="space-y-2">
+    <%= select_tag "sections[#{section.id}][target]",
+          statement_section_choices(section, inbox),
+          id: "section_#{section.id}_target",
+          class: "w-full bg-container border border-secondary rounded-lg px-3 py-2 text-sm pr-7 cursor-pointer text-primary focus:outline-hidden focus:ring-0",
+          aria: { label: t("statements.section.target_label", account: section.name) },
+          data: { statement_section_target: "choice", action: "statement-section#update" } %>
+    <% if section.match_reason %>
+      <p class="text-xs text-secondary" data-statement-section-target="reason"><%= statement_section_reason(section) %></p>
+    <% end %>
+
+    <% unless section.balance_known? %>
+      <div class="<%= "hidden" unless target == StatementInbox::NEW_ACCOUNT %>" data-statement-section-target="balance">
+        <label class="flex items-center justify-between gap-3 text-xs text-secondary">
+          <span><%= t("statements.section.#{section.debt? ? "debt" : "balance"}_on", date: format_date(section.period_end_on), currency: section.currency) %></span>
+          <%= number_field_tag "sections[#{section.id}][balance]",
+                section.stated_balance || (section.lowest_possible_balance unless section.debt?),
+                id: "section_#{section.id}_balance",
+                step: "0.01",
+                required: target == StatementInbox::NEW_ACCOUNT,
+                class: "w-36 bg-container border border-secondary rounded-lg px-3 py-2 text-sm text-right text-primary tabular-nums focus:outline-hidden focus:ring-0" %>
+        </label>
+      </div>
+    <% end %>
+  </div>
+</li>

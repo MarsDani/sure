@@ -6,6 +6,7 @@ module PersonalEditionHelper
       personal_nav_item(:overview, root_path, "layout-dashboard"),
       personal_nav_item(:accounts, accounts_path, "wallet", desktop_only: true),
       personal_nav_item(:analytics, analytics_path, "chart-line"),
+      personal_nav_item(:statements, statements_path, "file-up"),
       personal_nav_item(:transactions, transactions_path, "list"),
       personal_nav_item(:plan, plan_path, "target", also: [ budgets_path, goals_path, bills_path ]),
       personal_nav_item(:currencies, currency_views_path, "arrow-left-right", also: [ transfer_chains_path ]),

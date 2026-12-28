@@ -37,7 +37,8 @@
     </div>
   </div>
 
-  <% if can_manage_statements %>
+  <%# A personal edition takes every file on the Statements page. %>
+  <% if can_manage_statements && !personal_edition? %>
     <div class="rounded-xl bg-container-inset p-4">
       <%= styled_form_with url: account_statements_path, scope: :account_statement, multipart: true, class: "space-y-3" do |form| %>
         <%= form.hidden_field :account_id, value: account.id %>

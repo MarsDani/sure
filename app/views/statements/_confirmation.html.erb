@@ -1,0 +1,41 @@
+<%# locals: (statement:, inbox:) %>
+<%= render DS::Card.new(id: dom_id(statement), class: "gap-4") do %>
+  <div class="flex items-start justify-between gap-3">
+    <div class="min-w-0 space-y-1">
+      <h3 class="text-base font-medium text-primary"><%= statement.bank_name %></h3>
+      <p class="text-sm text-secondary"><%= statement_period(statement) %> · <span class="break-all"><%= statement.filename %></span></p>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <% if statement.sections.all?(&:verified?) %>
+        <%= render DS::Pill.new(label: t("statements.confirmation.verified"), tone: :success, marker: false, icon: "check") %>
+      <% end %>
+      <%= link_to statement_path(statement),
+            class: "p-1 rounded-lg hover:bg-surface-hover",
+            data: { turbo_method: :delete, turbo_confirm: statement_removal_confirm.to_data_attribute },
+            aria: { label: t("statements.confirmation.remove", file: statement.filename) } do %>
+        <%= icon("trash-2", size: "sm") %>
+      <% end %>
+    </div>
+  </div>
+
+  <% if statement.statement_import&.failed? %>
+    <%= render DS::Alert.new(variant: :error, title: t("statements.confirmation.failed"), message: statement.statement_import.error) %>
+  <% end %>
+
+  <% routine, others = statement.sections.partition(&:routine?) %>
+  <ul class="divide-y divide-alpha-black-200 theme-dark:divide-alpha-white-200">
+    <% others.each do |section| %>
+      <%= render "statements/section", section: section, inbox: inbox %>
+    <% end %>
+  </ul>
+
+  <% if routine.any? %>
+    <%= render DS::Disclosure.new(title: t("statements.confirmation.routine", count: routine.size), body_class: "mt-3") do %>
+      <ul class="divide-y divide-alpha-black-200 theme-dark:divide-alpha-white-200">
+        <% routine.each do |section| %>
+          <%= render "statements/section", section: section, inbox: inbox %>
+        <% end %>
+      </ul>
+    <% end %>
+  <% end %>
+<% end %>

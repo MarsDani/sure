@@ -1,0 +1,10 @@
+<%# locals: (statement:, note:) %>
+<li class="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
+  <div class="min-w-0">
+    <p class="text-sm font-medium text-primary break-all"><%= statement.bank_name || statement.filename %></p>
+    <p class="text-xs text-secondary">
+      <% if statement.period_start_on && statement.reading_read? %><%= statement_period(statement) %> · <% end %><%= note %>
+    </p>
+  </div>
+  <div class="flex items-center gap-2 shrink-0"><%= yield %></div>
+</li>

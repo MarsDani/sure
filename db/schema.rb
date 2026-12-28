@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_28_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_090000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -47,6 +47,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_100000) do
     t.uuid "account_id"
     t.string "account_last4_hint", limit: 4
     t.string "account_name_hint", limit: 200
+    t.string "bank_key"
+    t.string "bank_name"
     t.bigint "byte_size", null: false
     t.string "checksum", limit: 64, null: false
     t.decimal "closing_balance", precision: 19, scale: 4
@@ -62,6 +64,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_100000) do
     t.decimal "parser_confidence", precision: 5, scale: 4
     t.date "period_end_on"
     t.date "period_start_on"
+    t.string "reading_status"
     t.string "review_status", default: "unmatched", null: false
     t.jsonb "sanitized_parser_output", default: {}, null: false
     t.string "source", default: "manual_upload", null: false
@@ -272,6 +275,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_100000) do
     t.datetime "updated_at", null: false
     t.index ["account_id", "date", "currency"], name: "index_account_balances_on_account_id_date_currency_unique", unique: true
     t.index ["account_id", "date"], name: "index_balances_on_account_id_and_date", order: { date: :desc }
+  end
+
+  create_table "bank_account_numbers", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "account_id"
+    t.string "bank_key", null: false
+    t.datetime "created_at", null: false
+    t.string "currency", null: false
+    t.uuid "family_id", null: false
+    t.string "number", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_bank_account_numbers_on_account_id"
+    t.index ["family_id", "bank_key", "number", "currency"], name: "index_bank_account_numbers_on_family_and_number", unique: true
   end
 
   create_table "binance_accounts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -2721,6 +2736,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_100000) do
     t.index ["name"], name: "index_sso_providers_on_name", unique: true
   end
 
+  create_table "statement_sections", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "account_id"
+    t.uuid "account_statement_id", null: false
+    t.decimal "closing_balance", precision: 19, scale: 4
+    t.datetime "created_at", null: false
+    t.string "currency", null: false
+    t.string "decision", default: "new_account", null: false
+    t.string "kind", null: false
+    t.integer "match_count", default: 0, null: false
+    t.string "match_reason"
+    t.string "name", null: false
+    t.string "number", null: false
+    t.date "opened_on"
+    t.decimal "opening_balance", precision: 19, scale: 4
+    t.date "period_end_on"
+    t.date "period_start_on"
+    t.integer "position", null: false
+    t.jsonb "rows", default: [], null: false
+    t.integer "skipped_count", default: 0, null: false
+    t.decimal "stated_balance", precision: 19, scale: 4
+    t.datetime "updated_at", null: false
+    t.boolean "verified", default: false, null: false
+    t.index ["account_id"], name: "index_statement_sections_on_account_id"
+    t.index ["account_statement_id", "position"], name: "index_statement_sections_on_statement_and_position", unique: true
+  end
+
   create_table "subscriptions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.decimal "amount", precision: 19, scale: 4
     t.boolean "cancel_at_period_end", default: false, null: false
@@ -3191,6 +3232,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_100000) do
   add_foreign_key "akahu_items", "families"
   add_foreign_key "api_keys", "users"
   add_foreign_key "balances", "accounts", on_delete: :cascade
+  add_foreign_key "bank_account_numbers", "accounts", on_delete: :cascade
+  add_foreign_key "bank_account_numbers", "families", on_delete: :cascade
   add_foreign_key "binance_accounts", "binance_items"
   add_foreign_key "binance_items", "families"
   add_foreign_key "brex_accounts", "brex_items"
@@ -3357,6 +3400,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_100000) do
   add_foreign_key "sophtron_accounts", "sophtron_items"
   add_foreign_key "sophtron_items", "families"
   add_foreign_key "sso_audit_logs", "users"
+  add_foreign_key "statement_sections", "account_statements", on_delete: :cascade
+  add_foreign_key "statement_sections", "accounts", on_delete: :nullify
   add_foreign_key "subscriptions", "families"
   add_foreign_key "syncs", "syncs", column: "parent_id"
   add_foreign_key "taggings", "tags"

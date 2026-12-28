@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class AccountStatementsController < ApplicationController
+  before_action :redirect_to_statements, only: %i[index show], if: -> { personal_edition? }
   before_action :set_statement, only: %i[show update destroy link unlink reject]
   before_action :ensure_statement_manager!, only: %i[index create update destroy link unlink reject rematch]
 
@@ -146,6 +147,10 @@ class AccountStatementsController < ApplicationController
   end
 
   private
+    # A personal edition has one page for everything about statements.
+    def redirect_to_statements
+      redirect_to statements_path
+    end
 
     def set_statement
       @statement = Current.family.account_statements

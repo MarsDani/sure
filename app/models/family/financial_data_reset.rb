@@ -120,6 +120,7 @@ class Family::FinancialDataReset
       scope(:taggings).destroy_all
       scope(:family_merchant_associations).delete_all
       scope(:account_statements).destroy_all
+      BankAccountNumber.where(family_id: family.id).delete_all
       scope(:family_exports).destroy_all
       scope(:imports).destroy_all
       scope(:import_sessions).destroy_all

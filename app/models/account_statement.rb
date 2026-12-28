@@ -36,10 +36,18 @@ class AccountStatement < ApplicationRecord
   belongs_to :suggested_account, class_name: "Account", optional: true
 
   has_many :pdf_imports, -> { where(type: "PdfImport").ordered }, class_name: "PdfImport", dependent: :restrict_with_error
+  # What the bank's own layout says is in the file, one entry per account.
+  has_many :sections, -> { order(:position) }, class_name: "StatementSection", dependent: :destroy, inverse_of: :account_statement
+  # Removing the file leaves the operations that came from it.
+  has_one :statement_import, dependent: :nullify
   has_one_attached :original_file, dependent: :purge_later
 
   enum :source, { manual_upload: "manual_upload" }, validate: true, default: "manual_upload"
   enum :upload_status, { stored: "stored", failed: "failed" }, validate: true, default: "stored"
+  # read: a StatementReader recognized the bank. unknown: none did, so the
+  # file is Claude's to read. unreadable: the bank is known but its figures
+  # didn't add up, so nothing may be loaded from it. nil: not looked at yet.
+  enum :reading_status, { read: "read", unknown: "unknown", unreadable: "unreadable" }, prefix: :reading, validate: { allow_nil: true }
   enum :review_status, { unmatched: "unmatched", linked: "linked", rejected: "rejected" }, validate: true, default: "unmatched", scopes: false
 
   monetize :opening_balance, :closing_balance
@@ -78,6 +86,12 @@ class AccountStatement < ApplicationRecord
       Arel.sql("CASE WHEN #{known} THEN account_statements.period_start_on END DESC"),
       created_at: :desc
     )
+  }
+  # What the Statements page may show a user: a file with several accounts is
+  # hidden when one of them is somebody else's private account.
+  scope :readable_by, ->(user) {
+    hidden = StatementSection.where.not(account_id: nil).where.not(account_id: user.accessible_accounts.select(:id))
+    viewable_by(user).where.not(id: hidden.select(:account_statement_id))
   }
   scope :with_account, -> { where.not(account_id: nil) }
   # viewable_by? in SQL, so lists filter before they paginate: a linked

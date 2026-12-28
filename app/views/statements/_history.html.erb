@@ -1,0 +1,59 @@
+<%# locals: (inbox:) %>
+<div class="space-y-6">
+  <% if (pending = inbox.transfers_to_review).positive? && inbox.in_progress.none? %>
+    <%= render DS::Alert.new(variant: :info, title: t("statements.history.transfers", count: pending)) do %>
+      <%= link_to t("statements.history.review"), auto_matches_path, class: "text-sm font-medium underline" %>
+    <% end %>
+  <% end %>
+
+  <%# The form that offers a failed file again is outside the part that refreshes
+      itself, so until the page is reloaded this is the only sign of it. %>
+  <% if turbo_frame_request? && inbox.failed.any? %>
+    <%= render DS::Alert.new(variant: :error, title: t("statements.history.failed", files: inbox.failed.map(&:bank_name).to_sentence)) do %>
+      <%= link_to t("statements.history.retry"), statements_path, class: "text-sm font-medium underline" %>
+    <% end %>
+  <% end %>
+
+  <% if inbox.not_understood.any? %>
+    <section class="space-y-3">
+      <h2 class="text-base font-medium text-primary"><%= t("statements.history.not_understood") %></h2>
+      <%= render DS::Card.new do %>
+        <ul class="divide-y divide-alpha-black-200 theme-dark:divide-alpha-white-200">
+          <% inbox.not_understood.each do |statement| %>
+            <%= render "statements/file", statement: statement, note: t("statements.history.#{statement.reading_status}") do %>
+              <% if (import = statement.pdf_imports.first) %>
+                <%= render DS::Link.new(text: t("statements.history.open"), variant: "outline", size: :sm, href: import_path(import)) %>
+              <% elsif statement.reading_unknown? && !statement.pdf? %>
+                <%= render DS::Link.new(text: t("statements.history.as_table"), variant: "outline", size: :sm, href: new_import_path, frame: :modal) %>
+              <% end %>
+              <%= render DS::Button.new(variant: :icon, icon: "trash-2", href: statement_path(statement), method: :delete,
+                    aria: { label: t("statements.confirmation.remove", file: statement.filename) },
+                    confirm: statement_removal_confirm) %>
+            <% end %>
+          <% end %>
+        </ul>
+      <% end %>
+    </section>
+  <% end %>
+
+  <% if inbox.in_progress.any? || inbox.loaded.any? %>
+    <section class="space-y-3">
+      <h2 class="text-base font-medium text-primary"><%= t("statements.history.loaded") %></h2>
+      <%= render DS::Card.new do %>
+        <ul class="divide-y divide-alpha-black-200 theme-dark:divide-alpha-white-200">
+          <% inbox.in_progress.each do |statement| %>
+            <%= render "statements/file", statement: statement, note: t("statements.history.#{statement.statement_import.status}") do %>
+              <%= icon("loader-circle", size: "sm", class: "animate-spin") %>
+            <% end %>
+          <% end %>
+          <% inbox.loaded.each do |statement| %>
+            <%= render "statements/file", statement: statement, note: statement_outcome(statement) do %>
+              <%= render DS::Button.new(text: t("statements.history.undo"), variant: "outline", size: :sm, href: undo_statement_path(statement), method: :patch,
+                    confirm: statement_undo_confirm) %>
+            <% end %>
+          <% end %>
+        </ul>
+      <% end %>
+    </section>
+  <% end %>
+</div>

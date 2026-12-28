@@ -2,6 +2,7 @@ class ImportsController < ApplicationController
   include SettingsHelper
 
   before_action :set_import, only: %i[show update publish destroy revert apply_template cancel summary]
+  before_action :redirect_statement_import, only: %i[show update publish destroy revert apply_template cancel summary]
   before_action :require_statement_import_permission!, only: %i[update publish destroy revert apply_template cancel]
   before_action :require_writable_import_accounts!, only: %i[publish revert destroy]
   before_action :reject_guest_family_config_import!, except: %i[index new show summary]
@@ -189,6 +190,11 @@ class ImportsController < ApplicationController
     def set_import
       @import = Current.family.imports.includes(:account, :account_statement).find(params[:id])
       raise ActiveRecord::RecordNotFound unless @import.viewable_by?(Current.user)
+    end
+
+    # Everything about these happens on the Statements page.
+    def redirect_statement_import
+      redirect_to statements_path if @import.is_a?(StatementImport)
     end
 
     def import_params

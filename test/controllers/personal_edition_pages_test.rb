@@ -10,7 +10,7 @@ class PersonalEditionPagesTest < ActionDispatch::IntegrationTest
       get root_path
 
       assert_response :ok
-      [ accounts_path, analytics_path, transactions_path, plan_path, currency_views_path, portfolio_path ].each do |path|
+      [ accounts_path, analytics_path, statements_path, transactions_path, plan_path, currency_views_path, portfolio_path ].each do |path|
         assert_select "nav a[href=?]", path
       end
       assert_select "nav a[href=?]", reports_path, count: 0
@@ -20,7 +20,7 @@ class PersonalEditionPagesTest < ActionDispatch::IntegrationTest
 
   test "every section opens" do
     with_personal_edition do
-      [ accounts_path, analytics_path, categories_analytics_path, transactions_path, plan_path, bills_path, goals_path,
+      [ accounts_path, analytics_path, categories_analytics_path, statements_path, transactions_path, plan_path, bills_path, goals_path,
         currency_views_path, transfer_chains_path, portfolio_path, watchlist_path, reports_path, new_account_path ].each do |path|
         get path
         assert_response :ok, path

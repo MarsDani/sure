@@ -24,6 +24,9 @@ class Transfer < ApplicationRecord
   # (or its entry) is deleted, so the surviving leg never keeps a transfer kind
   # without a transfer.
   before_destroy :release_transactions
+  # Ahead of the fee_transactions cascade: a fee read from a statement is an
+  # operation of its own and outlives the match it was attached to.
+  before_destroy :keep_imported_fees, prepend: true
 
   class << self
     # The outflow leg's kind for a transfer into this account. Transfer::Creator,
@@ -236,6 +239,14 @@ class Transfer < ApplicationRecord
   end
 
   private
+    def keep_imported_fees
+      fee_ids = Transaction.joins(:entry).where(transfer_id: id).where.not(entries: { import_id: nil }).pluck(:id)
+      return if fee_ids.empty?
+
+      Transaction.where(id: fee_ids).update_all(transfer_id: nil)
+      fee_transactions.reset
+    end
+
     def contribution_by_default?
       to_account.present? && Transfer.kind_for_account(to_account, from_account: from_account) == "investment_contribution"
     end

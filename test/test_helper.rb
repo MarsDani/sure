@@ -30,6 +30,7 @@ require Rails.root.join("test/support/sql_query_capture").to_s
 require Rails.root.join("test/support/rake_task_test_helper").to_s
 require Rails.root.join("test/support/family_lock_test_helper").to_s
 require Rails.root.join("test/support/secret_key_base_rotation_helper").to_s
+require Rails.root.join("test/support/statement_test_helper").to_s
 require Rails.root.join("test/support/ai_test_helper").to_s
 require Rails.root.join("test/support/ai_legacy_setups").to_s
 require Rails.root.join("test/support/personal_edition_test_helper").to_s

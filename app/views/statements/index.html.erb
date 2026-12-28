@@ -1,0 +1,49 @@
+<div class="@container space-y-6 pb-24">
+  <header class="space-y-1">
+    <h1 class="text-xl lg:text-3xl font-medium text-primary"><%= t(".title") %></h1>
+    <p class="text-sm lg:text-base text-secondary max-w-2xl"><%= t(".subtitle") %></p>
+  </header>
+
+  <%= render "statements/dropzone" %>
+
+  <% if @inbox.unread.any? %>
+    <%= render DS::Alert.new(variant: :info, title: t(".unread.title", count: @inbox.unread.size)) do %>
+      <div class="mt-2">
+        <%= render DS::Button.new(text: t(".unread.action"), href: read_statements_path, method: :post, size: :sm, data: { turbo_submits_with: t(".unread.working") }) %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <% if @inbox.to_confirm.any? %>
+    <section class="space-y-3">
+      <div class="space-y-1">
+        <h2 class="text-base font-medium text-primary"><%= t(".confirm.title") %></h2>
+        <p class="text-sm text-secondary max-w-2xl"><%= t(".confirm.description") %></p>
+      </div>
+
+      <%= form_with url: import_statements_path, class: "space-y-4" do %>
+        <% @inbox.to_confirm.each do |statement| %>
+          <%= render "statements/confirmation", statement: statement, inbox: @inbox %>
+        <% end %>
+        <%= render DS::Button.new(
+              text: t(".confirm.submit", count: @inbox.to_confirm.sum { |statement| statement.sections.sum { |section| section.rows.size } }),
+              icon: "download",
+              type: "submit",
+              data: { turbo_submits_with: t(".confirm.working") }
+            ) %>
+      <% end %>
+    </section>
+  <% end %>
+
+  <%# Refreshes by itself while files load. The form above stays out of it, so
+      half-made choices are never overwritten. %>
+  <%= turbo_frame_tag "statement_history",
+        target: "_top",
+        data: @inbox.in_progress.any? ? { controller: "polling", polling_url_value: statements_path, polling_interval_value: 2000 } : {} do %>
+    <%= render "statements/history", inbox: @inbox %>
+  <% end %>
+
+  <% if @inbox.empty? %>
+    <%= render DS::EmptyState.new(icon: "file-up", title: t(".empty.title"), description: t(".empty.description")) %>
+  <% end %>
+</div>

@@ -40,6 +40,8 @@ class Import < ApplicationRecord
   DOCUMENT_TYPES = %w[bank_statement credit_card_statement investment_statement financial_document contract other].freeze
 
   TYPES = %w[TransactionImport TradeImport AccountImport MintImport ActualImport YnabImport MonarchImport CategoryImport RuleImport MerchantImport PdfImport QifImport SureImport].freeze
+  # Only ever started by the app itself, so not offered as a choice.
+  INTERNAL_TYPES = %w[StatementImport].freeze
   # Imports that write family-wide configuration (categories, tags, rules,
   # merchants), which guests may view but not change.
   FAMILY_CONFIG_TYPES = %w[CategoryImport MerchantImport RuleImport SureImport MonarchImport].freeze
@@ -100,7 +102,7 @@ class Import < ApplicationRecord
     failed: "failed"
   }, validate: true, default: "pending"
 
-  validates :type, inclusion: { in: TYPES }
+  validates :type, inclusion: { in: TYPES + INTERNAL_TYPES }
   validates :amount_type_strategy, inclusion: { in: AMOUNT_TYPE_STRATEGIES }
   validates :col_sep, inclusion: { in: SEPARATORS.map(&:last) }
   validates :signage_convention, inclusion: { in: SIGNAGE_CONVENTIONS }, allow_nil: true

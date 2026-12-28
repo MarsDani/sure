@@ -1,0 +1,15 @@
+<%# Choosing or dropping files is the whole action: there is no button to press after. %>
+<%= form_with url: statements_path, multipart: true, data: { controller: "statement-drop", action: "dragover->statement-drop#over dragleave->statement-drop#leave drop->statement-drop#drop" } do |form| %>
+  <label data-statement-drop-target="zone"
+         class="flex flex-col items-center justify-center gap-2 px-4 py-10 text-center rounded-xl border border-dashed border-primary bg-container cursor-pointer hover:bg-surface-hover focus-within:ring-2 focus-within:ring-alpha-black-300">
+    <%= icon("file-up", size: "lg") %>
+    <span class="text-sm font-medium text-primary" data-statement-drop-target="label" data-working="<%= t("statements.dropzone.working") %>"><%= t("statements.dropzone.label") %></span>
+    <span class="text-xs text-secondary"><%= t("statements.dropzone.hint", max_size: AccountStatement::MAX_FILE_SIZE / 1.megabyte) %></span>
+    <%= form.file_field "statements[files][]",
+          id: "statement_files",
+          multiple: true,
+          accept: AccountStatement::ACCEPTED_FILE_EXTENSIONS.join(","),
+          class: "sr-only",
+          data: { statement_drop_target: "input", action: "change->statement-drop#send" } %>
+  </label>
+<% end %>
