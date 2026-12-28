@@ -9,6 +9,9 @@
 # Not a segmented donut — that's the `donut-chart` Stimulus controller's job
 # (budget/dashboard breakdowns, and the goals/show ring). This is the simple
 # "X% of one thing" ring.
+#
+# `color:` replaces the tone where the color says which thing it is, such as a
+# category. A block renders in the middle instead of the percentage.
 class DS::ProgressRing < DesignSystemComponent
   TONES = {
     success: "var(--color-success)",
@@ -25,11 +28,12 @@ class DS::ProgressRing < DesignSystemComponent
 
   attr_reader :size, :stroke_width, :label, :show_percent
 
-  def initialize(percent:, size: 64, stroke_width: 6, tone: :neutral, label: nil, show_percent: true, track: DEFAULT_TRACK)
+  def initialize(percent:, size: 64, stroke_width: 6, tone: :neutral, color: nil, label: nil, show_percent: true, track: DEFAULT_TRACK)
     @percent = percent
     @size = size
     @stroke_width = stroke_width
     @tone = tone.to_sym
+    @color = color
     @label = label
     @show_percent = show_percent
     @track = track
@@ -40,7 +44,7 @@ class DS::ProgressRing < DesignSystemComponent
   end
 
   def stroke_color
-    TONES.fetch(@tone, TONES[:neutral])
+    @color.presence || TONES.fetch(@tone, TONES[:neutral])
   end
 
   def track_color

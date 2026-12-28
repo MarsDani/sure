@@ -42,4 +42,13 @@ class DS::ProgressRingTest < ViewComponent::TestCase
     full = DS::ProgressRing.new(percent: 100)
     assert_in_delta 0.0, full.dash_offset, 0.001
   end
+
+  test "a color replaces the tone and a block replaces the percentage" do
+    ring = DS::ProgressRing.new(percent: 40, tone: :destructive, color: "#007AFF")
+    assert_equal "#007AFF", ring.stroke_color
+
+    render_inline(ring) { "icon" }
+    assert_text "icon"
+    assert_no_text "40%"
+  end
 end

@@ -362,6 +362,16 @@ class Budget < ApplicationRecord
       .first(limit)
   end
 
+  # The categories the budget rings show: top-level ones with a limit or with
+  # spending, closest to their limit first. A parent counts its subcategories.
+  # Uncategorized only appears once something was spent there; until then its
+  # "limit" is just what nobody has allocated.
+  def ring_budget_categories
+    donut_budget_categories
+      .select { |bc| bc.budgeted? || bc.actual_spending.to_d.positive? }
+      .sort_by { |bc| [ -bc.percent_of_budget_spent.to_f, bc.category.display_name ] }
+  end
+
   def previous_budget_param
     previous_date = start_date - 1.month
     return nil unless self.class.budget_date_valid?(previous_date, family: family)

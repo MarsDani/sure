@@ -68,25 +68,8 @@
       <div class="flex-1">
         <% top_budget_categories.each_with_index do |budget_category, index| %>
           <div class="flex items-center gap-3 py-2.5 <%= "border-b border-divider" unless index == top_budget_categories.size - 1 %>">
-            <div class="w-7 h-7 shrink-0 rounded-full flex items-center justify-center"
-                 style="background-color: color-mix(in oklab, <%= budget_category.category.color %> 10%, transparent); color: <%= budget_category.category.color %>;">
-              <% if budget_category.category.lucide_icon %>
-                <%= icon(budget_category.category.lucide_icon, size: "sm", color: "current") %>
-              <% else %>
-                <%= render DS::FilledIcon.new(
-                  variant: :text,
-                  hex_color: budget_category.category.color,
-                  text: budget_category.category.name,
-                  size: "sm",
-                  rounded: true
-                ) %>
-              <% end %>
-            </div>
+            <%= render "budget_categories/ring", budget_category: budget_category, size: 36, stroke_width: 4, icon_size: "sm" %>
             <span class="flex-1 min-w-0 text-sm text-primary truncate"><%= budget_category.category.name %></span>
-            <div class="hidden @sm:block w-24 shrink-0 h-1 bg-container-inset rounded-full overflow-hidden">
-              <% bar_color = budget_category.over_budget? ? "bg-destructive" : (budget_category.near_limit? ? "bg-warning" : "bg-success") %>
-              <div class="h-full <%= bar_color %> rounded-full" style="inline-size: <%= budget_category.bar_width_percent %>%"></div>
-            </div>
             <span class="shrink-0 text-xs tabular-nums text-primary privacy-sensitive">
               <%= format_money(budget_category.actual_spending_money) %><span class="text-subdued">/<%= format_money(budget_category.budgeted_spending_money) %></span>
             </span>

@@ -1,0 +1,10 @@
+---
+ru:
+  budgets:
+    category_rings:
+      title: Кольца бюджета
+      hint: 'Полное кольцо: лимит потрачен. Красное: лимит превышен.'
+      of_limit: из %{amount}
+      left: Осталось %{amount} · %{percent} %
+      over: Перерасход %{amount} · %{percent} %
+      no_limit: Лимит не задан

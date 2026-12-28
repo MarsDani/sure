@@ -411,23 +411,6 @@ class BudgetCategory < ApplicationRecord
     }
   end
 
-  def to_donut_segments_json
-    unused_segment_id = "unused"
-    overage_segment_id = "overage"
-
-    return [ { color: "var(--budget-unallocated-fill)", amount: 1, id: unused_segment_id } ] unless actual_spending > 0
-
-    segments = [ { color: category.color, amount: actual_spending, id: id } ]
-
-    if available_to_spend.negative?
-      segments.push({ color: "var(--color-destructive)", amount: available_to_spend.abs, id: overage_segment_id })
-    else
-      segments.push({ color: "var(--budget-unallocated-fill)", amount: available_to_spend, id: unused_segment_id })
-    end
-
-    segments
-  end
-
   def siblings
     budget.budget_categories.select { |bc| bc.category.parent_id == category.parent_id && bc.id != id }
   end

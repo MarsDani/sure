@@ -1,0 +1,14 @@
+<%# locals: (budget_category:, size: 88, stroke_width: 8, icon_size: "md") %>
+<%# Category color while within the limit, red once past it. The figures beside
+    the ring say the same in words, so color never carries it alone. %>
+<% category = budget_category.category %>
+<%= render DS::ProgressRing.new(
+      percent: budget_category.percent_of_budget_spent.to_f,
+      size: size,
+      stroke_width: stroke_width,
+      tone: :destructive,
+      track: "var(--color-surface-inset)",
+      color: (category.color unless budget_category.over_budget?)
+    ) do %>
+  <span style="color: <%= category.color %>"><%= icon(category.lucide_icon.presence || "shapes", size: icon_size, color: "current") %></span>
+<% end %>

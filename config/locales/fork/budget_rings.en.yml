@@ -1,0 +1,10 @@
+---
+en:
+  budgets:
+    category_rings:
+      title: Budget rings
+      hint: A full ring means the limit is spent. Red means it is exceeded.
+      of_limit: of %{amount}
+      left: '%{amount} left · %{percent}%'
+      over: '%{amount} over · %{percent}%'
+      no_limit: No limit set

@@ -18,9 +18,8 @@
     </div>
 
     <% if @budget_category.budget.initialized? %>
-      <div class="ml-auto w-10 h-10">
-        <%= render "budget_categories/budget_category_donut",
-                    budget_category: @budget_category %>
+      <div class="ml-auto">
+        <%= render "budget_categories/ring", budget_category: @budget_category, size: 40, stroke_width: 4, icon_size: "sm" %>
       </div>
     <% end %>
   <% end %>

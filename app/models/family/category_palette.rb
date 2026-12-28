@@ -3,7 +3,8 @@
 # with the most transactions get the strongest colors; subcategories follow
 # their parent (Category#propagate_color_to_subcategories).
 class Family::CategoryPalette
-  COLORS = %w[#007AFF #FF9500 #34C759 #AF52DE #FF2D55 #5AC8FA #FFCC00 #8E8E93].freeze
+  # No red or pink: rings and bars turn red when a limit is exceeded.
+  COLORS = %w[#007AFF #FF9500 #34C759 #AF52DE #30B0C7 #5AC8FA #FFCC00 #8E8E93].freeze
 
   attr_reader :family
 

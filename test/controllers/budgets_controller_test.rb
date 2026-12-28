@@ -21,6 +21,26 @@ class BudgetsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "each category has a ring that is red only past its limit" do
+    budget = budgets(:one)
+    budget.update!(budgeted_spending: 1_000, expected_income: 2_000)
+    limits = { "Ring calm" => 200, "Ring over" => 50, "Ring unlimited" => 0 }.map do |name, limit|
+      category = budget.family.categories.create!(name: name, color: "#4da568", lucide_icon: "car")
+      create_transaction(account: accounts(:depository), date: budget.start_date, amount: 100, category: category)
+      budget.budget_categories.create!(category: category, budgeted_spending: limit, currency: "USD")
+    end
+
+    get budget_url(budget)
+
+    assert_response :success
+    cells = css_select("[data-testid=budget-rings] li").index_by { |cell| cell.css("p").first.text.strip }
+    strokes = limits.map { |bc| cells.fetch(bc.name).css("circle").last["stroke"] }
+    assert_equal [ "#4da568", "var(--color-destructive)", "var(--color-destructive)" ], strokes
+    assert_match(/\$100 left · 50%/, cells.fetch("Ring calm").text.squish)
+    assert_match(/\$50 over · 200%/, cells.fetch("Ring over").text.squish)
+    assert_match I18n.t("budgets.category_rings.no_limit"), cells.fetch("Ring unlimited").text
+  end
+
   test "show renders when the budget has spending but no expected income" do
     budgets(:one).update!(budgeted_spending: 4000, expected_income: nil)
 

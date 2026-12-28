@@ -1,0 +1,30 @@
+<%# locals: (budget:) %>
+<% rings = budget.ring_budget_categories %>
+<% if rings.any? %>
+  <section class="@container bg-container rounded-xl shadow-border-xs p-4 space-y-4" data-testid="budget-rings">
+    <div class="space-y-1">
+      <h2 class="text-lg font-medium text-primary"><%= t(".title") %></h2>
+      <p class="text-sm text-secondary"><%= t(".hint") %></p>
+    </div>
+
+    <ul class="grid grid-cols-2 @lg:grid-cols-3 @3xl:grid-cols-4 @5xl:grid-cols-6 gap-2">
+      <% rings.each do |budget_category| %>
+        <li>
+          <%= link_to budget_budget_category_path(budget, budget_category, **budget_owner_query),
+                class: "h-full flex flex-col items-center gap-2 p-3 rounded-lg text-center hover:bg-container-hover transition-colors focus-ring",
+                data: { turbo_frame: "drawer" } do %>
+            <%= render "budget_categories/ring", budget_category: budget_category %>
+            <div class="w-full min-w-0">
+              <p class="text-sm font-medium text-primary truncate"><%= budget_category.category.display_name %></p>
+              <p class="text-xs text-secondary tabular-nums privacy-sensitive">
+                <%= format_money(budget_category.actual_spending_money, precision: 0) %>
+                <% if budget_category.budgeted? %><%= t(".of_limit", amount: format_money(budget_ring_limit(budget_category), precision: 0)) %><% end %>
+              </p>
+              <p class="text-xs font-medium tabular-nums <%= budget_ring_tone(budget_category) %>"><%= budget_ring_status(budget_category) %></p>
+            </div>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

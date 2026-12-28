@@ -11,7 +11,9 @@
             stroke-dashoffset="<%= dash_offset %>"
             transform="rotate(-90 <%= center %> <%= center %>)" />
   </svg>
-  <% if show_percent %>
+  <% if content? %>
+    <div class="absolute inset-0 flex items-center justify-center" aria-hidden="true"><%= content %></div>
+  <% elsif show_percent %>
     <div class="absolute inset-0 flex items-center justify-center font-medium text-primary tabular-nums"
          style="font-size: <%= percent_font_px %>px;" aria-hidden="true">
       <%= clamped_percent %>%

@@ -21,6 +21,28 @@ module BudgetsHelper
     @budget_categories_view_state[budget.object_id] ||= build_budget_categories_view_state(budget)
   end
 
+  # Everything there is to spend in the category, carry-over included, so the
+  # spent, limit and left figures under a ring always add up.
+  def budget_ring_limit(budget_category)
+    budget_category.actual_spending_money + budget_category.available_to_spend_money
+  end
+
+  def budget_ring_status(budget_category)
+    return t("budgets.category_rings.no_limit") unless budget_category.budgeted?
+
+    t(
+      "budgets.category_rings.#{budget_category.over_budget? ? "over" : "left"}",
+      amount: format_money(budget_category.available_to_spend_money.abs, precision: 0),
+      percent: budget_category.percent_of_budget_spent.to_f.round
+    )
+  end
+
+  def budget_ring_tone(budget_category)
+    return "text-destructive" if budget_category.over_budget?
+
+    budget_category.near_limit? ? "text-warning" : "text-secondary"
+  end
+
   private
 
     def build_budget_categories_view_state(budget)
