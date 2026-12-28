@@ -21,6 +21,12 @@ class StatementsControllerTest < ActionDispatch::IntegrationTest
     assert_select "input[type=number][name$='[balance]']", count: 3
   end
 
+  test "the file field sends its files where the upload looks for them" do
+    get statements_url
+
+    assert_select "input[type=file][multiple][name=?]", "statements[files][]"
+  end
+
   test "loads what was confirmed" do
     upload alfa_workbook, "alfa.xlsx"
     statement = AccountStatement.order(:created_at).last
