@@ -1,0 +1,7 @@
+---
+en:
+  models:
+    category:
+      known:
+        delivery: Delivery
+        tobacco: Tobacco

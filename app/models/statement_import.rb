@@ -3,8 +3,6 @@
 # takes the whole file back.
 class StatementImport < Import
   AlreadyLoadedError = Class.new(StandardError)
-  # A model call names categories for this many operations at a time.
-  CATEGORIZE_BATCH = 25
 
   class << self
     # @param user [User] owns the accounts the statement brings
@@ -51,7 +49,7 @@ class StatementImport < Import
 
   def publish
     super
-    categorize_the_rest if complete?
+    RecategorizeJob.perform_later(family) if complete?
   end
 
   def import!
@@ -106,15 +104,6 @@ class StatementImport < Import
     # A file about one account belongs on that account's page too.
     def link_statement(accounts)
       account_statement.link_to_account!(accounts.first) if account_statement.sections.one? && accounts.one?
-    end
-
-    def categorize_the_rest
-      return unless Ai.available?(:categorize, family: family)
-
-      left = Transaction.joins(:entry).where(entries: { import_id: id }, category_id: nil, kind: "standard")
-      left.pluck(:id).each_slice(CATEGORIZE_BATCH) do |ids|
-        AutoCategorizeJob.perform_later(family, transaction_ids: ids)
-      end
     end
 
     # Marks this file left on operations it did not create, and the starting

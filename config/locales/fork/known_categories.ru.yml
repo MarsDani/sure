@@ -1,0 +1,7 @@
+---
+ru:
+  models:
+    category:
+      known:
+        delivery: Доставка
+        tobacco: Табак

@@ -162,7 +162,7 @@ class StatementImport::Ledger
       now = Time.current
       transactions = rows.map do |row|
         Transaction.new(
-          category: categories[row.category_key],
+          category: categories.fetch(Category::KnownMerchants.key_for(row.name) || row.category_key),
           kind: StatementReader::Row::OWN_CHANNELS.include?(row.channel) ? "funds_movement" : "standard",
           extra: { "statement" => facts(row) },
           entry: Entry.new(
@@ -208,13 +208,7 @@ class StatementImport::Ledger
     end
 
     def categories
-      @categories ||= begin
-        by_name = family.categories.index_by { |category| category.name.downcase }
-        Hash.new do |found, key|
-          found[key] = key && LanguagesHelper::SUPPORTED_LOCALES.lazy
-            .filter_map { |locale| by_name[I18n.t("models.category.defaults.#{key}", locale: locale).downcase] }.first
-        end
-      end
+      @categories ||= Category::Directory.new(family)
     end
 
     # The bank's closing figure settles the balance. Without one, operations
