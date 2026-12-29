@@ -31,9 +31,9 @@
     <% unless section.balance_known? %>
       <div class="<%= "hidden" unless target == StatementInbox::NEW_ACCOUNT %>" data-statement-section-target="balance">
         <label class="flex items-center justify-between gap-3 text-xs text-secondary">
-          <span><%= t("statements.section.#{section.debt? ? "debt" : "balance"}_on", date: format_date(section.period_end_on), currency: section.currency) %></span>
+          <span><%= t("statements.section.#{section.debt? ? "debt" : "balance"}_on", date: statement_date(section.period_end_on), currency: section.currency) %></span>
           <%= number_field_tag "sections[#{section.id}][balance]",
-                section.stated_balance || (section.lowest_possible_balance unless section.debt?),
+                (section.stated_balance || (section.lowest_possible_balance unless section.debt?))&.then { |amount| "%.2f" % amount },
                 id: "section_#{section.id}_balance",
                 step: "0.01",
                 required: target == StatementInbox::NEW_ACCOUNT,

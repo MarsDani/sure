@@ -14,13 +14,14 @@ class StatementImportTest < ActiveSupport::TestCase
     load_everything(statement, balances: { SALARY => "8849.5" })
 
     salary, service, loan = statement.sections.reload.map(&:account)
+    assert_equal salary, service, "the account that only collects the payments isn't kept"
     assert_equal BigDecimal("0"), opening_of(salary)
-    assert_equal 4, salary.entries.where(entryable_type: "Transaction").count
-    assert_equal "loan_payment", service.entries.find_by(amount: 600).entryable.kind
+    assert_equal [ -20_000, BigDecimal("250.5"), 400, 600, 9900 ], salary.entries.where(entryable_type: "Transaction").pluck(:amount).sort
+    assert_equal "loan_payment", salary.entries.find_by(amount: 600).entryable.kind
     assert_equal BigDecimal("1600"), opening_of(loan), "1000 are still owed after the 600 repaid"
 
-    assert_equal 2, Transfer.confirmed.where(inflow_transaction_id: transaction_ids(service, loan)).count
-    assert_equal 2, statement.statement_import.outcome["linked"]
+    assert_equal 1, Transfer.confirmed.where(inflow_transaction_id: transaction_ids(loan)).count
+    assert_equal 1, statement.statement_import.outcome["linked"]
   end
 
   test "money sent to an account elsewhere is no spending" do
@@ -62,6 +63,21 @@ class StatementImportTest < ActiveSupport::TestCase
     load_everything(statement, balances: { SALARY => "8849.5" })
 
     assert_equal BigDecimal("1600"), opening_of(account), "the 600 repaid before are part of today's 1000"
+  end
+
+  test "a movement within the account that was recorded before stops counting as spending" do
+    account = existing_account("Зарплатный счет", Depository.new, "RUB", 5000)
+    old = account.entries.create!(date: Date.new(2026, 3, 9), amount: 1000, currency: "RUB", name: "old", entryable: Transaction.new)
+    statement = recognized(alfa_workbook, "alfa.xlsx")
+    assert statement.sections.first.matched_by_name?
+
+    load_everything(statement)
+
+    assert_equal "funds_movement", old.entryable.reload.kind
+    assert_equal 0, account.entries.where(date: old.date).sum(:amount), "the other half came with it"
+
+    statement.statement_import.reload.revert
+    assert_equal "standard", old.entryable.reload.kind
   end
 
   test "undoing removes what the file brought and restores the starting balance" do

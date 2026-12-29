@@ -9,8 +9,8 @@ en:
         button: Remove
         title: Remove this file?
       routine:
-        one: "%{count} more account that only serves a loan is created by itself"
-        other: "%{count} more accounts that only serve loans are created by themselves"
+        one: "%{count} of the bank's service accounts isn't kept separately"
+        other: "%{count} of the bank's service accounts aren't kept separately"
       verified: Matches the bank
     create:
       duplicates:
@@ -86,6 +86,7 @@ en:
       balance_on: "Balance on %{date}, %{currency}"
       choices:
         accounts: My accounts
+        main: "Together with “%{account}”"
         new: Create a new account
         other: Other
         skip: Don't load
@@ -97,8 +98,11 @@ en:
         one: "%{count} still pending, comes with the next statement"
         other: "%{count} still pending, come with the next statement"
       reasons:
+        amount: The loan's sum matches
+        close_date: The contract date is close, please check
         contract_date: The contract date matches
         digits: The last digits of the number match
+        name: The name matches
         number: Known by its number from an earlier statement
         only_one: Your only account at this bank in this currency
         operations:

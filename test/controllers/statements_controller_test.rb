@@ -18,7 +18,7 @@ class StatementsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h3", text: "Альфа-Банк"
     assert_select "select[name^='sections']", count: 3
-    assert_select "input[type=number][name$='[balance]']", count: 3
+    assert_select "option[selected][value=?]", StatementInbox::MAIN_ACCOUNT, count: 1
   end
 
   test "the file field sends its files where the upload looks for them" do
@@ -31,7 +31,7 @@ class StatementsControllerTest < ActionDispatch::IntegrationTest
     upload alfa_workbook, "alfa.xlsx"
     statement = AccountStatement.order(:created_at).last
 
-    assert_difference -> { @user.family.accounts.count }, 2 do
+    assert_difference -> { @user.family.accounts.count }, 1 do
       perform_enqueued_jobs(only: ImportJob) do
         post import_statements_url, params: { sections: answers(statement, "AB12" => { target: "skip" }) }
       end
@@ -109,7 +109,7 @@ class StatementsControllerTest < ActionDispatch::IntegrationTest
 
     def answers(statement, overrides = {})
       statement.sections.to_h do |section|
-        [ section.id, overrides.fetch(section.number, { target: "new", balance: "1000" }) ]
+        [ section.id, overrides.fetch(section.number, { target: section.joined? ? "main" : "new", balance: "1000" }) ]
       end
     end
 end

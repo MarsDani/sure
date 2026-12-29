@@ -15,7 +15,7 @@ class StatementImport < Import
 
         (existing || statement.family.imports.build(type: name, account_statement: statement)).tap do |record|
           record.assign_attributes(status: :pending, error: nil, summary: { "owner_id" => user.id })
-          record.rows_count = statement.sections.reject(&:ignored?).sum { |section| section.rows.size }
+          record.rows_count = statement.sections.reject(&:skipped?).sum { |section| section.rows.size }
           record.save!
         end
       end
@@ -40,7 +40,7 @@ class StatementImport < Import
   end
 
   def sections
-    account_statement.sections.reject(&:ignored?)
+    account_statement.sections.reject(&:skipped?)
   end
 
   # What came of the file: operations added, already on the accounts, and
@@ -60,7 +60,7 @@ class StatementImport < Import
       # two operations.
       family.lock!("FOR NO KEY UPDATE")
 
-      ledgers = sections.map { |section| Ledger.new(self, section).tap(&:write) }
+      ledgers = section_groups.map { |lead, group| Ledger.new(self, lead, group).tap(&:write) }
       remember_numbers
       linker = TransferLinker.new(family, period: account_statement.period_start_on..account_statement.period_end_on)
       linker.link
@@ -72,6 +72,7 @@ class StatementImport < Import
           "recorded" => ledgers.sum(&:recorded),
           "linked" => linker.confirmed,
           "unsure" => linker.unsure,
+          "kinds" => ledgers.flat_map(&:reclassified),
           "openings" => ledgers.filter_map(&:previous_opening).to_h
         )
       )
@@ -83,11 +84,22 @@ class StatementImport < Import
   end
 
   private
+    # Sections that end up on one account are written together, so that money
+    # moved between them doesn't show up as money coming and going.
+    # @return [Array<Array(StatementSection, Array<StatementSection>)>] the
+    #   section that stands for the account, and all of them
+    def section_groups
+      sections.group_by do |section|
+        target = section.joined? ? section.main_section : section
+        target.existing? ? target.account_id : target.id
+      end.values.map { |group| [ group.reject(&:joined?).min_by { |section| section.auxiliary? ? 1 : 0 }, group ] }
+    end
+
     def remember_numbers
       account_statement.sections.each do |section|
         family.bank_account_numbers
           .find_or_initialize_by(bank_key: account_statement.bank_key, number: section.number, currency: section.currency)
-          .update!(account: section.ignored? ? nil : section.account)
+          .update!(account: section.skipped? ? nil : section.account)
       end
     end
 
@@ -110,6 +122,8 @@ class StatementImport < Import
     def revert_derived_state!
       Entry.reconciled_by_statement(account_statement).update_all(reconciled_at: nil, reconciled_by_statement_id: nil) if account_statement
       account_statement&.unlink! if account_statement&.account
+
+      Transaction.where(id: summary.fetch("kinds", []), kind: "funds_movement").update_all(kind: "standard")
 
       summary.fetch("openings", {}).each do |account_id, (balance, date)|
         account = family.accounts.find_by(id: account_id)

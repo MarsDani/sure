@@ -66,6 +66,7 @@ class AccountStatement::Recognition
         opening_balance: section.opening,
         closing_balance: section.closing,
         verified: section.verified?,
+        auxiliary: section.auxiliary,
         skipped_count: section.skipped,
         rows: section.rows.map(&:to_h)
       )

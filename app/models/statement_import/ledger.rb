@@ -1,15 +1,19 @@
-# Writes one account of a statement: finds or creates the account, adds the
-# operations it doesn't have yet and leaves it with the bank's balance.
+# Writes one of the user's accounts from a statement: creates it if need be,
+# adds the operations it doesn't have yet and leaves it with the bank's
+# balance. Several accounts of the bank may go to it; `section` is the one that
+# stands for them.
 class StatementImport::Ledger
   # Another source may date the same operation by its processing day.
   MATCH_WINDOW = 3.days
 
-  attr_reader :import, :section, :added, :recorded, :previous_opening
+  attr_reader :import, :section, :group, :added, :recorded, :previous_opening, :reclassified
 
-  def initialize(import, section)
+  def initialize(import, section, group = [ section ])
     @import = import
     @section = section
+    @group = group
     @added = @recorded = 0
+    @reclassified = []
   end
 
   def account = section.account
@@ -17,8 +21,9 @@ class StatementImport::Ledger
   def write
     if section.new_account?
       open_account
-      add(section.operations)
+      add(outside_operations)
     else
+      share_account
       known_on = balance_known_on
       fresh, matched = compare
       add(fresh)
@@ -44,9 +49,48 @@ class StatementImport::Ledger
         accountable: accountable,
         import: import
       )
-      first_day = [ section.period_start_on, section.operations.map(&:date).min ].compact.min
-      set_opening(account, balance - section.balance_change, first_day.prev_day)
+      first_day = [ period.begin, operations.map(&:date).min ].compact.min
+      set_opening(account, balance - balance_change(outside_operations), first_day.prev_day)
       section.update!(account: account)
+      share_account
+    end
+
+    def share_account
+      group.each { |other| other.update!(account: section.account) unless other == section }
+    end
+
+    def operations
+      @operations ||= group.flat_map(&:operations)
+    end
+
+    # Money moved between the accounts written together. On one account it
+    # neither comes nor goes.
+    # @return [Array<Array(Row, Row)>]
+    def internal
+      @internal ||= begin
+        own = group.flat_map { |member| member.operations.select { |row| row.channel == "own" }.map { |row| [ member, row ] } }
+        incoming, outgoing = own.partition { |_member, row| row.amount.positive? }
+
+        outgoing.filter_map do |member, row|
+          index = incoming.index { |other, candidate| other != member && candidate.amount == -row.amount && candidate.date == row.date }
+          [ row, incoming.delete_at(index).last ] if index
+        end
+      end
+    end
+
+    def outside_operations
+      @outside_operations ||= operations - internal.flatten
+    end
+
+    def balance_change(rows)
+      total = rows.sum(BigDecimal("0"), &:amount)
+      section.debt? ? -total : total
+    end
+
+    def closing_balance
+      return unless group.all?(&:closing_balance)
+
+      group.sum(BigDecimal("0"), &:closing_balance) * (section.debt? ? -1 : 1)
     end
 
     def accountable
@@ -59,21 +103,27 @@ class StatementImport::Ledger
     # coffees on one day stay two. Entries from elsewhere get a second look a few
     # days around, but only inside the file's period: an equal payment just
     # before it belongs to the previous statement.
+    #
+    # Of an internal movement only what is there already counts: if one side
+    # is, the other joins it, and otherwise neither is needed.
     def compare
       pool = candidates.group_by { |entry| [ entry.amount, entry.currency ] }
       matched = {}
 
-      [ method(:same_day), method(:about_same_day) ].each do |rule|
-        section.operations.each do |row|
-          next if matched.key?(row)
+      [ outside_operations, internal.flatten ].each do |rows|
+        [ method(:same_day), method(:about_same_day) ].each do |rule|
+          rows.each do |row|
+            next if matched.key?(row)
 
-          options = pool.fetch([ -row.amount, section.currency ], [])
-          found = rule.call(options, row)
-          matched[row] = options.delete(found) if found
+            options = pool.fetch([ -row.amount, section.currency ], [])
+            found = rule.call(options, row)
+            matched[row] = options.delete(found) if found
+          end
         end
       end
 
-      [ section.operations.reject { |row| matched.key?(row) }, matched ]
+      halves = internal.select { |pair| pair.one? { |row| matched.key?(row) } }.flatten
+      [ (outside_operations + halves).reject { |row| matched.key?(row) }, matched ]
     end
 
     def same_day(entries, row)
@@ -105,7 +155,7 @@ class StatementImport::Ledger
     end
 
     def period
-      section.period_start_on..section.period_end_on
+      group.map(&:period_start_on).min..group.map(&:period_end_on).max
     end
 
     def add(rows)
@@ -144,9 +194,17 @@ class StatementImport::Ledger
       matched.each do |row, entry|
         entry.entryable.update_columns(extra: entry.entryable.extra.to_h.merge("statement" => statement_data(entry).merge(facts(row).except("date"))))
       end
+      reclassify(internal.flatten.filter_map { |row| matched[row] })
       Entry.where(id: matched.values.map(&:id), reconciled_at: nil)
         .update_all(reconciled_at: Time.current, reconciled_by_statement_id: import.account_statement_id)
       @recorded = matched.size
+    end
+
+    # A movement within the account was no spending or income after all.
+    def reclassify(entries)
+      ids = entries.reject(&:user_modified?).map(&:entryable_id)
+      @reclassified = Transaction.where(id: ids, kind: "standard").pluck(:id)
+      Transaction.where(id: @reclassified).update_all(kind: "funds_movement")
     end
 
     def categories
@@ -165,8 +223,8 @@ class StatementImport::Ledger
     def settle_balance(fresh, known_on)
       counted_until = open_before_first_entry
 
-      if section.closing_balance
-        missing = section.final_balance - balance_on(period.end)
+      if closing_balance
+        missing = closing_balance - balance_on(period.end)
         return if missing.zero?
 
         # A starting balance alone was only ever an estimate, so it gives way.
@@ -174,7 +232,7 @@ class StatementImport::Ledger
         if known_on
           set_opening(account, opening.opening_balance + missing, opening.opening_date)
         else
-          record_balance(section.final_balance, period.end)
+          record_balance(closing_balance, period.end)
         end
       elsif known_on
         earlier = fresh.select { |row| row.date <= known_on && (counted_until.nil? || row.date > counted_until) }.sum(BigDecimal("0"), &:amount)
@@ -190,7 +248,7 @@ class StatementImport::Ledger
 
       loaded = StatementSection.joins(account_statement: :statement_import)
         .where(account_id: account.id, imports: { status: "complete" })
-        .where.not(id: section.id)
+        .where.not(id: group.map(&:id))
         .maximum(:period_end_on)
       loaded || account.created_at.to_date
     end

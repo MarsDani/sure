@@ -8,16 +8,19 @@ class StatementSection < ApplicationRecord
   belongs_to :account, optional: true
 
   # existing: goes to `account`. new_account: an account is created for it.
-  # ignored: nothing is loaded.
-  enum :decision, { existing: "existing", new_account: "new_account", ignored: "ignored" }, validate: true, default: "new_account"
+  # joined: goes wherever the statement's main account goes. ignored: nothing
+  # is loaded.
+  enum :decision, { existing: "existing", new_account: "new_account", joined: "joined", ignored: "ignored" }, validate: true, default: "new_account"
   # What the suggested account was recognized by; see StatementSection::Matcher.
-  enum :match_reason, { number: "number", operations: "operations", contract_date: "contract_date", digits: "digits", only_one: "only_one" },
+  enum :match_reason,
+       { number: "number", operations: "operations", contract_date: "contract_date", digits: "digits", name: "name", amount: "amount", close_date: "close_date", only_one: "only_one" },
        prefix: :matched_by, validate: { allow_nil: true }
 
   validates :kind, inclusion: { in: KINDS }
   validates :number, :name, :currency, presence: true
   validates :account, presence: true, if: :existing?
   validate :account_in_family
+  validate :main_section_present, if: :joined?
 
   delegate :family, to: :account_statement
 
@@ -28,10 +31,17 @@ class StatementSection < ApplicationRecord
   def loan? = kind == "loan"
   def debt? = kind != "depository"
 
-  # A current account the bank opened only to collect a loan's payments. With no
-  # account of the user's to choose from, there is nothing to decide about it.
+  # Nothing worth a look: the operations just follow the main account.
   def routine?
-    kind == "depository" && new_account? && stated_balance.nil? && operations.any? { |row| row.channel == "loan" }
+    auxiliary? && !new_account?
+  end
+
+  def main_section
+    @main_section ||= account_statement.main_section_for(self)
+  end
+
+  def skipped?
+    ignored? || (joined? && main_section.ignored?)
   end
 
   # Whether the bank's figure for the end of the period is known, from the file
@@ -73,9 +83,11 @@ class StatementSection < ApplicationRecord
     running - [ lowest, 0 ].min
   end
 
-  # Only accounts that could hold these operations at all.
+  # Only accounts that could hold these operations at all: of this currency and
+  # kind, and not named after another bank.
   def accepts?(candidate)
     return false unless candidate.currency == currency
+    return false if other_bank?(candidate)
 
     case kind
     when "loan" then candidate.loan?
@@ -85,6 +97,17 @@ class StatementSection < ApplicationRecord
   end
 
   private
+    def other_bank?(candidate)
+      profile = AccountStatement::DocumentProfile
+      theirs = profile.institution_key_for_account_text([ candidate.name, candidate.institution_name, candidate.institution_domain ].compact.join(" "))
+      ours = profile.institution_key_for_account_text(account_statement.bank_name)
+      theirs.present? && ours.present? && theirs != ours
+    end
+
+    def main_section_present
+      errors.add(:decision, :invalid) if main_section.nil?
+    end
+
     def lent_within_file?
       loan? && operations.any? { |row| row.amount.negative? }
     end

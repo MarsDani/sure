@@ -99,6 +99,7 @@ class StatementReader::AlfaBank < StatementReader::Base
           kind: card ? "credit_card" : "depository",
           name: account_name(account_records, card),
           currency: account_records.first[:currency],
+          auxiliary: number != main_number && account_records.first[:account_name].match?(/\Aтекущий/i),
           period_start: period.min,
           period_end: period.max,
           rows: operations.map { |record| build_row(record) },
@@ -107,8 +108,17 @@ class StatementReader::AlfaBank < StatementReader::Base
       end
     end
 
-    # "Текущий счёт" is what the bank calls each of a borrower's service
-    # accounts, so the one loan an account serves tells it apart.
+    # The bank opens another "Текущий счёт" with every loan. The owner's real
+    # account is the one named otherwise, or else the busiest.
+    def main_number
+      @main_number ||= begin
+        accounts = records.reject { |record| record[:account_name].match?(/кредитн\S+ карт/i) }.group_by { |record| record[:number] }
+        named = accounts.reject { |_number, account_records| account_records.first[:account_name].match?(/\Aтекущий/i) }
+        (named.presence || accounts).max_by { |_number, account_records| account_records.size }&.first
+      end
+    end
+
+    # The one loan a service account collects for tells it apart.
     def account_name(account_records, card)
       number = account_records.first[:number].last(4)
       return "Кредитная карта Альфа ·#{number}" if card

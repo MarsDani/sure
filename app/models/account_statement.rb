@@ -288,6 +288,11 @@ class AccountStatement < ApplicationRecord
     end
   end
 
+  # The account that takes in the operations of the bank's auxiliary ones.
+  def main_section_for(section)
+    sections.find { |other| other != section && other.kind == "depository" && !other.auxiliary? && other.currency == section.currency }
+  end
+
   def viewable_by?(user)
     return false unless user&.family_id == family_id
 

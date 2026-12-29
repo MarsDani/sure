@@ -5,6 +5,7 @@ class StatementInbox
 
   NEW_ACCOUNT = "new"
   IGNORED = "skip"
+  MAIN_ACCOUNT = "main"
 
   attr_reader :user, :error
 
@@ -38,8 +39,8 @@ class StatementInbox
     unread.each { |statement| read_statement(statement) }
   end
 
-  # @param answers [Hash] section id => { "target" => account id, "new" or
-  #   "skip", "balance" => the balance of a new account }
+  # @param answers [Hash] section id => { "target" => account id, "new",
+  #   "main" or "skip", "balance" => the balance of a new account }
   # @return [Boolean] false, with `error` set, when an answer is missing;
   #   nothing is loaded then
   def import(answers)
@@ -51,7 +52,7 @@ class StatementInbox
     end
     return false if error
 
-    chosen.each { |statement| start(statement) unless statement.sections.all?(&:ignored?) }
+    chosen.each { |statement| start(statement) unless statement.sections.all?(&:skipped?) }
     true
   end
 
@@ -119,7 +120,7 @@ class StatementInbox
     end
 
     def start(statement)
-      return false if statement.sections.all?(&:ignored?)
+      return false if statement.sections.all?(&:skipped?)
 
       StatementImport.start!(statement, user: user)
       true
@@ -131,6 +132,10 @@ class StatementInbox
       case target = answer["target"]
       when IGNORED
         section.update!(decision: "ignored", account: nil, stated_balance: nil)
+      when MAIN_ACCOUNT
+        return @error ||= I18n.t("statements.import.account_missing", account: section.name) unless section.auxiliary? && section.main_section
+
+        section.update!(decision: "joined", account: nil, stated_balance: nil)
       when NEW_ACCOUNT
         section.assign_attributes(decision: "new_account", account: nil, stated_balance: answer["balance"].presence&.to_d)
         @error ||= I18n.t("statements.import.balance_missing", account: section.name) if section.needs_balance?

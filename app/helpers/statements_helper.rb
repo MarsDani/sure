@@ -6,19 +6,26 @@ module StatementsHelper
   end
 
   def statement_period(statement)
-    [ statement.period_start_on, statement.period_end_on ].compact.map { |date| format_date(date) }.join(" – ")
+    [ statement.period_start_on, statement.period_end_on ].compact.map { |date| statement_date(date) }.join(" – ")
+  end
+
+  # The way the page's language writes dates: these are compared with the
+  # bank's own paper, where 12-28-2026 only puzzles.
+  def statement_date(date)
+    l(date, format: :default)
   end
 
   def statement_section_choices(section, inbox)
-    accounts = inbox.accounts_for(section).map { |account| [ account.name, account.id ] }
+    accounts = inbox.accounts_for(section).map { |account| [ "#{account.name} · #{format_money(Money.new(account.balance.to_d, account.currency))}", account.id ] }
 
     grouped_options_for_select(
       {
         t("statements.section.choices.accounts") => accounts,
         t("statements.section.choices.other") => [
+          ([ t("statements.section.choices.main", account: section.main_section.name), StatementInbox::MAIN_ACCOUNT ] if section.auxiliary? && section.main_section),
           [ t("statements.section.choices.new"), StatementInbox::NEW_ACCOUNT ],
           [ t("statements.section.choices.skip"), StatementInbox::IGNORED ]
-        ]
+        ].compact
       }.reject { |_label, options| options.empty? },
       statement_section_target(section)
     )
@@ -26,6 +33,7 @@ module StatementsHelper
 
   def statement_section_target(section)
     return StatementInbox::IGNORED if section.ignored?
+    return StatementInbox::MAIN_ACCOUNT if section.joined?
 
     section.account_id || StatementInbox::NEW_ACCOUNT
   end

@@ -3,9 +3,11 @@
 # kind     "depository", "credit_card" or "loan"
 # number   the bank's own number for it, which is what later statements are
 #          recognized by
+# auxiliary  an account the bank opened for its own bookkeeping, such as to
+#            collect a loan's payments; its operations belong with the main one
 # opening/closing are the bank's figures, nil where the file prints none
 class StatementReader::Section
-  ATTRIBUTES = %i[number kind name currency opened_on opening closing total_in total_out period_start period_end rows skipped].freeze
+  ATTRIBUTES = %i[number kind name currency opened_on opening closing total_in total_out period_start period_end rows skipped auxiliary].freeze
 
   attr_reader(*ATTRIBUTES)
 
@@ -13,6 +15,7 @@ class StatementReader::Section
     ATTRIBUTES.each { |name| instance_variable_set(:"@#{name}", attributes[name]) }
     @rows ||= []
     @skipped ||= 0
+    @auxiliary ||= false
   end
 
   # Whether the file holds figures to check the operations against at all.
