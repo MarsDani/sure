@@ -19,7 +19,7 @@ class Category::Directory
     "personal_care" => [ "#14b8a6", "scissors" ],
     "sports_and_fitness" => [ "#10b981", "dumbbell" ],
     "home_improvement" => [ "#d97706", "hammer" ],
-    "mortgage_rent" => [ "#b45309", "home" ],
+    "rent" => [ "#b45309", "home" ],
     "utilities" => [ "#eab308", "lightbulb" ],
     "insurance" => [ "#0284c7", "shield" ],
     "gifts_and_donations" => [ "#61c9ea", "hand-helping" ],
@@ -38,7 +38,7 @@ class Category::Directory
     "transportation" => [ "такси", "transport" ],
     "loan_payments" => [ "кредиты", "кредит", "кредиты и долги", "loans" ],
     "healthcare" => [ "здоровье", "медицина", "health" ],
-    "mortgage_rent" => [ "аренда", "жильё", "жилье", "rent" ],
+    "rent" => [ "аренда жилья", "аренда квартиры", "ипотека / аренда", "mortgage / rent", "жильё", "жилье" ],
     "utilities" => [ "коммуналка", "жкх", "связь" ],
     "shopping" => [ "шопинг" ]
   }.freeze

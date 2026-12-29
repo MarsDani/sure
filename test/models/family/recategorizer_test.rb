@@ -58,16 +58,22 @@ class Family::RecategorizerTest < ActiveSupport::TestCase
 
   test "takes what the statement knew about an unknown shop" do
     transaction = operation("Bodega Sol")
-    statement = @family.account_statements.new(filename: "a.pdf", byte_size: 1, checksum: "x", content_type: "application/pdf", currency: "EUR")
-    statement.save!(validate: false)
-    statement.sections.create!(
-      position: 0, number: "1", kind: "depository", name: "Revolut", currency: "EUR", account: @account, decision: "existing",
-      rows: [ { date: "2026-03-05", amount: "-10.0", name: "Bodega Sol", category_key: "food_and_drink" } ]
-    )
+    statement_with([ { date: "2026-03-05", amount: "-10.0", name: "Bodega Sol", category_key: "food_and_drink" } ])
 
     recategorize
 
     assert_equal "Еда и напитки", transaction.reload.category.name
+  end
+
+  test "recognizes rent by the purpose of a transfer to a person" do
+    noted = operation("To Maria Garcia", notes: "Реквизиты: Para alquilar apartamentos")
+    recorded_earlier = operation("Maria Garcia", amount: 900)
+    car = operation("To Juan", notes: "Alquiler de coche")
+    statement_with([ { date: "2026-03-05", amount: "-900.0", name: "To Maria Garcia", details: "Alquiler marzo" } ])
+
+    recategorize
+
+    assert_equal [ "Аренда", "Аренда", nil ], [ noted, recorded_earlier, car ].map { |transaction| transaction.reload.category&.name }
   end
 
   test "asks Claude about the rest once" do
@@ -86,7 +92,13 @@ class Family::RecategorizerTest < ActiveSupport::TestCase
       Family::Recategorizer.new(@family).run
     end
 
-    def operation(name, **attributes)
-      Transaction.create!(entry: Entry.new(account: @account, name: name, date: Date.new(2026, 3, 5), amount: 10, currency: "EUR"), **attributes)
+    def statement_with(rows)
+      statement = @family.account_statements.new(filename: "a.pdf", byte_size: 1, checksum: "x", content_type: "application/pdf", currency: "EUR")
+      statement.save!(validate: false)
+      statement.sections.create!(position: 0, number: "1", kind: "depository", name: "Revolut", currency: "EUR", account: @account, decision: "existing", rows: rows)
+    end
+
+    def operation(name, notes: nil, amount: 10, **attributes)
+      Transaction.create!(entry: Entry.new(account: @account, name: name, notes: notes, date: Date.new(2026, 3, 5), amount: amount, currency: "EUR"), **attributes)
     end
 end

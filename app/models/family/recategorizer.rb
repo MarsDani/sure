@@ -41,12 +41,13 @@ class Family::Recategorizer
     # [ transaction id, category key ] of every operation that is recognized.
     def choices
       automatic.joins(:entry)
-        .pluck("transactions.id", "transactions.category_id", "entries.name", "entries.account_id", "entries.date", "entries.amount")
-        .filter_map do |id, category_id, name, account_id, date, amount|
+        .pluck("transactions.id", "transactions.category_id", "entries.name", "entries.notes", "entries.account_id", "entries.date", "entries.amount")
+        .filter_map do |id, category_id, name, notes, account_id, date, amount|
           # A shop's name overrules an earlier guess. The bank's own category
           # is coarser, so it only fills a blank.
-          key = Category::KnownMerchants.key_for(name)
-          key ||= statement_keys[[ account_id, date, amount ]] if category_id.nil?
+          operation = [ account_id, date, amount ]
+          key = Category::KnownMerchants.key_for(name, notes) || statement_merchants[operation]
+          key ||= statement_keys[operation] if category_id.nil?
           [ id, key ] if key
         end
     end
@@ -63,14 +64,29 @@ class Family::Recategorizer
       Entry.where(account_id: family.accounts.select(:id), entryable_type: "Transaction").select(:entryable_id)
     end
 
-    # What the statements said about operations loaded from them. Two operations
-    # of one day and sum that differ in this say nothing.
+    # An operation recorded before its statement was loaded keeps the name it
+    # had, which may lack the purpose the statement gives.
+    def statement_merchants
+      @statement_merchants ||= agreed_keys { |row| Category::KnownMerchants.key_for(row["name"], row["details"]) }
+    end
+
+    # The bank's own category, or the one its merchant code stands for.
     def statement_keys
-      @statement_keys ||= StatementSection.where(account_id: family.accounts.select(:id)).pluck(:account_id, :rows)
-        .flat_map { |account_id, rows| rows.map { |row| [ [ account_id, Date.iso8601(row["date"]), -row["amount"].to_d ], row["category_key"] ] } }
-        .group_by(&:first)
-        .filter_map { |operation, found| (keys = found.map(&:last).uniq).one? && keys.first && [ operation, keys.first ] }
-        .to_h
+      @statement_keys ||= agreed_keys { |row| row["category_key"] }
+    end
+
+    # The block's answer for each operation of the statements. Operations of
+    # one day and sum that get different answers get none.
+    def agreed_keys
+      statement_rows.group_by(&:first).filter_map do |operation, found|
+        keys = found.map { |_operation, row| yield(row) }.uniq
+        [ operation, keys.first ] if keys.one? && keys.first
+      end.to_h
+    end
+
+    def statement_rows
+      @statement_rows ||= StatementSection.where(account_id: family.accounts.select(:id)).pluck(:account_id, :rows)
+        .flat_map { |account_id, rows| rows.map { |row| [ [ account_id, Date.iso8601(row["date"]), -row["amount"].to_d ], row ] } }
     end
 
     def ask_claude

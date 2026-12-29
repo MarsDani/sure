@@ -28,8 +28,22 @@ module Category::KnownMerchants
     [ "shopping", /\bozon\b|wildberries|\bamazon\b|aliexpress|\bzara\b|\bh&m\b|uniqlo|carhartt|primark|el corte ingles|media ?markt|\bfnac\b|глория джинс|pccomponentes/i ]
   ].freeze
 
+  # A transfer to a person is named after them; what it is for stands in the
+  # payment's purpose. Kept apart from the shops, because a purpose also
+  # mentions fees, cards and addresses that say nothing about it.
+  PURPOSES = [
+    [ "rent", /\balquil(?!\S*\s+(?:de\s+)?(?:coche|veh|moto))|аренд[аыуе]\s*(?!авто|маш)|\b(?:monthly|flat|apartment|house) rent\b|\brent for\b/i ]
+  ].freeze
+
+  # @param details [String, nil] the payment's purpose and whatever else the
+  #   bank printed with it
   # @return [String, nil] a Category::Directory key
-  def self.key_for(name)
-    RULES.find { |_key, pattern| name.to_s.match?(pattern) }&.first
+  def self.key_for(name, details = nil)
+    match(PURPOSES, "#{name} #{details}") || match(RULES, name.to_s)
   end
+
+  def self.match(rules, text)
+    rules.find { |_key, pattern| text.match?(pattern) }&.first
+  end
+  private_class_method :match
 end

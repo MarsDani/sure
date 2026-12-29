@@ -162,7 +162,7 @@ class StatementImport::Ledger
       now = Time.current
       transactions = rows.map do |row|
         Transaction.new(
-          category: categories.fetch(Category::KnownMerchants.key_for(row.name) || row.category_key),
+          category: categories.fetch(Category::KnownMerchants.key_for(row.name, row.details) || row.category_key),
           kind: StatementReader::Row::OWN_CHANNELS.include?(row.channel) ? "funds_movement" : "standard",
           extra: { "statement" => facts(row) },
           entry: Entry.new(
